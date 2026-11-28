@@ -353,21 +353,6 @@ export default function RegisterPage() {
             </div>
           </div>
         </div>
-
-        {/* Bottom Trust & Social Proof Badges */}
-        <div className="mt-5 space-y-2 text-center">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 text-[11px] text-slate-600 font-medium shadow-2xs">
-            <span className="text-amber-500 font-bold">★ 4.9/5</span>
-            <span className="text-slate-300">·</span>
-            <span>12,000+ Homeowners</span>
-            <span className="text-slate-300">·</span>
-            <span className="text-emerald-600 font-bold">24/7 Verified Technicians</span>
-          </div>
-          <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 font-medium">
-            <Shield size={13} className="text-blue-500" />
-            <span>256-Bit SSL Encrypted • ISO-27001 Certified Security</span>
-          </div>
-        </div>
       </div>
     </main>
   );
