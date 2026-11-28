@@ -1,4 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import DashboardLayout from "./DashboardLayout";
 
 export default function ProtectedRoute({ allowedRoles }) {
   const location = useLocation();
@@ -26,7 +27,7 @@ export default function ProtectedRoute({ allowedRoles }) {
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     const destinations = {
-      customer: "/request",
+      customer: "/customer/dashboard",
       technician: "/technician/dashboard",
       admin: "/admin/dashboard",
     };
@@ -39,5 +40,9 @@ export default function ProtectedRoute({ allowedRoles }) {
     );
   }
 
-  return <Outlet />;
+  return (
+    <DashboardLayout>
+      <Outlet />
+    </DashboardLayout>
+  );
 }

@@ -19,8 +19,12 @@ import {
   Zap,
   Wind,
   Tv,
+  Activity,
+  ShieldCheck,
+  PhoneCall,
+  RefreshCw,
+  AlertOctagon,
 } from "lucide-react";
-import Navbar from "../components/Navbar";
 import api from "../api/axios";
 import TrackingMap from "../components/TrackingMap";
 
@@ -31,10 +35,17 @@ const SOCKET_URL = (
 const STEP_ORDER = [
   { key: "assigned", label: "Dispatched", desc: "Technician assigned" },
   { key: "accepted", label: "Accepted", desc: "Job accepted" },
-  { key: "on_the_way", label: "On the Way", desc: "Technician en route" },
-  { key: "in_progress", label: "In Progress", desc: "Fixing emergency" },
-  { key: "completed", label: "Completed", desc: "Service finished" },
+  { key: "on_the_way", label: "En Route", desc: "Driving to location" },
+  { key: "in_progress", label: "On Site", desc: "Repair underway" },
+  { key: "completed", label: "Resolved", desc: "Service completed" },
 ];
+
+const SERVICE_ICONS = {
+  plumbing: Flame,
+  electrical: Zap,
+  ac_repair: Wind,
+  appliance_repair: Tv,
+};
 
 export default function RequestDetailsPage() {
   const { id } = useParams();
@@ -43,6 +54,7 @@ export default function RequestDetailsPage() {
   const [request, setRequest] = useState(null);
   const [technicianPosition, setTechnicianPosition] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [trackingMessage, setTrackingMessage] = useState(
     "Connecting to real-time dispatch network..."
@@ -51,7 +63,8 @@ export default function RequestDetailsPage() {
   const [cancelling, setCancelling] = useState(false);
 
   // Load the request details
-  const fetchRequest = async () => {
+  const fetchRequest = async (isManual = false) => {
+    if (isManual) setRefreshing(true);
     try {
       const response = await api.get(`/service-requests/${id}`);
       const data =
@@ -73,6 +86,7 @@ export default function RequestDetailsPage() {
       );
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   };
 
@@ -96,14 +110,13 @@ export default function RequestDetailsPage() {
       socket.emit("request:subscribe", id, (res) => {
         if (res?.success) {
           setIsTracking(true);
-          setTrackingMessage("Connected to live GPS tracking.");
+          setTrackingMessage("Connected to live GPS tracking stream.");
         } else {
           setTrackingMessage(res?.message || "Connected.");
         }
       });
     });
 
-    // Listen for live location updates from technician
     socket.on("technician:location", (update) => {
       if (update?.requestId !== id) return;
       const lat = Number(update.latitude);
@@ -120,7 +133,6 @@ export default function RequestDetailsPage() {
       }
     });
 
-    // Listen for live status changes (accepted, on_the_way, in_progress, completed, reassigned)
     socket.on("request:updated", (updated) => {
       if (updated?._id === id) {
         setRequest(updated);
@@ -135,18 +147,13 @@ export default function RequestDetailsPage() {
         }
 
         if (updated.status === "completed") {
-          setTrackingMessage("Service work has been completed.");
+          setTrackingMessage("Emergency service work has been completed.");
         } else if (updated.status === "on_the_way") {
-          setTrackingMessage("Technician is currently driving to your location.");
+          setTrackingMessage("Specialist is driving to your location.");
         } else if (updated.status === "in_progress") {
-          setTrackingMessage("Technician has arrived and work is underway.");
+          setTrackingMessage("Specialist has arrived on site. Repair in progress.");
         }
       }
-    });
-
-    socket.on("connect_error", () => {
-      setIsTracking(false);
-      setTrackingMessage("Tracking connection interrupted. Retrying...");
     });
 
     return () => {
@@ -172,34 +179,29 @@ export default function RequestDetailsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col">
-        <Navbar />
-        <div className="flex-1 flex items-center justify-center">
-          <p className="text-slate-600 font-semibold animate-pulse">
-            Loading emergency tracking status...
-          </p>
-        </div>
+      <div className="py-24 flex flex-col items-center justify-center space-y-3">
+        <Activity size={32} className="text-blue-600" />
+        <p className="text-slate-600 text-xs font-black tracking-wide uppercase">
+          Establishing Live Telemetry Lock...
+        </p>
       </div>
     );
   }
 
   if (error || !request) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col">
-        <Navbar />
-        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-          <AlertTriangle size={48} className="text-red-500 mb-3" />
-          <h2 className="text-lg font-bold text-slate-900 mb-1">
-            Service Request Not Found
-          </h2>
-          <p className="text-xs text-slate-500 mb-4">{error}</p>
-          <Link
-            to="/customer/dashboard"
-            className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs"
-          >
-            Back to Dashboard
-          </Link>
-        </div>
+      <div className="py-16 flex flex-col items-center justify-center p-6 text-center rounded-3xl bg-white border border-slate-200">
+        <AlertTriangle size={48} className="text-red-500 mb-3" />
+        <h2 className="text-lg font-black text-slate-900 mb-1 font-display">
+          Service Request Not Found
+        </h2>
+        <p className="text-xs text-slate-500 mb-5">{error || "The requested dispatch record could not be loaded."}</p>
+        <Link
+          to="/customer/dashboard"
+          className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs"
+        >
+          Return to Dashboard
+        </Link>
       </div>
     );
   }
@@ -217,311 +219,299 @@ export default function RequestDetailsPage() {
     request.status
   );
 
-  return (
-    <div className="min-h-screen bg-mesh flex flex-col font-sans">
-      <Navbar />
+  const ServiceIcon = SERVICE_ICONS[request.serviceType] || Wrench;
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 sm:px-6">
-        {/* Navigation back */}
-        <div className="flex items-center justify-between mb-6">
+  return (
+    <div className="space-y-6">
+      {/* 1. Luminous Mission Telemetry Header */}
+      <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+        
+        <div>
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-mono">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              Live Telemetry Stream Active
+            </span>
+            <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs">
+              DISPATCH #{request._id.slice(-6).toUpperCase()}
+            </span>
+          </div>
+
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display capitalize flex items-center gap-3 leading-[1.08]">
+            <ServiceIcon size={26} className="text-blue-600 stroke-[2.5]" />
+            <span>{request.serviceType?.replaceAll("_", " ")} Emergency Mission</span>
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
+            Destination: <span className="font-bold text-slate-800">{request.address}</span>
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <button
+            type="button"
+            onClick={() => fetchRequest(true)}
+            disabled={refreshing}
+            className="p-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all duration-200 shadow-xs hover:shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+            title="Refresh GPS telemetry status"
+          >
+            <RefreshCw size={16} className={refreshing ? "animate-spin text-blue-600" : "text-slate-600"} />
+          </button>
           <Link
             to="/customer/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition"
+            className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-extrabold text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
           >
-            <ArrowLeft size={14} /> Back to Dashboard
+            <ArrowLeft size={14} className="stroke-[2.5]" />
+            <span>Back to Console</span>
           </Link>
+        </div>
+      </div>
 
-          <span className="text-xs text-slate-400 font-mono">
-            Request ID: #{request._id.slice(-6)}
+      {/* 2. 5-Stage Live Stepper Progress Ribbon */}
+      <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <span className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2 font-display">
+            <Radio size={14} className="text-blue-600" />
+            Live Dispatch Lifecycle Stepper
+          </span>
+          <span className="text-xs font-mono font-black text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 uppercase shadow-2xs">
+            Status: {request.status.replaceAll("_", " ")}
           </span>
         </div>
 
-        {/* Live Dispatch Header Card */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 border border-slate-800 text-white p-7 sm:p-8 mb-8 shadow-2xl">
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          {STEP_ORDER.map((step, idx) => {
+            const isPassed = currentStepIndex >= 0 && idx < currentStepIndex;
+            const isCurrent = currentStepIndex >= 0 && idx === currentStepIndex;
 
-          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2 mb-2.5">
-                <span
-                  className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${
-                    request.status === "completed"
-                      ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                      : request.status === "cancelled"
-                      ? "bg-slate-800 text-slate-300 border border-slate-700"
-                      : "bg-blue-500/20 text-blue-400 border border-blue-500/30 animate-pulse"
-                  }`}
-                >
-                  {request.status.replaceAll("_", " ")}
-                </span>
-                <span className="text-xs font-black uppercase tracking-wider text-slate-400">
-                  {request.serviceType?.replaceAll("_", " ")}
-                </span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                Emergency Response Live Tracker
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 flex items-center gap-2">
-                <MapPin size={15} className="text-blue-400 shrink-0" />
-                {request.address}
-              </p>
-            </div>
-
-            {/* ETA Counter Banner */}
-            {["assigned", "accepted", "on_the_way", "in_progress"].includes(
-              request.status
-            ) && (
-              <div className="bg-gradient-to-tr from-blue-600 to-indigo-600 text-white rounded-2xl p-5 shadow-xl shadow-blue-500/25 shrink-0 text-center min-w-[170px] border border-blue-400/30">
-                <p className="text-[10px] uppercase font-black tracking-wider text-blue-200">
-                  Estimated Arrival
-                </p>
-                <p className="text-3xl sm:text-4xl font-black mt-0.5">
-                  ~{request.estimatedArrivalMinutes || 12}{" "}
-                  <span className="text-sm font-semibold">mins</span>
-                </p>
-                {request.distanceKm && (
-                  <p className="text-[11px] text-blue-200 mt-0.5 font-bold">
-                    {request.distanceKm} km away
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Stepper Progress Bar */}
-          <div className="relative z-10 mt-8 pt-6 border-t border-slate-800">
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {STEP_ORDER.map((step, idx) => {
-                const isPassed =
-                  currentStepIndex >= 0 && idx <= currentStepIndex;
-                const isCurrent =
-                  currentStepIndex >= 0 && idx === currentStepIndex;
-
-                return (
-                  <div
-                    key={step.key}
-                    className={`p-3 rounded-2xl border text-center transition ${
-                      isCurrent
-                        ? "border-blue-500 bg-blue-500/20 text-white shadow-md shadow-blue-500/10"
-                        : isPassed
-                        ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                        : "border-slate-800 bg-slate-900/60 text-slate-400"
-                    }`}
-                  >
-                    <div className="flex items-center justify-center mb-1">
-                      {isPassed ? (
-                        <Check size={16} className="text-emerald-400 font-bold" />
-                      ) : (
-                        <span className="text-xs font-bold text-slate-500">
-                          {idx + 1}
-                        </span>
-                      )}
+            return (
+              <div
+                key={step.key}
+                className={`p-4 rounded-2xl border-2 text-center transition-all duration-200 ${
+                  isCurrent
+                    ? "border-blue-600 bg-gradient-to-b from-blue-50/90 to-white text-blue-950 shadow-md ring-4 ring-blue-500/15 scale-[1.02]"
+                    : isPassed
+                    ? "border-emerald-300 bg-gradient-to-b from-emerald-50/60 to-white text-emerald-950"
+                    : "border-slate-200/80 bg-slate-50/50 text-slate-400"
+                }`}
+              >
+                <div className="flex items-center justify-center mb-2">
+                  {isPassed ? (
+                    <div className="h-7 w-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-xs">
+                      <Check size={15} className="stroke-[3]" />
                     </div>
-                    <p className="text-xs font-bold leading-tight">
-                      {step.label}
-                    </p>
-                    <p className="text-[10px] text-slate-400 mt-0.5 hidden sm:block">
-                      {step.desc}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Live Map & Dispatch Details Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left 2 Cols: Live Map */}
-          <div className="lg:col-span-2 space-y-4">
-            <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <Radio
-                    size={16}
-                    className={
-                      isTracking
-                        ? "text-green-500 animate-pulse"
-                        : "text-slate-400"
-                    }
-                  />
-                  <span className="text-xs font-bold text-slate-700">
-                    {trackingMessage}
-                  </span>
+                  ) : isCurrent ? (
+                    <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-mono text-xs font-black shadow-md shadow-blue-500/25">
+                      {idx + 1}
+                    </div>
+                  ) : (
+                    <div className="h-7 w-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-mono text-xs font-bold">
+                      {idx + 1}
+                    </div>
+                  )}
                 </div>
-
-                <button
-                  type="button"
-                  onClick={fetchRequest}
-                  className="text-xs text-blue-600 font-semibold hover:underline"
-                >
-                  Refresh State
-                </button>
+                <p className="text-xs sm:text-sm font-black font-display leading-tight">{step.label}</p>
+                <p className="text-[10px] text-slate-500 mt-1 hidden sm:block font-medium">{step.desc}</p>
               </div>
+            );
+          })}
+        </div>
+      </div>
 
-              {/* Map Rendering */}
+      {/* 3. DUAL TELEMETRY COCKPIT (MAP ON LEFT, DOSSIER ON RIGHT) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column (7 cols): Live Map Radar & Incident Proof */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* Live Map Card */}
+          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isTracking ? "bg-emerald-400" : "bg-slate-300"} opacity-75`}></span>
+                  <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isTracking ? "bg-emerald-500" : "bg-slate-400"}`}></span>
+                </span>
+                <span className="text-xs sm:text-sm font-black text-slate-900 font-display">
+                  {trackingMessage}
+                </span>
+              </div>
+              <span className="text-[10px] font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
+                Leaflet Live Radar
+              </span>
+            </div>
+
+            {/* Map Container */}
+            <div className="rounded-2xl overflow-hidden border border-slate-200/90 shadow-md">
               {customerCoords ? (
                 <TrackingMap
                   customerPosition={customerCoords}
                   technicianPosition={technicianPosition}
                 />
               ) : (
-                <div className="h-64 bg-slate-100 rounded-2xl flex items-center justify-center text-xs text-slate-400">
+                <div className="h-72 bg-slate-100 flex items-center justify-center text-xs text-slate-400 font-bold">
                   Location coordinates unavailable.
                 </div>
               )}
             </div>
 
-            {/* Issue Description Card */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">
-                Emergency Description & Symptoms
-              </h3>
-              <p className="text-sm text-slate-800 leading-relaxed">
-                {request.description}
-              </p>
+            {/* Map Telemetry Sub-Strip */}
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50/30 border border-slate-200/80 flex items-center justify-between text-xs text-slate-700 font-medium">
+              <span className="flex items-center gap-1.5 font-bold">
+                <MapPin size={14} className="text-blue-600 stroke-[2.5]" />
+                Customer Destination Locked
+              </span>
+              <span className="flex items-center gap-1.5 font-bold text-emerald-700">
+                <Radio size={14} className="text-emerald-600 stroke-[2.5]" />
+                Specialist GPS Ping Active
+              </span>
+            </div>
+          </div>
 
-              {request.imageUrl && (
-                <div className="mt-4 pt-4 border-t border-slate-100">
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">
-                    Attached Issue Photo
-                  </p>
+          {/* Incident Description & Photo Dossier */}
+          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-4">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+
+            <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono">
+              Emergency Incident Dossier
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
+              {request.description || "Emergency repair call dispatched via ResQ platform."}
+            </p>
+
+            {request.image && (
+              <div className="pt-2">
+                <p className="text-[11px] font-black uppercase text-slate-500 mb-2 font-mono">
+                  Uploaded Damage Proof Evidence
+                </p>
+                <div className="border border-slate-200 rounded-2xl p-1.5 inline-block bg-slate-50 shadow-sm">
                   <img
-                    src={request.imageUrl}
-                    alt="Emergency Issue Photo"
-                    className="max-h-60 rounded-xl border border-slate-200 object-cover"
+                    src={request.image}
+                    alt="Emergency Evidence"
+                    className="max-h-56 w-auto rounded-xl object-cover"
                   />
                 </div>
-              )}
-            </div>
+              </div>
+            )}
+          </div>
+        </div>
 
-            {/* Live Audit Trail & Status Change Logs */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center justify-between">
-                <span>Dispatch Event Timeline & Status Logs</span>
-                <span className="text-[11px] font-semibold text-slate-400 lowercase">
-                  {request.statusLogs?.length || 0} events recorded
-                </span>
-              </h3>
-
-              {request.statusLogs && request.statusLogs.length > 0 ? (
-                <div className="relative pl-6 space-y-4 border-l-2 border-slate-100">
-                  {request.statusLogs.map((log, idx) => (
-                    <div key={idx} className="relative">
-                      {/* Timeline dot */}
-                      <div className="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-blue-600 ring-2 ring-blue-100" />
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wide text-slate-800">
-                          {log.status?.replace(/_/g, " ")}
-                        </span>
-                        <span className="text-[11px] text-slate-400 font-mono">
-                          {log.timestamp ? new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : "Just now"}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-600 mt-0.5">
-                        {log.note}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-xs text-slate-400 italic">
-                  Initial dispatch event pending...
+        {/* Right Column (5 cols): Assigned Specialist & Safety Controls */}
+        <div className="lg:col-span-5 space-y-6">
+          {/* ETA Live Banner */}
+          {["assigned", "accepted", "on_the_way", "in_progress"].includes(request.status) && (
+            <div className="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white p-7 shadow-xl shadow-blue-500/25 relative overflow-hidden text-center space-y-1.5">
+              <div className="absolute top-0 right-0 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+              <p className="text-[11px] uppercase font-black tracking-widest text-blue-200 font-mono">
+                Guaranteed Proximity ETA
+              </p>
+              <p className="text-4xl sm:text-5xl font-black font-display tracking-tight">
+                ~{request.estimatedArrivalMinutes || 10}{" "}
+                <span className="text-xl font-bold font-sans">Minutes</span>
+              </p>
+              {request.distanceKm && (
+                <p className="text-xs text-blue-100 font-bold font-mono">
+                  {request.distanceKm} km from your door
                 </p>
               )}
             </div>
-          </div>
+          )}
 
-          {/* Right Column: Assigned Technician & Actions */}
-          <div className="space-y-6">
-            {/* Technician Card */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">
-                Assigned Emergency Specialist
+          {/* Assigned Technician Dossier Card */}
+          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono">
+                Assigned Specialist
               </h3>
-
-              {request.assignedTechnician ? (
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">
-                      <Wrench size={22} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900 text-base">
-                        {request.assignedTechnician.user?.name || "Technician"}
-                      </h4>
-                      <p className="text-xs text-slate-500 flex items-center gap-1">
-                        <Star size={12} className="text-amber-500 fill-amber-500" />
-                        {request.assignedTechnician.averageRating || 4.9} Verified Rating
-                      </p>
-                    </div>
-                  </div>
-
-                  {request.assignedTechnician.user?.phone && (
-                    <a
-                      href={`tel:${request.assignedTechnician.user.phone}`}
-                      className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 transition"
-                    >
-                      <Phone size={15} /> Call Technician (
-                      {request.assignedTechnician.user.phone})
-                    </a>
-                  )}
-
-                  <div className="p-3 bg-blue-50 rounded-xl text-xs text-blue-800 leading-relaxed border border-blue-100">
-                    The technician has been dispatched with standard emergency toolkits and replacement parts.
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center py-6">
-                  <Clock size={32} className="mx-auto text-amber-500 animate-spin mb-2" />
-                  <p className="text-xs font-bold text-slate-800">
-                    Dispatch Engine Matching...
-                  </p>
-                  <p className="text-[11px] text-slate-500 mt-1">
-                    Locating the closest certified specialist.
-                  </p>
-                </div>
-              )}
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-black uppercase bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs">
+                <ShieldCheck size={13} className="text-emerald-700" /> Verified Pro
+              </span>
             </div>
 
-            {/* Quick Actions */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                Emergency Request Actions
-              </h3>
+            {request.assignedTechnician ? (
+              <div className="space-y-5">
+                <div className="flex items-center gap-4">
+                  <div className="h-16 w-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-2xl shadow-lg shadow-indigo-500/25 shrink-0 border border-white/20">
+                    {request.assignedTechnician.user?.name?.[0] || "T"}
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-black text-slate-950 font-display tracking-tight">
+                      {request.assignedTechnician.user?.name || "Field Specialist"}
+                    </h4>
+                    <p className="text-xs text-slate-500 capitalize font-medium">
+                      Certified {request.serviceType?.replace("_", " ")} Specialist
+                    </p>
+                    <div className="flex items-center gap-1.5 text-amber-500 mt-1">
+                      <Star size={14} className="fill-amber-400" />
+                      <span className="text-xs font-black text-slate-800">4.9 / 5.0</span>
+                      <span className="text-[10px] text-slate-400 font-bold font-mono">(142 verified jobs)</span>
+                    </div>
+                  </div>
+                </div>
 
-              {request.status === "completed" && (
-                <Link
-                  to="/history"
-                  className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-2 transition"
-                >
-                  <Star size={15} /> Rate & Review Service
-                </Link>
-              )}
+                {/* Direct Hotline / Call Button */}
+                {request.assignedTechnician.user?.phone && (
+                  <a
+                    href={`tel:${request.assignedTechnician.user.phone}`}
+                    className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-emerald-500/25 hover:shadow-2xl hover:shadow-emerald-500/40 flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer"
+                  >
+                    <PhoneCall size={16} className="stroke-[2.5]" />
+                    <span>Call Specialist Direct</span>
+                  </a>
+                )}
+              </div>
+            ) : (
+              <div className="p-6 text-center space-y-2.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+                <Radio size={24} className="text-blue-600 mx-auto animate-pulse" />
+                <p className="text-xs sm:text-sm font-black text-slate-800 font-display">Matching Nearby Specialist...</p>
+                <p className="text-[11px] text-slate-500 font-medium">
+                  Algorithmic proximity engine searching patrol units within radius.
+                </p>
+              </div>
+            )}
+          </div>
 
-              {canCancel && (
-                <button
-                  type="button"
-                  onClick={handleCancelRequest}
-                  disabled={cancelling}
-                  className="w-full py-3 rounded-2xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs flex items-center justify-center gap-2 transition disabled:opacity-50"
-                >
-                  <XCircle size={15} />
-                  {cancelling ? "Cancelling..." : "Cancel Emergency Request"}
-                </button>
-              )}
+          {/* Safety Protocols */}
+          <div className="rounded-3xl bg-amber-50/70 border border-amber-200/90 p-5 sm:p-6 shadow-2xs space-y-3 text-xs text-amber-950">
+            <h4 className="font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5 font-display">
+              <ShieldAlert size={15} className="text-amber-600" />
+              Resident Emergency Protocols
+            </h4>
+            <ul className="space-y-1.5 text-amber-800 font-medium list-disc list-inside leading-relaxed">
+              <li>Keep all children and pets clear of the affected area.</li>
+              <li>If water/gas is leaking, shut off the main isolation valve immediately.</li>
+              <li>Do not touch electrical outlets or wet wires under any circumstances.</li>
+            </ul>
+          </div>
 
-              <Link
-                to="/customer/dashboard"
-                className="w-full py-3 rounded-2xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center justify-center transition"
+          {/* Safe Cancel Action */}
+          {canCancel && (
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={handleCancelRequest}
+                disabled={cancelling}
+                className="relative w-full py-4 px-6 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-700 hover:via-rose-700 hover:to-red-700 text-white font-black text-xs sm:text-sm tracking-widest uppercase shadow-xl shadow-red-500/30 hover:shadow-2xl hover:shadow-red-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2.5 overflow-hidden group cursor-pointer disabled:opacity-50"
               >
-                Return to Dashboard
-              </Link>
+                {/* Gloss sweep */}
+                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
+                
+                <span className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
+                  <XCircle size={14} className="stroke-[2.5]" />
+                </span>
+                <span>{cancelling ? "CANCELLING DISPATCH..." : "CANCEL EMERGENCY SOS"}</span>
+              </button>
             </div>
-          </div>
+          )}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

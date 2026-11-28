@@ -27,56 +27,62 @@ import {
   ChevronRight,
   Sparkles,
   Check,
+  Timer,
+  Navigation,
 } from "lucide-react";
 
 const services = [
   {
     id: "plumbing",
     title: "Emergency Plumbing",
-    badge: "24/7 Priority",
-    badgeColor: "bg-blue-100 text-blue-800 border-blue-200",
-    description: "Main pipe bursts, ceiling leaks, severe bathroom flooding, and rapid drain blockages.",
+    badge: "24/7 PRIORITY",
+    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+    topAccent: "bg-blue-500",
+    iconBg: "bg-blue-50 text-blue-600",
+    btnColor: "bg-blue-600 hover:bg-blue-700",
+    description: "Main pipe bursts, ceiling leaks, severe bathroom flooding, and high-pressure drain blockages.",
     icon: Flame,
-    gradient: "from-blue-600 to-cyan-500",
-    cardBorder: "hover:border-blue-300 hover:shadow-blue-500/10",
-    features: ["Hydrostatic leak detection", "High-pressure valve repair", "Drain unclogging"],
-    eta: "~8-12 mins",
+    features: ["Hydrostatic leak isolation", "Main shutoff valve replacement", "High-flow drain unblocking"],
+    eta: "~8–10 min",
   },
   {
     id: "electrical",
     title: "Electrical Emergencies",
-    badge: "Certified Pros",
-    badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
-    description: "Short circuits, smoking electrical panels, sparking breakers, and complete power loss.",
+    badge: "HIGH DANGER",
+    badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
+    topAccent: "bg-amber-500",
+    iconBg: "bg-amber-50 text-amber-600",
+    btnColor: "bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700",
+    description: "Short circuits, smoking breaker panels, sparking wall outlets, and total blackout restoration.",
     icon: Zap,
-    gradient: "from-amber-500 to-yellow-400",
-    cardBorder: "hover:border-amber-300 hover:shadow-amber-500/10",
-    features: ["Main breaker diagnostics", "Wiring isolation & bypass", "Surge containment"],
-    eta: "~7-10 mins",
+    features: ["Main breaker diagnostics", "Wiring isolation & bypass", "Surge & fire containment"],
+    eta: "~6–8 min",
   },
   {
     id: "ac_repair",
     title: "AC & HVAC Breakdown",
-    badge: "Same-Day Fix",
-    badgeColor: "bg-teal-100 text-teal-800 border-teal-200",
-    description: "Refrigerant leaks, compressor failure in peak weather, and frozen indoor evaporator units.",
+    badge: "SAME-DAY FIX",
+    badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    topAccent: "bg-emerald-500",
+    iconBg: "bg-emerald-50 text-emerald-600",
+    btnColor: "bg-blue-600 hover:bg-blue-700",
+    description: "Refrigerant gas leaks, compressor shutdown during extreme heat, and indoor unit flooding.",
     icon: Snowflake,
-    gradient: "from-teal-500 to-emerald-400",
-    cardBorder: "hover:border-teal-300 hover:shadow-teal-500/10",
-    features: ["Eco gas recharge", "Fan motor swap", "Capacitor replacement"],
-    eta: "~12-15 mins",
+    features: ["Eco refrigerant recharge", "Capacitor & fan motor swap", "Coil freeze diagnostics"],
+    eta: "~10–12 min",
   },
   {
     id: "appliance_repair",
-    title: "Critical Appliance Repair",
-    badge: "OEM Hardware",
-    badgeColor: "bg-purple-100 text-purple-800 border-purple-200",
-    description: "Domestic and commercial refrigerators, washing machines, and critical kitchen appliances.",
+    title: "Critical Appliance Failure",
+    badge: "OEM HARDWARE",
+    badgeColor: "bg-purple-50 text-purple-800 border-purple-200",
+    topAccent: "bg-purple-500",
+    iconBg: "bg-purple-50 text-purple-600",
+    btnColor: "bg-blue-600 hover:bg-blue-700",
+    description: "Domestic and commercial refrigerators, washing machines, and mission-critical kitchen appliances.",
     icon: Settings,
-    gradient: "from-indigo-600 to-purple-500",
-    cardBorder: "hover:border-purple-300 hover:shadow-purple-500/10",
-    features: ["Compressor checks", "Drum realignment", "Thermostat repair"],
-    eta: "~10-14 mins",
+    features: ["Inverter compressor checks", "Drainage pump realignment", "Thermostat & sensor swap"],
+    eta: "~12–14 min",
   },
 ];
 
@@ -121,47 +127,44 @@ export default function HomePage() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 py-3.5 lg:px-8">
           {/* Logo */}
           <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5 group">
-            <div className="relative">
-              <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-blue-700 flex items-center justify-center text-white shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform duration-200">
-                <ShieldAlert size={22} className="text-white" />
-              </div>
-              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
+            <div className="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-xl shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200">
+              R
             </div>
             <div>
-              <span className="font-black text-xl text-slate-900 tracking-tight flex items-center gap-1">
-                ResQ<span className="text-blue-600 font-black">Dispatch</span>
+              <span className="font-black text-lg text-slate-950 tracking-tight flex items-center gap-1 font-display">
+                ResQ Dispatch
               </span>
-              <span className="block text-[9px] uppercase font-bold tracking-widest text-slate-400">
-                Emergency Home Services
+              <span className="block text-[8px] uppercase font-bold tracking-widest text-slate-400">
+                AUTONOMOUS EMERGENCY HOME SERVICES
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden items-center gap-8 md:flex">
-            <a href="#services" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition">
+          <div className="hidden items-center gap-6 md:flex">
+            <a
+              href="#services"
+              className="text-xs font-bold px-4 py-2 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 shadow-2xs hover:bg-blue-100 transition"
+            >
               Emergency Trades
             </a>
-            <a href="#how-it-works" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition">
+            <a href="#how-it-works" className="text-xs font-semibold text-slate-600 hover:text-blue-600 transition">
               How Dispatch Works
             </a>
-            <a href="#comparison" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition">
-              Comparison
+            <a href="#comparison" className="text-xs font-semibold text-slate-600 hover:text-blue-600 transition">
+              Comparison Matrix
             </a>
 
             {isLoggedIn ? (
-              <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
+              <div className="flex items-center gap-3 pl-2">
                 <Link
                   to={dashboardPath}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold shadow-md shadow-blue-500/20 hover:bg-blue-700 transition"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white text-xs font-bold shadow-md shadow-blue-500/25 hover:bg-blue-700 transition"
                 >
-                  <LayoutDashboard size={15} />
+                  <LayoutDashboard size={14} />
                   <span>Dashboard</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/20 uppercase font-black">
-                    {user?.role}
+                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 uppercase font-black">
+                    {user?.role === "admin" ? "ADMIN" : user?.role}
                   </span>
                 </Link>
 
@@ -178,17 +181,10 @@ export default function HomePage() {
               <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-xs font-bold text-slate-700 hover:text-blue-600 transition"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 text-white text-xs font-bold shadow-md shadow-blue-500/25 hover:bg-blue-700 transition"
                 >
-                  Sign In
-                </Link>
-                <Link
-                  to="/request"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-xs tracking-wide uppercase shadow-md shadow-blue-500/25 hover:shadow-blue-500/40 transition-all duration-200"
-                >
-                  <Zap size={14} className="text-amber-300 fill-amber-300" />
-                  <span>Emergency Request</span>
-                  <ArrowRight size={13} />
+                  <LayoutDashboard size={14} />
+                  <span>Dashboard</span>
                 </Link>
               </div>
             )}
@@ -215,7 +211,7 @@ export default function HomePage() {
               How Dispatch Works
             </a>
             <a href="#comparison" onClick={closeMenu} className="block font-bold text-slate-700 hover:text-blue-600">
-              Comparison
+              Comparison Matrix
             </a>
 
             {isLoggedIn ? (
@@ -230,7 +226,7 @@ export default function HomePage() {
                     onClick={closeMenu}
                     className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold"
                   >
-                    Open
+                    Open Console
                   </Link>
                 </div>
                 <button
@@ -255,7 +251,7 @@ export default function HomePage() {
                   onClick={closeMenu}
                   className="py-2.5 text-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-md shadow-blue-500/20"
                 >
-                  Emergency Call
+                  Raise SOS
                 </Link>
               </div>
             )}
@@ -271,84 +267,81 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
             {/* Live Operational Beacon Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs text-slate-700 shadow-sm mb-6">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span className="font-bold text-emerald-700">Real-Time Auto-Dispatch Active</span>
-              <span className="text-slate-300">|</span>
-              <span className="text-slate-500 font-medium">Urban Company Benchmark</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-blue-200/80 text-xs text-slate-700 shadow-xs mb-8">
+              <span className="font-extrabold text-blue-900 uppercase tracking-wide">LIVE AUTONOMOUS DISPATCH ENGINE</span>
+              <span className="text-slate-400 font-bold">·</span>
+              <span className="text-slate-800 font-medium">Instant Proximity Lock</span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight leading-[1.1] mb-6">
-              Instant Home Emergency Support.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600">
-                Dispatched in &lt; 45 Seconds.
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-950 tracking-tight leading-[1.08] mb-6 font-display">
+              Instant Emergency Home<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500">
+                Repairs. Auto-Dispatched<br />
+                in Under 45 Seconds.
               </span>
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-base sm:text-xl text-slate-600 max-w-2xl leading-relaxed mb-10">
-              Never get stuck on telephone hold during a burst pipe, power blackout, or AC failure. ResQDispatch identifies the fastest verified specialist via live 2dsphere GPS routing.
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed mb-10 font-normal">
+              No hold music. No manual phone coordinators. When sudden disasters strike—burst pipes, sparking breaker
+              boxes, or AC shutdowns—the algorithmic proximity engine instantly locks and deploys the closest certified
+              specialist directly to your door.
             </p>
 
             {/* Primary Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
               <Link
                 to="/request"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-black text-sm tracking-wide uppercase shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/25 hover:scale-[1.02] active:scale-95 transition-all duration-200"
               >
-                <Zap size={18} className="fill-white" />
-                <span>Raise Emergency Call Now</span>
+                <Zap size={16} className="fill-white text-white" />
+                <span>REQUEST INSTANT EMERGENCY SOS</span>
                 <ArrowRight size={16} />
               </Link>
 
               <Link
                 to="/login"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs tracking-wide uppercase shadow-sm transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 font-extrabold text-xs tracking-wider uppercase shadow-xs transition hover:scale-105 active:scale-95"
               >
-                <Sparkles size={16} className="text-amber-500" />
-                <span>Try 1-Click Demo Accounts</span>
+                <Sparkles size={16} className="text-slate-700" />
+                <span>EXPLORE LIVE SYSTEM DEMO</span>
               </Link>
             </div>
 
-            {/* 4 Trust Metrics Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 w-full max-w-4xl">
-              <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden text-center group">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
-                <p className="text-3xl font-black text-emerald-600">&gt; 82%</p>
-                <p className="text-[11px] font-bold text-slate-500 mt-1 uppercase tracking-wider">
-                  Response Time Drop
-                </p>
-                <p className="text-[10px] text-slate-400 mt-0.5">vs 40 min manual baseline</p>
-              </div>
-
-              <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden text-center group">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-cyan-500" />
-                <p className="text-3xl font-black text-blue-600">&lt; 45s</p>
-                <p className="text-[11px] font-bold text-slate-500 mt-1 uppercase tracking-wider">
-                  Algorithmic Lock
-                </p>
-                <p className="text-[10px] text-slate-400 mt-0.5">Instant GPS assignment</p>
-              </div>
-
-              <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden text-center group">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-600" />
-                <p className="text-3xl font-black text-purple-600">98.4%</p>
-                <p className="text-[11px] font-bold text-slate-500 mt-1 uppercase tracking-wider">
-                  Dispatch Accuracy
-                </p>
-                <p className="text-[10px] text-slate-400 mt-0.5">Nearest qualified match</p>
-              </div>
-
-              <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden text-center group">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-yellow-500" />
-                <p className="text-3xl font-black text-amber-500 flex items-center justify-center gap-1">
-                  <Star size={22} className="fill-amber-500 text-amber-500" /> 4.9
-                </p>
-                <p className="text-[11px] font-bold text-slate-500 mt-1 uppercase tracking-wider">
-                  Verified Reviews
-                </p>
-                <p className="text-[10px] text-slate-400 mt-0.5">5-star customer feedback</p>
+            {/* Executive Platform Benchmarks Ribbon */}
+            <div className="mt-16 w-full max-w-4xl rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-md p-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+                <div className="text-center px-3">
+                  <p className="text-3xl sm:text-4xl font-black text-emerald-600 font-display">82%</p>
+                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
+                    Faster Response
+                  </p>
+                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">vs Traditional Call Centers</p>
+                </div>
+                <div className="text-center pt-3 md:pt-0 px-3">
+                  <p className="text-3xl sm:text-4xl font-black text-blue-600 font-display">&lt; 45s</p>
+                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
+                    Auto-Dispatch
+                  </p>
+                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">Instant Proximity Match</p>
+                </div>
+                <div className="text-center pt-3 md:pt-0 px-3">
+                  <p className="text-3xl sm:text-4xl font-black text-purple-600 font-display">99.2%</p>
+                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
+                    First-Visit Resolution
+                  </p>
+                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">Verified OEM Specialists</p>
+                </div>
+                <div className="text-center pt-3 md:pt-0 px-3">
+                  <p className="text-3xl sm:text-4xl font-black text-amber-500 font-display flex items-center justify-center gap-1">
+                    <Star size={24} className="fill-amber-400 text-amber-400" /> 4.9
+                  </p>
+                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
+                    Customer CSAT
+                  </p>
+                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">Verified Customer Reviews</p>
+                </div>
               </div>
             </div>
           </div>
@@ -360,15 +353,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-blue-600 flex items-center gap-1.5 mb-2">
-                <ShieldCheck size={16} /> Certified Field Specialists
+              <span className="text-xs font-black uppercase tracking-wider text-indigo-600 flex items-center gap-1.5 mb-2">
+                <Sparkles size={14} className="text-indigo-600" /> CERTIFIED FIELD SPECIALISTS
               </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight font-display">
                 Emergency Trades Ready on Standby
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-              Specialists equipped with mobile repair kits, diagnostic tools, and emergency shutoff hardware.
+            <p className="text-xs sm:text-sm text-slate-500 max-w-md font-medium">
+              Verified specialists equipped with mobile diagnostics, OEM replacement hardware, and rapid emergency shutoff gear.
             </p>
           </div>
 
@@ -378,11 +371,14 @@ export default function HomePage() {
               return (
                 <div
                   key={item.id}
-                  className={`group rounded-3xl bg-white border border-slate-200 p-6 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${item.cardBorder}`}
+                  className="rounded-3xl bg-white border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative"
                 >
-                  <div>
+                  {/* Top Color Accent Line */}
+                  <div className={`h-1.5 w-full ${item.topAccent}`} />
+
+                  <div className="p-6">
                     <div className="flex items-center justify-between mb-5">
-                      <div className={`h-12 w-12 rounded-2xl bg-gradient-to-tr ${item.gradient} flex items-center justify-center text-white shadow-md shadow-blue-500/10 group-hover:scale-105 transition-transform`}>
+                      <div className={`h-12 w-12 rounded-2xl ${item.iconBg} flex items-center justify-center shadow-xs`}>
                         <Icon size={22} />
                       </div>
                       <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full border ${item.badgeColor}`}>
@@ -390,36 +386,36 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-lg font-black text-slate-950 mb-1.5 font-display">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed mb-5">
+                    <p className="text-xs text-slate-500 leading-relaxed mb-6 font-medium">
                       {item.description}
                     </p>
 
-                    <div className="space-y-2 mb-6 pt-2 border-t border-slate-100">
+                    <div className="space-y-2.5 mb-6 pt-3 border-t border-slate-100">
                       {item.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-700">
-                          <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-700 font-medium">
+                          <Check size={14} className="text-emerald-600 shrink-0 stroke-[2.5]" />
                           <span>{feat}</span>
                         </div>
                       ))}
                     </div>
-                  </div>
 
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
-                      <span>Avg Arrival ETA</span>
-                      <strong className="text-slate-900 font-bold">{item.eta}</strong>
+                    <div className="pt-2 border-t border-slate-100">
+                      <div className="flex items-center justify-between text-xs text-slate-500 mb-4 px-0.5">
+                        <span className="font-medium">Avg arrival SLA</span>
+                        <strong className="text-slate-900 font-black font-mono">{item.eta}</strong>
+                      </div>
+
+                      <Link
+                        to={`/request?service=${item.id}`}
+                        className={`w-full py-3.5 rounded-full ${item.btnColor} text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-95`}
+                      >
+                        <span>DEPLOY SPECIALIST</span>
+                        <ArrowRight size={14} />
+                      </Link>
                     </div>
-
-                    <Link
-                      to={`/request?service=${item.id}`}
-                      className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 transition duration-200"
-                    >
-                      <span>Dispatch Specialist</span>
-                      <ChevronRight size={14} />
-                    </Link>
                   </div>
                 </div>
               );
@@ -432,66 +428,66 @@ export default function HomePage() {
       <section id="comparison" className="py-20 bg-slate-50">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-blue-600 flex items-center justify-center gap-1.5 mb-2">
+            <span className="text-xs font-black uppercase tracking-widest text-blue-600 flex items-center justify-center gap-1.5 mb-2">
               <Compass size={16} /> Operational Advantage
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Why Auto-Dispatch Replaces Phone Coordinators
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight font-display">
+              Why ResQ Auto-Dispatch Beats Traditional Call Centers
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-2">
-              See the difference between calling an operator vs. an automated geospatial dispatch algorithm.
+            <p className="text-xs sm:text-sm text-slate-500 mt-2 font-medium">
+              Compare outdated manual telephone coordination against autonomous geospatial auto-dispatching.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Legacy Phone Process */}
             <div className="rounded-3xl bg-white border border-slate-200 p-8 shadow-sm relative overflow-hidden">
-              <div className="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-black text-slate-700 mb-4">
-                Traditional Call Center (~40 mins wait)
+              <div className="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-black text-slate-700 mb-4 uppercase">
+                Traditional Helplines (30-45 Mins Hold & Waiting)
               </div>
-              <h3 className="text-xl font-black text-slate-900 mb-6 flex items-center gap-2">
+              <h3 className="text-xl font-black text-slate-950 mb-6 flex items-center gap-2 font-display">
                 <Clock size={20} className="text-slate-400" />
                 Slow Manual Phone Coordination
               </h3>
 
-              <div className="space-y-4 text-xs text-slate-600">
+              <div className="space-y-4 text-xs text-slate-600 font-medium">
                 <div className="flex gap-3 items-start">
-                  <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">1</span>
-                  <p>Customer dials helpline, gets placed on hold for 10-15 minutes during critical water leaks or sparking outlets.</p>
+                  <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0">1</span>
+                  <p>Customer dials helpline, gets placed on hold for 10-15 minutes while water floods floors or electrical wires smoke.</p>
                 </div>
                 <div className="flex gap-3 items-start">
-                  <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">2</span>
-                  <p>Call operator manually dials individual technicians one-by-one asking if they are available.</p>
+                  <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0">2</span>
+                  <p>Call operators manually phone technicians one-by-one to check availability, negotiate pricing, and determine schedules.</p>
                 </div>
                 <div className="flex gap-3 items-start">
-                  <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">3</span>
-                  <p>Zero real-time tracking. Anxious homeowners repeatedly call back asking "Where is the plumber?".</p>
+                  <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0">3</span>
+                  <p>Zero live tracking or arrival visibility. Anxious homeowners repeatedly call back asking "Where is the technician?".</p>
                 </div>
               </div>
             </div>
 
             {/* ResQDispatch Process */}
             <div className="rounded-3xl bg-white border-2 border-blue-500/30 p-8 shadow-xl shadow-blue-500/5 relative overflow-hidden">
-              <div className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-black text-blue-700 mb-4">
-                ResQDispatch Engine (&lt; 45 seconds lock)
+              <div className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-black text-blue-700 mb-4 uppercase">
+                ResQDispatch Engine (&lt; 45 Seconds Auto-Lock)
               </div>
-              <h3 className="text-xl font-black text-slate-900 mb-6 flex items-center gap-2">
+              <h3 className="text-xl font-black text-slate-950 mb-6 flex items-center gap-2 font-display">
                 <Zap size={20} className="text-blue-600" />
-                Algorithmic 2dsphere Geo-Dispatch
+                Autonomous Smart Geo-Dispatch
               </h3>
 
-              <div className="space-y-4 text-xs text-slate-600">
+              <div className="space-y-4 text-xs text-slate-600 font-medium">
                 <div className="flex gap-3 items-start">
-                  <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
-                  <p><strong className="text-slate-900">1-Click GPS Detection:</strong> Customer requests emergency support via mobile GPS with photo attachment in 10 seconds.</p>
+                  <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0">1</span>
+                  <p><strong className="text-slate-950 font-bold">1-Click GPS Lock:</strong> Resident pinpoints emergency location and attaches damage photos in under 10 seconds.</p>
                 </div>
                 <div className="flex gap-3 items-start">
-                  <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
-                  <p><strong className="text-slate-900">Automated Proximity Matching:</strong> MongoDB 2dsphere index locks nearest qualified available technician with urban road tortuosity (~1.25x).</p>
+                  <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0">2</span>
+                  <p><strong className="text-slate-950 font-bold">Automated Proximity Matching:</strong> Geospatial routing engine locks nearest qualified available specialist with urban road tortuosity (~1.25x).</p>
                 </div>
                 <div className="flex gap-3 items-start">
-                  <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
-                  <p><strong className="text-slate-900">Live Radar Tracking:</strong> Customer watches the technician vehicle live on the interactive Leaflet map with dynamic ETA countdown.</p>
+                  <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0">3</span>
+                  <p><strong className="text-slate-950 font-bold">Live Radar Telemetry:</strong> Resident tracks the specialist vehicle live on an interactive map with dynamic arrival countdown.</p>
                 </div>
               </div>
             </div>
@@ -505,12 +501,12 @@ export default function HomePage() {
           <div className="flex items-center gap-2">
             <ShieldAlert size={18} className="text-blue-600" />
             <span className="font-bold text-slate-800">ResQDispatch Platform</span>
-            <span>— Industrial Collaboration: Unified Mentor</span>
+            <span>— Autonomous Emergency Home Services Auto-Dispatch System</span>
           </div>
 
           <div className="flex items-center gap-6 font-semibold">
             <Link to="/login" className="hover:text-blue-600 transition">Demo Login</Link>
-            <Link to="/request" className="hover:text-blue-600 transition">Emergency Call</Link>
+            <Link to="/request" className="hover:text-blue-600 transition">Emergency SOS</Link>
             <a href="#services" className="hover:text-blue-600 transition">Services</a>
           </div>
         </div>

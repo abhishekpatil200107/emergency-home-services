@@ -96,6 +96,17 @@ const technicianSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+
+    inviteStatus: {
+      type: String,
+      enum: ["none", "pending", "accepted"],
+      default: "none",
+    },
+
+    inviteSentAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,

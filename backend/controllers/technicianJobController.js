@@ -1,6 +1,8 @@
 import ServiceRequest from "../models/ServiceRequest.js";
 import Technician from "../models/Technician.js";
 import { logSystemEvent } from "../services/auditLogger.js";
+import { autoDispatchTechnician } from "../services/dispatchEngine.js";
+import { createNotification } from "./notificationController.js";
 
 // Get jobs assigned to the logged-in technician
 export const getMyAssignedJobs = async (req, res) => {
@@ -128,7 +130,21 @@ export const acceptJob = async (req, res) => {
     const io = req.app.get("io");
     if (io) {
       io.to(`request:${job._id}`).emit("request:updated", job);
+      io.to(`user:${job.customer?._id || job.customer}`).emit("customer:request:updated", job);
       io.to("admin_room").emit("admin:request:updated", job);
+    }
+
+    // Send Service Request Accepted notification ONLY
+    const customerId = job.customer?._id || job.customer;
+    if (customerId) {
+      await createNotification({
+        recipient: customerId,
+        title: "Service Request Accepted",
+        desc: `Specialist ${req.user.name} has accepted your ${job.serviceType?.replaceAll("_", " ")} emergency call and is on the way (ETA: ~${job.estimatedArrivalMinutes || 15} mins).`,
+        type: "dispatch",
+        link: `/request/${job._id}`,
+        io,
+      });
     }
 
     return res.status(200).json({
@@ -195,6 +211,7 @@ export const startTripJob = async (req, res) => {
     const io = req.app.get("io");
     if (io) {
       io.to(`request:${job._id}`).emit("request:updated", job);
+      io.to(`user:${job.customer?._id || job.customer}`).emit("customer:request:updated", job);
       io.to("admin_room").emit("admin:request:updated", job);
     }
 
@@ -263,6 +280,7 @@ export const startJob = async (req, res) => {
     const io = req.app.get("io");
     if (io) {
       io.to(`request:${job._id}`).emit("request:updated", job);
+      io.to(`user:${job.customer?._id || job.customer}`).emit("customer:request:updated", job);
       io.to("admin_room").emit("admin:request:updated", job);
     }
 
@@ -363,6 +381,7 @@ export const completeJob = async (req, res) => {
     const io = req.app.get("io");
     if (io) {
       io.to(`request:${job._id}`).emit("request:updated", job);
+      io.to(`user:${job.customer?._id || job.customer}`).emit("customer:request:updated", job);
       io.to("admin_room").emit("admin:request:updated", job);
     }
 
@@ -376,6 +395,141 @@ export const completeJob = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to complete this service.",
+    });
+  }
+};
+
+// Decline an assigned emergency job to trigger immediate reassignment
+export const declineJob = async (req, res) => {
+  try {
+    const technician = await Technician.findOne({
+      user: req.user._id,
+    });
+
+    if (!technician) {
+      return res.status(404).json({
+        success: false,
+        message: "Technician profile not found.",
+      });
+    }
+
+    const existingJob = await ServiceRequest.findOne({
+      _id: req.params.id,
+      assignedTechnician: technician._id,
+      status: "assigned",
+    });
+
+    if (!existingJob) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "This job cannot be declined because it is not currently assigned to you or has already progressed.",
+      });
+    }
+
+    // Free the technician back to available
+    await Technician.findOneAndUpdate(
+      { _id: technician._id },
+      {
+        $set: {
+          availability: "available",
+          activeJob: null,
+        },
+      }
+    );
+
+    // Reassign immediately using autoDispatchTechnician, excluding this declining technician
+    const reassigned = await autoDispatchTechnician(
+      existingJob._id,
+      existingJob.serviceType,
+      existingJob.location,
+      [technician._id]
+    );
+
+    let updatedJob;
+    if (reassigned) {
+      updatedJob = await ServiceRequest.findByIdAndUpdate(
+        existingJob._id,
+        {
+          $set: {
+            assignedTechnician: reassigned.technician._id,
+            status: "assigned",
+            assignedAt: new Date(),
+            acceptanceDeadline: new Date(Date.now() + 30 * 1000),
+            distanceKm: reassigned.distanceKm,
+            estimatedArrivalMinutes: reassigned.estimatedArrivalMinutes,
+          },
+        },
+        { new: true }
+      )
+        .populate("customer", "name email phone")
+        .populate({
+          path: "assignedTechnician",
+          populate: { path: "user", select: "name phone" },
+        });
+
+      await logSystemEvent({
+        eventType: "REASSIGNMENT",
+        requestId: existingJob._id,
+        technicianId: technician._id,
+        customerId: existingJob.customer?._id || existingJob.customer,
+        serviceType: existingJob.serviceType,
+        previousStatus: "assigned",
+        newStatus: "assigned",
+        details: `Technician ${req.user.name} passed/declined dispatch. Auto-reassigned to next nearest unit #${reassigned.technician._id.toString().slice(-6)}`,
+      });
+    } else {
+      updatedJob = await ServiceRequest.findByIdAndUpdate(
+        existingJob._id,
+        {
+          $set: {
+            assignedTechnician: null,
+            status: "pending",
+            acceptanceDeadline: null,
+          },
+        },
+        { new: true }
+      ).populate("customer", "name email phone");
+
+      await logSystemEvent({
+        eventType: "REASSIGNMENT",
+        requestId: existingJob._id,
+        technicianId: technician._id,
+        customerId: existingJob.customer?._id || existingJob.customer,
+        serviceType: existingJob.serviceType,
+        previousStatus: "assigned",
+        newStatus: "pending",
+        details: `Technician ${req.user.name} declined dispatch. Queued for next available specialist.`,
+      });
+    }
+
+    const io = req.app.get("io");
+    if (io) {
+      io.to(`request:${existingJob._id}`).emit("request:updated", updatedJob);
+      io.to(`user:${existingJob.customer?._id || existingJob.customer}`).emit(
+        "customer:request:updated",
+        updatedJob
+      );
+      io.to("admin_room").emit("admin:request:updated", updatedJob);
+      if (reassigned && reassigned.technician.user) {
+        const nextUserId =
+          reassigned.technician.user._id || reassigned.technician.user;
+        io.to(`technician:${nextUserId}`).emit("technician:new_job", updatedJob);
+      }
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: reassigned
+        ? "Job declined. Instantly auto-reassigned to the next available specialist."
+        : "Job declined and returned to emergency dispatch queue.",
+      data: updatedJob,
+    });
+  } catch (error) {
+    console.error("Decline job error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to decline dispatch.",
     });
   }
 };

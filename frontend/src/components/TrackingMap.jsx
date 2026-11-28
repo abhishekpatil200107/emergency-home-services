@@ -57,7 +57,6 @@ export default function TrackingMap({
       {/* Floating GPS Satellite Telemetry Badge */}
       <div className="absolute top-3 right-3 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200/80 shadow-md text-[11px] font-bold text-slate-700 flex items-center gap-2 pointer-events-none">
         <span className="flex h-2 w-2 relative">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
         </span>
         <span>Live GPS Satellite Stream Active</span>

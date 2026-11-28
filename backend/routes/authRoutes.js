@@ -4,11 +4,17 @@ import {
   register,
   registerTechnician,
   login,
+  googleAuth,
   getMe,
   updateProfile,
   changePassword,
+  forgotPassword,
+  resetPassword,
+  getAllUsersAdmin,
+  updateUserAdmin,
+  deleteUserAdmin,
 } from "../controllers/authController.js";
-import { protect } from "../middleware/authMiddleware.js";
+import { protect, authorize } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -107,9 +113,21 @@ router.post(
   login
 );
 
+// Google Sign-In & Sign-Up
+router.post("/google", googleAuth);
+
+// Password recovery
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
+
 // Profile management routes (requires authentication)
 router.get("/me", protect, getMe);
 router.patch("/profile", protect, updateProfile);
 router.patch("/change-password", protect, changePassword);
+
+// Admin user management routes
+router.get("/admin/users", protect, authorize("admin"), getAllUsersAdmin);
+router.patch("/admin/users/:id", protect, authorize("admin"), updateUserAdmin);
+router.delete("/admin/users/:id", protect, authorize("admin"), deleteUserAdmin);
 
 export default router;

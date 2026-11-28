@@ -3,6 +3,7 @@ import ServiceRequest from "../models/ServiceRequest.js";
 import Technician from "../models/Technician.js";
 import SystemLog from "../models/SystemLog.js";
 import { logSystemEvent } from "../services/auditLogger.js";
+import { createNotification } from "./notificationController.js";
 import {
   calculateDistanceAndETA,
   selectFastestTechnician,
@@ -181,6 +182,10 @@ export const createServiceRequest = async (req, res) => {
         "request:updated",
         responseRequest
       );
+      io.to(`user:${req.user._id.toString()}`).emit(
+        "customer:request:updated",
+        responseRequest
+      );
 
       // 2. Notify assigned technician immediately in real-time
       if (claimedTechnician) {
@@ -256,6 +261,91 @@ export const getMyServiceRequests = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to fetch your service requests.",
+    });
+  }
+};
+
+// Customer: Retrieve consolidated dashboard metrics & live patrol units summary
+export const getCustomerDashboardSummary = async (req, res) => {
+  try {
+    const customerId = req.user._id;
+
+    const [myRequests, availableTechs, allCompletedRequests] = await Promise.all([
+      ServiceRequest.find({ customer: customerId })
+        .populate({
+          path: "assignedTechnician",
+          populate: {
+            path: "user",
+            select: "name phone",
+          },
+        })
+        .sort({ createdAt: -1 })
+        .lean(),
+      Technician.find({ isApproved: true, availability: "available" }).lean(),
+      ServiceRequest.find({ status: "completed" })
+        .select("createdAt acceptedAt completedAt")
+        .lean(),
+    ]);
+
+    const activeRequests = myRequests.filter(
+      (r) => !["completed", "cancelled"].includes(r.status)
+    );
+    const completedRequests = myRequests.filter((r) => r.status === "completed");
+
+    // Breakdown available patrol specialists by emergency trade
+    const byTrade = {
+      plumbing: { available: 0, eta: "6-8 mins" },
+      electrical: { available: 0, eta: "8-10 mins" },
+      ac_repair: { available: 0, eta: "10-12 mins" },
+      appliance_repair: { available: 0, eta: "12-14 mins" },
+    };
+
+    availableTechs.forEach((tech) => {
+      if (Array.isArray(tech.skills)) {
+        tech.skills.forEach((skill) => {
+          if (byTrade[skill]) {
+            byTrade[skill].available += 1;
+          }
+        });
+      }
+    });
+
+    // Compute platform average dispatch response seconds
+    let totalResponseSeconds = 0;
+    let responseCount = 0;
+    for (const r of allCompletedRequests) {
+      if (r.acceptedAt && r.createdAt) {
+        const diff = (new Date(r.acceptedAt) - new Date(r.createdAt)) / 1000;
+        if (diff > 0 && diff < 3600) {
+          totalResponseSeconds += diff;
+          responseCount++;
+        }
+      }
+    }
+
+    const avgResponseSeconds =
+      responseCount > 0 ? Math.round(totalResponseSeconds / responseCount) : 42;
+
+    return res.status(200).json({
+      success: true,
+      summary: {
+        activeUnitsCount: availableTechs.length,
+        byTrade,
+        avgResponseSeconds,
+        myStats: {
+          totalCalls: myRequests.length,
+          activeEmergencies: activeRequests.length,
+          resolvedRepairs: completedRequests.length,
+        },
+        activeRequests,
+        recentRequests: myRequests.slice(0, 6),
+      },
+    });
+  } catch (error) {
+    console.error("Customer dashboard summary error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to retrieve dashboard summary.",
     });
   }
 };
@@ -337,13 +427,18 @@ export const cancelServiceRequest = async (req, res) => {
     }
 
     const assignedTechId = serviceRequest.assignedTechnician;
+    const { reason } = req.body || {};
 
     serviceRequest.status = "cancelled";
     serviceRequest.acceptanceDeadline = null;
+    serviceRequest.cancellationReason = reason || "Customer requested cancellation";
+    serviceRequest.cancelledAt = new Date();
+    serviceRequest.cancelledBy = "customer";
+
     serviceRequest.statusLogs.push({
       status: "cancelled",
       timestamp: new Date(),
-      note: "Emergency request was cancelled by customer",
+      note: reason ? `Cancelled by customer: ${reason}` : "Emergency request was cancelled by customer",
     });
     await serviceRequest.save();
 
@@ -355,7 +450,7 @@ export const cancelServiceRequest = async (req, res) => {
       serviceType: serviceRequest.serviceType,
       previousStatus: serviceRequest.status,
       newStatus: "cancelled",
-      details: `Emergency request #${serviceRequest._id.toString().slice(-6)} cancelled by customer`,
+      details: `Emergency request #${serviceRequest._id.toString().slice(-6)} cancelled by customer${reason ? ` (Reason: ${reason})` : ""}`,
     });
 
     // Release technician if assigned
@@ -377,6 +472,10 @@ export const cancelServiceRequest = async (req, res) => {
     const io = req.app.get("io");
     if (io) {
       io.to(`request:${serviceRequest._id}`).emit("request:updated", serviceRequest);
+      io.to(`user:${req.user._id.toString()}`).emit(
+        "customer:request:updated",
+        serviceRequest
+      );
       if (assignedTechId) {
         io.to(`technician:${assignedTechId.toString()}`).emit(
           "job:cancelled",
@@ -673,6 +772,7 @@ export const getAdminAnalytics = async (req, res) => {
         unassignedJobs: unassignedCount,
         kpis: {
           avgResponseTimeSeconds,
+          averageResponseSeconds: avgResponseTimeSeconds,
           responseTimeReductionPct,
           avgCompletionMinutes,
           technicianUtilizationRate,
@@ -775,6 +875,10 @@ export const adminManualAssign = async (req, res) => {
     const io = req.app.get("io");
     if (io) {
       io.to(`request:${request._id}`).emit("request:updated", updated);
+      if (updated.customer?._id || updated.customer) {
+        const custId = (updated.customer._id || updated.customer).toString();
+        io.to(`user:${custId}`).emit("customer:request:updated", updated);
+      }
       io.to(`technician:${technician._id.toString()}`).emit(
         "job:assigned",
         updated
@@ -838,3 +942,105 @@ export const getAdminSystemLogs = async (req, res) => {
     });
   }
 };
+
+// Admin: delete obsolete/test service request
+export const deleteServiceRequestAdmin = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ success: false, message: "Invalid request ID." });
+    }
+
+    const request = await ServiceRequest.findById(id);
+    if (!request) {
+      return res.status(404).json({ success: false, message: "Service request not found." });
+    }
+
+    if (request.assignedTechnician) {
+      await Technician.findOneAndUpdate(
+        { _id: request.assignedTechnician, activeJob: request._id },
+        { $set: { activeJob: null, availability: "available" } }
+      );
+    }
+
+    await ServiceRequest.deleteOne({ _id: id });
+
+    return res.status(200).json({
+      success: true,
+      message: "Service request deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete service request error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to delete service request.",
+    });
+  }
+};
+
+// Customer: delete completed or cancelled service record from history
+export const deleteServiceRequestCustomer = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ success: false, message: "Invalid request ID." });
+    }
+
+    const request = await ServiceRequest.findOne({ _id: id, customer: req.user._id });
+    if (!request) {
+      return res.status(404).json({ success: false, message: "Service record not found." });
+    }
+
+    if (["in_progress", "on_the_way"].includes(request.status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Active in-flight emergencies cannot be deleted while specialist is en route. Please cancel the request first.",
+      });
+    }
+
+    if (request.assignedTechnician) {
+      await Technician.findOneAndUpdate(
+        { _id: request.assignedTechnician, activeJob: request._id },
+        { $set: { activeJob: null, availability: "available" } }
+      );
+    }
+
+    await ServiceRequest.deleteOne({ _id: id });
+
+    return res.status(200).json({
+      success: true,
+      message: "Service record deleted from history successfully.",
+      deletedId: id,
+    });
+  } catch (error) {
+    console.error("Delete customer service record error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to delete service record.",
+    });
+  }
+};
+
+// Customer: Clear all previous completed & cancelled service history
+export const clearCustomerServiceHistory = async (req, res) => {
+  try {
+    const result = await ServiceRequest.deleteMany({
+      customer: req.user._id,
+      status: { $in: ["completed", "cancelled", "unassigned"] },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: `Cleared ${result.deletedCount} past records from service history.`,
+      deletedCount: result.deletedCount,
+    });
+  } catch (error) {
+    console.error("Clear customer service history error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to clear service history.",
+    });
+  }
+};
+
+

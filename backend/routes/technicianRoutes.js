@@ -6,10 +6,17 @@ import {
   getAllTechnicians,
   approveTechnician,
   createTechnician,
+  updateTechnicianAdmin,
+  deleteTechnicianAdmin,
+  inviteTechnician,
+  getInviteDetails,
+  acceptTechnicianInvite,
+  resendTechnicianInvite,
 } from "../controllers/technicianController.js";
 import {
   getMyAssignedJobs,
   acceptJob,
+  declineJob,
   startTripJob,
   startJob,
   completeJob,
@@ -22,7 +29,11 @@ import {
 
 const router = express.Router();
 
-// All routes require authentication
+// Public invitation routes (no authentication required)
+router.get("/invite-details", getInviteDetails);
+router.post("/accept-invite", acceptTechnicianInvite);
+
+// All routes below require authentication
 router.use(protect);
 
 // Technician profile: available after admin approval
@@ -64,6 +75,13 @@ router.patch(
 );
 
 router.patch(
+  "/jobs/:id/decline",
+  authorize("technician"),
+  requireApprovedTechnician,
+  declineJob
+);
+
+router.patch(
   "/jobs/:id/start-trip",
   authorize("technician"),
   requireApprovedTechnician,
@@ -86,6 +104,18 @@ router.patch(
 
 // Admin routes
 router.post(
+  "/invite",
+  authorize("admin"),
+  inviteTechnician
+);
+
+router.post(
+  "/:id/resend-invite",
+  authorize("admin"),
+  resendTechnicianInvite
+);
+
+router.post(
   "/",
   authorize("admin"),
   createTechnician
@@ -101,6 +131,18 @@ router.patch(
   "/:id/approve",
   authorize("admin"),
   approveTechnician
+);
+
+router.patch(
+  "/:id",
+  authorize("admin"),
+  updateTechnicianAdmin
+);
+
+router.delete(
+  "/:id",
+  authorize("admin"),
+  deleteTechnicianAdmin
 );
 
 export default router;

@@ -13,6 +13,7 @@ import { fileURLToPath } from "url";
 import authRoutes from "./routes/authRoutes.js";
 import technicianRoutes from "./routes/technicianRoutes.js";
 import serviceRequestRoutes from "./routes/serviceRequestRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
 
 import User from "./models/User.js";
 import Technician from "./models/Technician.js";
@@ -30,7 +31,26 @@ const app = express();
 const httpServer = createServer(app);
 
 const PORT = process.env.PORT || 5000;
-const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
+const clientUrlEnv = process.env.CLIENT_URL || "http://localhost:5173";
+const allowedOrigins = clientUrlEnv
+  .split(",")
+  .map((u) => u.trim())
+  .filter(Boolean);
+
+const isOriginAllowed = (origin) => {
+  if (!origin) return true;
+  if (clientUrlEnv === "*" || allowedOrigins.includes("*")) return true;
+  if (allowedOrigins.includes(origin)) return true;
+  if (
+    origin.endsWith(".onrender.com") ||
+    origin.endsWith(".vercel.app") ||
+    origin.includes("localhost") ||
+    origin.includes("127.0.0.1")
+  ) {
+    return true;
+  }
+  return false;
+};
 
 let stopAssignmentTimeoutWorker = null;
 let isShuttingDown = false;
@@ -41,8 +61,11 @@ let isShuttingDown = false;
 
 const io = new Server(httpServer, {
   cors: {
-    origin: CLIENT_URL,
+    origin: (origin, callback) => {
+      callback(null, isOriginAllowed(origin));
+    },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true,
   },
 });
 
@@ -57,7 +80,9 @@ app.use(helmet({ crossOriginResourcePolicy: false }));
 
 app.use(
   cors({
-    origin: CLIENT_URL,
+    origin: (origin, callback) => {
+      callback(null, isOriginAllowed(origin));
+    },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     credentials: true,
   })
@@ -91,6 +116,7 @@ app.use(
 app.use("/api/auth", authRoutes);
 app.use("/api/technicians", technicianRoutes);
 app.use("/api/service-requests", serviceRequestRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Image upload endpoint
 app.post("/api/upload", protect, upload.single("image"), (req, res) => {
@@ -293,8 +319,8 @@ const startServer = async () => {
     // Start the timeout worker
     stopAssignmentTimeoutWorker = startAssignmentTimeoutWorker(io);
 
-    httpServer.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
+    httpServer.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running at http://0.0.0.0:${PORT}`);
       console.log(`Health check: http://localhost:${PORT}/api/health`);
       console.log(
         `Assignment timeout: ${

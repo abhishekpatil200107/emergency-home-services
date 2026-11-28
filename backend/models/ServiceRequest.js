@@ -173,6 +173,22 @@ const serviceRequestSchema = new mongoose.Schema(
       default: [],
     },
 
+    cancellationReason: {
+      type: String,
+      default: null,
+      maxlength: 500,
+    },
+
+    cancelledAt: {
+      type: Date,
+      default: null,
+    },
+
+    cancelledBy: {
+      type: String,
+      default: null,
+    },
+
     statusLogs: [
       {
         status: { type: String, required: true },

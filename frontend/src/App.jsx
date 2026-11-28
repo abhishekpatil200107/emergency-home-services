@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import HomePage from "./HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage.jsx";
 import RequestPage from "./pages/RequestPage.jsx";
 import RequestDetailsPage from "./pages/RequestDetailsPage.jsx";
 import TechnicianDashboard from "./pages/TechnicianDashboard.jsx";
@@ -10,6 +11,7 @@ import AdminDashboard from "./pages/AdminDashboard.jsx";
 import CustomerDashboard from "./pages/CustomerDashboard.jsx";
 import ServiceHistoryPage from "./pages/ServiceHistoryPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
+import AcceptInvitePage from "./pages/AcceptInvitePage.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import GuestRoute from "./components/GuestRoute.jsx";
@@ -39,6 +41,19 @@ export default function App() {
             </GuestRoute>
           }
         />
+
+        <Route
+          path="/forgot-password"
+          element={
+            <GuestRoute>
+              <ForgotPasswordPage />
+            </GuestRoute>
+          }
+        />
+
+        {/* Technician email invitation acceptance */}
+        <Route path="/technician/accept-invite" element={<AcceptInvitePage />} />
+        <Route path="/accept-invite" element={<AcceptInvitePage />} />
 
         {/* Customer-only pages */}
         <Route element={<ProtectedRoute allowedRoles={["customer"]} />}>

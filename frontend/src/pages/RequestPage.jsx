@@ -1,62 +1,75 @@
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
-  ShieldAlert,
-  Wrench,
+  Flame,
+  Zap,
+  Snowflake,
+  Settings,
+  AlertTriangle,
   MapPin,
-  FileText,
-  ArrowLeft,
-  Send,
-  LoaderCircle,
+  Clock,
+  CheckCircle2,
+  AlertCircle,
   Camera,
   Upload,
   X,
-  Zap,
-  Flame,
-  Wind,
-  Tv,
-  CheckCircle,
-  AlertCircle,
+  ArrowLeft,
   Navigation,
+  ShieldAlert,
+  Send,
+  LoaderCircle,
+  Radio,
+  ShieldCheck,
+  PhoneCall,
+  Sparkles,
 } from "lucide-react";
-import Navbar from "../components/Navbar";
 import api from "../api/axios";
 
 const SERVICES = [
   {
     value: "plumbing",
-    label: "Plumbing Emergency",
-    desc: "Pipe leaks, flooding, clogs",
+    label: "Emergency Plumbing",
+    badge: "24/7 Priority",
+    desc: "Pipe bursts, severe flooding, drain overflows",
     icon: Flame,
     color: "from-blue-600 to-cyan-500",
+    borderHighlight: "border-blue-200 hover:border-blue-400",
+    eta: "~8-10m",
+    chips: ["Burst Pipe / Flooding", "Clogged Main Drain", "Water Heater Leak", "Sewage Backup"],
   },
   {
     value: "electrical",
     label: "Electrical Hazard",
-    desc: "Short circuits, sparks, power loss",
+    badge: "High Danger",
+    desc: "Short circuits, sparks, smoke, total blackout",
     icon: Zap,
-    color: "from-amber-500 to-yellow-400",
+    color: "from-amber-500 to-orange-500",
+    borderHighlight: "border-amber-200 hover:border-amber-400",
+    eta: "~6-8m",
+    chips: ["Sparks from Breaker Panel", "Complete Power Blackout", "Burning Wire Odor", "Outlet Smoking"],
   },
   {
     value: "ac_repair",
-    label: "AC Breakdown",
-    desc: "Gas leaks, compressor failure",
-    icon: Wind,
-    color: "from-teal-500 to-emerald-400",
+    label: "AC & HVAC Failure",
+    badge: "Same Day",
+    desc: "Refrigerant gas leak, compressor breakdown",
+    icon: Snowflake,
+    color: "from-teal-500 to-emerald-500",
+    borderHighlight: "border-teal-200 hover:border-teal-400",
+    eta: "~10-12m",
+    chips: ["Compressor Shut Off", "Refrigerant Gas Leak", "Blowing Hot Air", "Water Leaking from Unit"],
   },
   {
     value: "appliance_repair",
-    label: "Appliance Failure",
-    desc: "Refrigerators, washing machines",
-    icon: Tv,
-    color: "from-indigo-600 to-purple-500",
+    label: "Critical Appliance",
+    badge: "OEM Verified",
+    desc: "Refrigerator, washing machine, stove failure",
+    icon: Settings,
+    color: "from-indigo-600 to-purple-600",
+    borderHighlight: "border-purple-200 hover:border-purple-400",
+    eta: "~12-14m",
+    chips: ["Refrigerator Not Cooling", "Washing Machine Flood", "Oven / Range Failure", "Motor Vibration"],
   },
-];
-
-const PRESET_LOCATIONS = [
-  { name: "Pune - FC Road", lat: 18.5204, lng: 73.8567, address: "FC Road, Shivajinagar, Pune" },
-  { name: "Pune - Kothrud", lat: 18.5074, lng: 73.8077, address: "Paud Road, Kothrud, Pune" },
-  { name: "Pune - Viman Nagar", lat: 18.5679, lng: 73.9143, address: "Phoenix Marketcity Area, Viman Nagar, Pune" },
 ];
 
 export default function RequestPage() {
@@ -64,20 +77,14 @@ export default function RequestPage() {
   const [searchParams] = useSearchParams();
   const fileInputRef = useRef(null);
 
-  const initialService = SERVICES.some(
-    (s) => s.value === searchParams.get("service")
-  )
-    ? searchParams.get("service")
-    : "plumbing";
-
   const [form, setForm] = useState({
-    serviceType: initialService,
+    serviceType: "plumbing",
     description: "",
     urgency: "emergency",
     address: "",
-    latitude: "18.5204",
-    longitude: "73.8567",
-    imageUrl: "",
+    latitude: 18.5204,
+    longitude: 73.8567,
+    image: null,
   });
 
   const [imagePreview, setImagePreview] = useState(null);
@@ -87,51 +94,51 @@ export default function RequestPage() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
+  useEffect(() => {
+    const serviceParam = searchParams.get("service");
+    if (serviceParam && SERVICES.some((s) => s.value === serviceParam)) {
+      setForm((prev) => ({ ...prev, serviceType: serviceParam }));
+    }
+  }, [searchParams]);
+
   const handleChange = (e) => {
-    setForm((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleApplyPreset = (preset) => {
-    setForm((prev) => ({
-      ...prev,
-      latitude: String(preset.lat),
-      longitude: String(preset.lng),
-      address: preset.address,
-    }));
-    setMessage(`Location preset applied: ${preset.name}`);
+  const handleChipClick = (chipText) => {
+    setForm((prev) => {
+      const existing = prev.description.trim();
+      const newDesc = existing ? `${existing}. Symptom: ${chipText}` : chipText;
+      return { ...prev, description: newDesc };
+    });
   };
 
   const getLocation = () => {
-    setError("");
-    setMessage("");
-
     if (!navigator.geolocation) {
-      setError("Your browser does not support GPS location access.");
+      setError("Geolocation is not supported by your browser.");
       return;
     }
 
     setLocating(true);
+    setError("");
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setForm((prev) => ({
           ...prev,
-          latitude: String(pos.coords.latitude.toFixed(6)),
-          longitude: String(pos.coords.longitude.toFixed(6)),
+          latitude: parseFloat(pos.coords.latitude.toFixed(6)),
+          longitude: parseFloat(pos.coords.longitude.toFixed(6)),
+          address: prev.address || "Detected GPS Location Pin",
         }));
-        setMessage("GPS coordinates detected accurately!");
         setLocating(false);
+        setMessage("Live GPS coordinates locked via browser hardware.");
       },
       (err) => {
-        setError(
-          "Could not retrieve GPS location. You can select a preset or type coordinates manually."
-        );
         setLocating(false);
+        setError(`GPS lock failed: ${err.message}. Using default sector.`);
       },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      { timeout: 10000, enableHighAccuracy: true }
     );
   };
 
@@ -140,38 +147,27 @@ export default function RequestPage() {
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
-      setError("Please select a valid image file (JPEG, PNG, WEBP).");
+      setError("Please select a valid image file (PNG, JPG, WEBP).");
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Image size must be less than 5 MB.");
-      return;
-    }
+    const previewUrl = URL.createObjectURL(file);
+    setImagePreview(previewUrl);
 
-    // Show local preview immediately
-    const reader = new FileReader();
-    reader.onload = () => setImagePreview(reader.result);
-    reader.readAsDataURL(file);
+    const formData = new FormData();
+    formData.append("image", file);
 
-    // Upload to server
     setUploadingImage(true);
     setError("");
 
     try {
-      const formData = new FormData();
-      formData.append("image", file);
-
-      const response = await api.post("/upload", formData, {
+      const res = await api.post("/service-requests/upload", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-
-      if (response.data.imageUrl) {
-        setForm((prev) => ({ ...prev, imageUrl: response.data.imageUrl }));
-        setMessage("Issue photo uploaded successfully.");
-      }
+      setForm((prev) => ({ ...prev, image: res.data.imageUrl }));
+      setMessage("Damage photo uploaded successfully.");
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to upload image.");
+      setError(err.response?.data?.message || "Failed to upload photo.");
       setImagePreview(null);
     } finally {
       setUploadingImage(false);
@@ -180,7 +176,7 @@ export default function RequestPage() {
 
   const handleRemoveImage = () => {
     setImagePreview(null);
-    setForm((prev) => ({ ...prev, imageUrl: "" }));
+    setForm((prev) => ({ ...prev, image: null }));
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
@@ -189,16 +185,8 @@ export default function RequestPage() {
     setError("");
     setMessage("");
 
-    if (!form.latitude || !form.longitude) {
-      setError("Please provide latitude and longitude coordinates.");
-      return;
-    }
-
-    const lat = Number(form.latitude);
-    const lng = Number(form.longitude);
-
-    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-      setError("Coordinates are out of valid range.");
+    if (!form.address.trim()) {
+      setError("Please enter a destination address or use GPS locate.");
       return;
     }
 
@@ -210,126 +198,197 @@ export default function RequestPage() {
         description: form.description.trim(),
         urgency: form.urgency,
         address: form.address.trim(),
-        latitude: lat,
-        longitude: lng,
-        imageUrl: form.imageUrl || null,
+        latitude: parseFloat(form.latitude),
+        longitude: parseFloat(form.longitude),
+        image: form.image || undefined,
       };
 
-      const response = await api.post("/service-requests", payload);
-      const reqData = response.data.data || response.data.request || response.data;
+      const res = await api.post("/service-requests", payload);
+      const newRequest = res.data.request || res.data.data;
 
-      setMessage(
-        reqData.status === "assigned"
-          ? "Emergency dispatched! Nearest technician successfully assigned."
-          : "Emergency request received. System searching for available technicians."
-      );
-
+      setMessage("Emergency SOS dispatched! Redirecting to live radar tracking...");
       setTimeout(() => {
-        navigate(`/request/${reqData._id}`);
-      }, 1000);
+        navigate(`/request/${newRequest._id}`);
+      }, 900);
     } catch (err) {
-      if (err.response?.status === 401) {
-        navigate("/login");
-        return;
-      }
-      setError(err.response?.data?.message || "Failed to dispatch emergency request.");
-    } finally {
+      setError(
+        err.response?.data?.message || "Failed to dispatch request. Please try again."
+      );
       setLoading(false);
     }
   };
 
-  return (
-    <div className="min-h-screen bg-mesh flex flex-col font-sans">
-      <Navbar />
+  const activeService = SERVICES.find((s) => s.value === form.serviceType) || SERVICES[0];
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-8 sm:px-6">
-        <div className="mb-6">
-          <Link
-            to="/customer/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-800 transition mb-3"
-          >
-            <ArrowLeft size={14} /> Back to Dashboard
-          </Link>
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-blue-100 text-blue-600">
-              <ShieldAlert size={24} />
+  return (
+    <div className="space-y-6">
+      {/* 1. Sleek Luminous Dispatch Header */}
+      <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+        
+        <div>
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-mono">
+              <Sparkles size={12} className="text-blue-600" />
+              Rapid Auto-Dispatch Engine
             </span>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Request Emergency Home Service
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-600">
-                The auto-dispatch engine assigns the nearest verified technician in real time.
-              </p>
-            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono bg-slate-100 text-slate-700 border border-slate-200/70 shadow-2xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              &lt; 45s Proximity SLA Lock
+            </span>
           </div>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display leading-[1.08]">
+            Emergency Service Dispatch Desk
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl font-medium">
+            Algorithmically route the closest certified specialist to your location via real-time proximity routing.
+          </p>
         </div>
 
-        {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-sm flex items-center gap-2.5">
-            <AlertCircle size={20} className="text-red-600 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
+        <Link
+          to="/customer/dashboard"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-extrabold text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200 shrink-0"
+        >
+          <ArrowLeft size={14} className="stroke-[2.5]" />
+          <span>Back to Dashboard</span>
+        </Link>
+      </div>
 
-        {message && (
-          <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-sm flex items-center gap-2.5">
-            <CheckCircle size={20} className="text-emerald-600 shrink-0" />
-            <span>{message}</span>
-          </div>
-        )}
+      {error && (
+        <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-xs sm:text-sm font-semibold flex items-center gap-2.5 shadow-2xs">
+          <AlertCircle size={18} className="text-red-600 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Step 1: Service Category Selection */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
-              <span className="h-6 w-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">1</span>
-              Select Service Category
-            </h2>
+      {message && (
+        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs sm:text-sm font-semibold flex items-center gap-2.5 shadow-2xs">
+          <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
+          <span>{message}</span>
+        </div>
+      )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {/* 2. DUAL-COLUMN EMERGENCY COCKPIT */}
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* ========================================================= */}
+        {/* LEFT COLUMN (7 COLS): Trade Selection, Priority & Dossier */}
+        {/* ========================================================= */}
+        <div className="lg:col-span-7 space-y-6">
+          {/* Step 1: Emergency Trade Cards */}
+          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+                  1
+                </span>
+                <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
+                  Select Emergency Trade
+                </h2>
+              </div>
+              <span className="text-[11px] font-mono font-black uppercase text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200/80 shadow-2xs">
+                ACTIVE: {activeService.label.toUpperCase()}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {SERVICES.map((srv) => {
                 const Icon = srv.icon;
                 const isSelected = form.serviceType === srv.value;
 
                 return (
-                  <button
-                    type="button"
+                  <div
                     key={srv.value}
                     onClick={() => setForm({ ...form, serviceType: srv.value })}
-                    className={`p-4 rounded-xl border text-left transition flex items-start gap-3.5 ${
+                    className={`p-5 rounded-2xl border-2 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden group ${
                       isSelected
-                        ? "border-blue-600 bg-blue-50/60 ring-2 ring-blue-500/20"
-                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                        ? "bg-gradient-to-b from-blue-50/60 to-white border-blue-600 ring-4 ring-blue-500/15 shadow-lg shadow-blue-500/10 scale-[1.01]"
+                        : "bg-white hover:bg-slate-50/80 border-slate-200/90 hover:border-slate-300 hover:shadow-md"
                     }`}
                   >
-                    <div
-                      className={`h-10 w-10 rounded-xl bg-gradient-to-tr ${srv.color} text-white flex items-center justify-center shrink-0 shadow-sm`}
-                    >
-                      <Icon size={20} />
-                    </div>
+                    {isSelected && (
+                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+                    )}
+
                     <div>
-                      <h3 className="font-bold text-slate-900 text-sm">{srv.label}</h3>
-                      <p className="text-xs text-slate-500 mt-0.5">{srv.desc}</p>
+                      <div className="flex items-center justify-between mb-3.5">
+                        <div
+                          className={`h-11 w-11 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                            isSelected
+                              ? "bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30 scale-105"
+                              : "bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600"
+                          }`}
+                        >
+                          <Icon size={20} className={isSelected ? "stroke-[2.5]" : ""} />
+                        </div>
+
+                        <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                          isSelected
+                            ? "bg-blue-600 text-white border-blue-600 shadow-2xs font-mono"
+                            : "bg-slate-100 text-slate-600 border-slate-200 font-mono"
+                        }`}>
+                          {srv.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="font-black text-slate-950 text-base font-display mb-1.5 tracking-tight group-hover:text-blue-600 transition-colors">
+                        {srv.label}
+                      </h3>
+                      <p className="text-xs text-slate-500 leading-relaxed font-medium">{srv.desc}</p>
                     </div>
-                  </button>
+
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
+                      <span className="text-slate-600 font-bold flex items-center gap-1.5">
+                        <Clock size={13} className="text-blue-600" /> ETA {srv.eta}
+                      </span>
+                      <span className={isSelected ? "text-blue-600 font-black flex items-center gap-1" : "text-slate-400 font-bold"}>
+                        {isSelected ? "✓ SELECTED" : "SELECT"}
+                      </span>
+                    </div>
+                  </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Step 2: Emergency Urgency Tag */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
-              <span className="h-6 w-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">2</span>
-              Priority & Emergency Level
-            </h2>
+          {/* Step 2: Urgency Level */}
+          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+              <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+                2
+              </span>
+              <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
+                Emergency Priority Level
+              </h2>
+            </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               {[
-                { value: "emergency", label: "Emergency", badge: "Immediate Auto-Dispatch (~10m)" },
-                { value: "high", label: "High Urgency", badge: "Within 30 mins" },
-                { value: "normal", label: "Standard", badge: "Today" },
+                { 
+                  value: "emergency", 
+                  label: "Critical Danger", 
+                  badge: "Auto-deploy <10m", 
+                  selectedClass: "border-red-600 bg-gradient-to-b from-red-50 to-white text-red-950 ring-4 ring-red-500/15 shadow-md shadow-red-500/10",
+                  badgeClass: "bg-red-600 text-white"
+                },
+                { 
+                  value: "high", 
+                  label: "High Urgency", 
+                  badge: "Within 30 mins", 
+                  selectedClass: "border-amber-500 bg-gradient-to-b from-amber-50 to-white text-amber-950 ring-4 ring-amber-500/15 shadow-md shadow-amber-500/10",
+                  badgeClass: "bg-amber-600 text-white"
+                },
+                { 
+                  value: "normal", 
+                  label: "Standard Repair", 
+                  badge: "Same-day window", 
+                  selectedClass: "border-blue-600 bg-gradient-to-b from-blue-50 to-white text-blue-950 ring-4 ring-blue-500/15 shadow-md shadow-blue-500/10",
+                  badgeClass: "bg-blue-600 text-white"
+                },
               ].map((urg) => {
                 const isSelected = form.urgency === urg.value;
                 return (
@@ -337,196 +396,226 @@ export default function RequestPage() {
                     type="button"
                     key={urg.value}
                     onClick={() => setForm({ ...form, urgency: urg.value })}
-                    className={`p-3.5 rounded-xl border text-center transition ${
+                    className={`p-4 rounded-2xl border-2 text-center transition-all duration-200 cursor-pointer flex flex-col items-center justify-center ${
                       isSelected
-                        ? urg.value === "emergency"
-                          ? "border-amber-500 bg-amber-50 text-amber-900 ring-2 ring-amber-500/20"
-                          : "border-blue-600 bg-blue-50 text-blue-900 ring-2 ring-blue-500/20"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        ? `${urg.selectedClass} font-black scale-[1.02]`
+                        : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 font-bold"
                     }`}
                   >
-                    <p className="font-extrabold text-sm">{urg.label}</p>
-                    <p className="text-[10px] text-slate-500 mt-1">{urg.badge}</p>
+                    <p className="text-xs sm:text-sm font-black font-display tracking-tight">{urg.label}</p>
+                    <span className={`inline-block text-[10px] font-mono font-bold mt-1.5 px-2.5 py-0.5 rounded-full ${
+                      isSelected ? urg.badgeClass : "bg-slate-100 text-slate-500"
+                    }`}>
+                      {urg.badge}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Step 3: Location Detection & Address */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                <span className="h-6 w-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">3</span>
-                Emergency Location & GPS
+          {/* Step 3: Issue Description & Media */}
+          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+              <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+                3
+              </span>
+              <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
+                Describe Incident & Symptoms
               </h2>
-
-              <button
-                type="button"
-                onClick={getLocation}
-                disabled={locating}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition disabled:opacity-50"
-              >
-                <Navigation size={14} className={locating ? "animate-spin" : ""} />
-                {locating ? "Acquiring GPS..." : "Detect Live GPS"}
-              </button>
             </div>
 
-            {/* Quick Presets */}
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-500 font-medium">Quick Presets:</span>
-              {PRESET_LOCATIONS.map((preset) => (
-                <button
-                  type="button"
-                  key={preset.name}
-                  onClick={() => handleApplyPreset(preset)}
-                  className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold"
-                >
-                  {preset.name}
-                </button>
-              ))}
+            <div>
+              <label className="block text-[11px] font-black uppercase text-slate-700 mb-2">
+                Detailed Emergency Description
+              </label>
+              <textarea
+                rows={3}
+                name="description"
+                value={form.description}
+                onChange={handleChange}
+                placeholder="e.g. Major water pipe burst under bathroom sink, water flowing rapidly into hallway..."
+                className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/70 border border-slate-300 text-slate-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition shadow-inner leading-relaxed"
+              />
             </div>
 
-            <div className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">
-                  Street Address / Landmark
-                </label>
-                <input
-                  type="text"
-                  name="address"
-                  value={form.address}
-                  onChange={handleChange}
-                  required
-                  placeholder="e.g. Flat 302, Green Avenue, FC Road, Pune"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                />
-              </div>
+            {/* Image / Evidence Upload */}
+            <div>
+              <label className="block text-[11px] font-black uppercase text-slate-700 mb-2 flex items-center gap-1.5">
+                <Camera size={15} className="text-blue-600" />
+                <span>Damage Photo / Visual Evidence (Optional)</span>
+              </label>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Latitude
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    name="latitude"
-                    value={form.latitude}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50 font-mono"
+              {imagePreview ? (
+                <div className="relative inline-block border-2 border-slate-200 rounded-2xl overflow-hidden p-1.5 bg-slate-50 shadow-md">
+                  <img
+                    src={imagePreview}
+                    alt="Damage Preview"
+                    className="h-36 w-56 object-cover rounded-xl"
                   />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Longitude
-                  </label>
-                  <input
-                    type="number"
-                    step="any"
-                    name="longitude"
-                    value={form.longitude}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50 font-mono"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Step 4: Issue Description & Image Upload */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <h2 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
-              <span className="h-6 w-6 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center font-bold">4</span>
-              Problem Description & Photo
-            </h2>
-
-            <div className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">
-                  Describe the Emergency / Symptoms
-                </label>
-                <textarea
-                  rows={3}
-                  name="description"
-                  value={form.description}
-                  onChange={handleChange}
-                  required
-                  placeholder="Describe what happened (e.g. water leaking heavily from kitchen pipe valve, sparks from AC unit)..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                />
-              </div>
-
-              {/* Image Upload Input */}
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide flex items-center gap-1.5">
-                  <Camera size={15} /> Attach Issue Photo (Optional)
-                </label>
-
-                {imagePreview ? (
-                  <div className="relative inline-block border border-slate-200 rounded-xl overflow-hidden p-1 bg-slate-50">
-                    <img
-                      src={imagePreview}
-                      alt="Uploaded Issue Preview"
-                      className="h-36 w-auto object-cover rounded-lg"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleRemoveImage}
-                      className="absolute top-2 right-2 p-1.5 bg-slate-800 text-white rounded-full hover:bg-slate-900 shadow-md transition"
-                      title="Remove image"
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                ) : (
-                  <div
-                    onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50/20 transition flex flex-col items-center justify-center"
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    className="absolute top-3.5 right-3.5 p-1.5 bg-slate-950/80 hover:bg-slate-950 text-white rounded-full shadow-lg transition hover:scale-110 active:scale-95 cursor-pointer"
                   >
-                    <Upload size={24} className="text-slate-400 mb-2" />
-                    <p className="text-xs font-bold text-slate-700">
-                      {uploadingImage ? "Uploading image..." : "Click or drag photo of the damage/issue"}
-                    </p>
-                    <p className="text-[11px] text-slate-400 mt-1">
-                      PNG, JPG, WEBP up to 5 MB
-                    </p>
+                    <X size={15} />
+                  </button>
+                </div>
+              ) : (
+                <div
+                  onClick={() => fileInputRef.current?.click()}
+                  className="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50/30 transition-all duration-200 flex flex-col items-center justify-center group"
+                >
+                  <div className="h-12 w-12 rounded-2xl bg-slate-100 group-hover:bg-blue-50 text-slate-400 group-hover:text-blue-600 flex items-center justify-center mb-2 transition-all duration-200 group-hover:scale-110">
+                    <Upload size={22} className="stroke-[2.5]" />
                   </div>
-                )}
+                  <p className="text-xs sm:text-sm font-black text-slate-800 font-display">
+                    {uploadingImage ? "Uploading damage proof..." : "Upload photo of damage / issue"}
+                  </p>
+                  <p className="text-[11px] text-slate-400 font-mono mt-0.5">PNG, JPG, WEBP up to 5 MB</p>
+                </div>
+              )}
 
+              <input
+                type="file"
+                ref={fileInputRef}
+                accept="image/*"
+                onChange={handleImageFileChange}
+                className="hidden"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* ========================================================= */}
+        {/* RIGHT COLUMN (5 COLS): Live GPS Pin & Instant Deploy Card */}
+        {/* ========================================================= */}
+        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+                  4
+                </span>
+                <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
+                  Location & GPS Pin
+                </h2>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-black uppercase text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 shadow-2xs">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                LIVE GPS
+              </span>
+            </div>
+
+            {/* Auto GPS Detect Button */}
+            <button
+              type="button"
+              onClick={getLocation}
+              disabled={locating}
+              className="w-full py-3.5 px-4 rounded-full border border-blue-200 bg-blue-50/60 hover:bg-blue-100 text-blue-700 text-xs font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-xs hover:shadow-md hover:scale-[1.01] active:scale-95 cursor-pointer"
+            >
+              <Navigation size={15} className={locating ? "animate-spin text-blue-600" : "text-blue-600 stroke-[2.5]"} />
+              <span>{locating ? "Locking Browser GPS Hardware..." : "Lock Exact GPS Coordinates"}</span>
+            </button>
+
+            {/* Address Input */}
+            <div className="space-y-1.5">
+              <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600">
+                STREET ADDRESS / FLAT / LANDMARK
+              </label>
+              <input
+                type="text"
+                name="address"
+                value={form.address}
+                onChange={handleChange}
+                required
+                placeholder="e.g. Flat 302, Green Avenue, Main Boulevard, Pune"
+                className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/70 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition shadow-inner"
+              />
+            </div>
+
+            {/* Coordinates Lat / Lng */}
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label className="block text-[10px] font-mono font-black uppercase tracking-wider text-slate-500 mb-1">
+                  LATITUDE
+                </label>
                 <input
-                  type="file"
-                  ref={fileInputRef}
-                  accept="image/*"
-                  onChange={handleImageFileChange}
-                  className="hidden"
+                  type="number"
+                  step="any"
+                  name="latitude"
+                  value={form.latitude}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 font-mono font-bold text-slate-800"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-mono font-black uppercase tracking-wider text-slate-500 mb-1">
+                  LONGITUDE
+                </label>
+                <input
+                  type="number"
+                  step="any"
+                  name="longitude"
+                  value={form.longitude}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 font-mono font-bold text-slate-800"
                 />
               </div>
             </div>
-          </div>
 
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={loading || uploadingImage}
-            className="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-black text-base shadow-lg shadow-blue-500/25 transition flex items-center justify-center gap-2.5 disabled:opacity-50"
-          >
-            {loading ? (
-              <>
-                <LoaderCircle size={20} className="animate-spin" />
-                Matching Nearest Technician...
-              </>
-            ) : (
-              <>
-                <Send size={20} />
-                Dispatch Fastest Available Technician
-              </>
-            )}
-          </button>
-        </form>
-      </main>
+            {/* SLA Ticket Guarantee */}
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/30 border border-slate-200/90 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between text-slate-600">
+                <span className="font-medium">Dispatch Match SLA</span>
+                <span className="font-mono font-black text-blue-700">&lt; 45 Seconds</span>
+              </div>
+              <div className="flex items-center justify-between text-slate-600">
+                <span className="font-medium">Specialist Proximity Arrival</span>
+                <span className="font-mono font-black text-emerald-700">{activeService.eta ? `${activeService.eta} Guaranteed` : "~8–10m Guaranteed"}</span>
+              </div>
+              <div className="flex items-center justify-between text-slate-600">
+                <span className="font-medium">Quality & Safety Protocol</span>
+                <span className="font-bold text-slate-950">100% Certified Specialist</span>
+              </div>
+            </div>
+
+            {/* Giant Submit Button */}
+            <button
+              type="submit"
+              disabled={loading || uploadingImage}
+              className="relative w-full py-4.5 px-6 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2.5 overflow-hidden group cursor-pointer disabled:opacity-50"
+            >
+              {/* Gloss sweep */}
+              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+
+              {loading ? (
+                <>
+                  <LoaderCircle size={18} className="animate-spin text-white" />
+                  <span>Matching Proximity Specialist...</span>
+                </>
+              ) : (
+                <>
+                  <span className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
+                    <Send size={13} className="stroke-[2.5]" />
+                  </span>
+                  <span>DISPATCH EMERGENCY SPECIALIST NOW</span>
+                </>
+              )}
+            </button>
+            <p className="text-[11px] text-slate-400 text-center font-medium">
+              Real-time telemetry stream activates immediately upon dispatch confirmation.
+            </p>
+          </div>
+        </div>
+      </form>
     </div>
   );
 }

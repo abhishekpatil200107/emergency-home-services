@@ -132,57 +132,57 @@ export default function TechnicianLocationSharing() {
 
   return (
     <section className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm space-y-4">
-      <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20">
-          <Navigation size={20} className={sharing ? "animate-spin" : ""} />
+      <div className="flex items-start gap-3.5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-200/80 shadow-2xs">
+          <Navigation size={20} className={sharing ? "animate-spin text-blue-600" : "text-blue-600"} />
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-black text-slate-950 font-display">
               Live Vehicle Radar
             </h2>
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
                 sharing
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-slate-100 text-slate-600"
+                  ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                  : "bg-slate-100 text-slate-700 border border-slate-200"
               }`}
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  sharing ? "bg-emerald-500 animate-ping" : "bg-slate-400"
+                  sharing ? "bg-emerald-500" : "bg-slate-400"
                 }`}
               />
               {sharing ? "Broadcasting" : "Standby"}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-500 leading-relaxed">
-            Streams your real-time vehicle GPS coordinates to the customer Leaflet tracker and Admin HQ.
+          <p className="mt-1 text-xs text-slate-500 leading-relaxed font-medium">
+            Streams your real-time vehicle GPS coordinates to customer radar trackers and Admin HQ.
           </p>
         </div>
       </div>
 
-      <div className="rounded-2xl bg-slate-50 border border-slate-100 p-3.5 flex items-start gap-2.5 text-xs text-slate-700">
+      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 flex items-start gap-2.5 text-xs text-slate-700 font-medium">
         <Radio
           size={16}
           className={`shrink-0 mt-0.5 ${
-            sharing ? "text-emerald-600 animate-pulse" : "text-slate-400"
+            sharing ? "text-emerald-600" : "text-slate-400"
           }`}
         />
         <p className="leading-relaxed">{message}</p>
       </div>
 
       {lastLocation && (
-        <div className="space-y-1.5 p-3 rounded-2xl bg-blue-50/50 border border-blue-100 text-xs text-blue-900 font-mono">
-          <p className="flex items-center gap-1.5">
+        <div className="space-y-1.5 p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/80 text-xs text-blue-950 font-mono">
+          <p className="flex items-center gap-1.5 font-bold">
             <MapPin size={13} className="text-blue-600 shrink-0" />
             <span>
               Lat: {lastLocation.latitude.toFixed(6)}, Lng: {lastLocation.longitude.toFixed(6)}
             </span>
           </p>
-          <p className="text-[11px] text-blue-700/80">
-            Accuracy: ±{Math.round(lastLocation.accuracy)}m • Synced: {lastLocation.updatedAt.toLocaleTimeString()}
+          <p className="text-[11px] text-blue-800">
+            Accuracy: ±{Math.round(lastLocation.accuracy)}m | Synced: {lastLocation.updatedAt.toLocaleTimeString()}
           </p>
         </div>
       )}
@@ -193,7 +193,7 @@ export default function TechnicianLocationSharing() {
             type="button"
             onClick={startSharing}
             disabled={sending}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-blue-500/20 hover:from-blue-500 hover:to-indigo-500 transition disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 px-6 py-3.5 text-xs font-black uppercase tracking-wider text-white shadow-md shadow-blue-500/25 hover:scale-[1.02] active:scale-95 transition-all duration-200 disabled:opacity-50"
           >
             <Navigation size={15} />
             <span>Start Live GPS Radar</span>
@@ -202,9 +202,9 @@ export default function TechnicianLocationSharing() {
           <button
             type="button"
             onClick={stopSharing}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 px-4 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:bg-slate-900 transition"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-50 border border-slate-300 px-6 py-3.5 text-xs font-black uppercase tracking-wider text-slate-800 shadow-2xs hover:scale-[1.02] active:scale-95 transition"
           >
-            <Square size={14} />
+            <Square size={14} className="text-red-600" />
             <span>Pause GPS Radar Broadcast</span>
           </button>
         )}
