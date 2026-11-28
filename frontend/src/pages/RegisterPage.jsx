@@ -140,19 +140,6 @@ export default function RegisterPage() {
               </Link>
             </div>
 
-            {/* Segmented Tab Switcher */}
-            <div className="grid grid-cols-2 p-1.5 rounded-2xl bg-slate-100/80 border border-slate-200/60">
-              <Link
-                to="/login"
-                className="py-2 rounded-xl text-xs font-bold text-center text-slate-500 hover:text-slate-900 transition font-display"
-              >
-                Sign In
-              </Link>
-              <span className="py-2 rounded-xl text-xs font-black text-center bg-white text-slate-950 shadow-sm shadow-slate-200/80 font-display">
-                Create Account
-              </span>
-            </div>
-
             {/* Header Title */}
             <div className="space-y-1">
               <h1 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight font-display">
