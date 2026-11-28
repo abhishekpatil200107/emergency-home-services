@@ -19,6 +19,7 @@ import User from "./models/User.js";
 import Technician from "./models/Technician.js";
 import ServiceRequest from "./models/ServiceRequest.js";
 import { startAssignmentTimeoutWorker } from "./services/assignmentTimeoutWorker.js";
+import { ensureAdminAndInitialData } from "./services/autoSeedService.js";
 import { upload } from "./middleware/uploadMiddleware.js";
 import { protect } from "./middleware/authMiddleware.js";
 
@@ -315,6 +316,9 @@ const startServer = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
 
     console.log("MongoDB connected successfully.");
+
+    // Ensure Admin and baseline demo accounts exist on MongoDB Atlas
+    await ensureAdminAndInitialData();
 
     // Start the timeout worker
     stopAssignmentTimeoutWorker = startAssignmentTimeoutWorker(io);
