@@ -137,10 +137,10 @@ app.post(["/api/upload", "/upload"], protect, upload.single("image"), (req, res)
 });
 
 // =====================================================
-// HEALTH CHECKS
+// HEALTH & AUTO-SEED ENDPOINTS
 // =====================================================
 
-app.get("/", (req, res) => {
+app.get(["/", "/api"], (req, res) => {
   return res.status(200).json({
     success: true,
     message: "Emergency Home Services Auto-Dispatch API is running.",
@@ -148,15 +148,38 @@ app.get("/", (req, res) => {
   });
 });
 
-app.get("/api/health", (req, res) => {
+app.get(["/api/health", "/health"], async (req, res) => {
   const connected = mongoose.connection.readyState === 1;
+  let adminExists = false;
+  if (connected) {
+    try {
+      adminExists = (await User.exists({ role: "admin" })) !== null;
+    } catch {}
+  }
 
   return res.status(connected ? 200 : 503).json({
     success: connected,
     server: "running",
     database: connected ? "connected" : "disconnected",
+    adminConfigured: adminExists,
     timestamp: new Date().toISOString(),
   });
+});
+
+// Direct endpoint to trigger or verify database seeding on deployed cloud
+app.get(["/api/seed", "/seed"], async (req, res) => {
+  try {
+    await ensureAdminAndInitialData();
+    return res.status(200).json({
+      success: true,
+      message: "Database seeded successfully. Admin account: adminhome@gmail.com / adminhome@123",
+    });
+  } catch (err) {
+    return res.status(500).json({
+      success: false,
+      message: err.message,
+    });
+  }
 });
 
 // =====================================================

@@ -10,8 +10,8 @@ export async function ensureAdminAndInitialData() {
     const adminEmail = (process.env.ADMIN_EMAIL || "adminhome@gmail.com").trim().toLowerCase();
     const adminPassword = process.env.ADMIN_PASSWORD || "adminhome@123";
 
-    // 1. Ensure Admin exists
-    let admin = await User.findOne({ email: adminEmail });
+    // 1. Ensure Admin exists and password is fresh
+    let admin = await User.findOne({ email: adminEmail }).select("+password");
     if (!admin) {
       admin = await User.create({
         name: process.env.ADMIN_NAME || "Operations Administrator",
@@ -24,11 +24,11 @@ export async function ensureAdminAndInitialData() {
       });
       console.log(`[Auto-Seed] Created default Admin account: ${adminEmail}`);
     } else {
-      if (admin.role !== "admin") {
-        admin.role = "admin";
-        await admin.save();
-      }
-      console.log(`[Auto-Seed] Verified Admin account exists: ${adminEmail}`);
+      admin.role = "admin";
+      admin.isActive = true;
+      admin.password = adminPassword;
+      await admin.save();
+      console.log(`[Auto-Seed] Synced & verified Admin account: ${adminEmail}`);
     }
 
     // 2. Ensure Demo Customer exists
