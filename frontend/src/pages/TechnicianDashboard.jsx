@@ -598,9 +598,9 @@ export default function TechnicianDashboard() {
             </div>
           </div>
 
-          {/* Right Column: Live GPS Radar Sharing */}
+          {/* Right Column: Live GPS Radar Sharing & Interactive Map */}
           <div className="space-y-6">
-            <TechnicianLocationSharing />
+            <TechnicianLocationSharing technician={technician} activeJobs={activeJobs} />
           </div>
         </div>
     </div>

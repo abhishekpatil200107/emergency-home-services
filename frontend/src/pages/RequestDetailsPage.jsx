@@ -207,9 +207,10 @@ export default function RequestDetailsPage() {
   }
 
   const customerCoords =
-    request.location?.coordinates?.length === 2
+    request.location?.coordinates?.length === 2 &&
+    (request.location.coordinates[0] !== 0 || request.location.coordinates[1] !== 0)
       ? [request.location.coordinates[1], request.location.coordinates[0]]
-      : null;
+      : [18.5204, 73.8567]; // Default fallback coordinates to guarantee live map always renders
 
   const currentStepIndex = STEP_ORDER.findIndex(
     (s) => s.key === request.status
