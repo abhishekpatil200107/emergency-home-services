@@ -113,19 +113,92 @@ h6,
 
 /* Stylish Modern Glass Card */
 .glass-card-stylish {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(226, 232, 240, 0.85);
-  border-radius: 1.5rem;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 1.75rem;
+  box-shadow: 0 12px 35px -10px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card-stylish:hover {
-  box-shadow: 0 20px 40px -12px rgba(99, 102, 241, 0.14), 0 2px 6px 0 rgba(15, 23, 42, 0.04);
-  border-color: rgba(199, 210, 254, 0.9);
-  transform: translateY(-2px);
+  box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+  border-color: rgba(199, 210, 254, 0.95);
+  transform: translateY(-3px);
+}
+
+/* Luxury Interactive Card */
+.card-luxury {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 2rem;
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.02);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-luxury:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.14), 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+  border-color: rgba(147, 197, 253, 0.9);
+}
+
+/* Ambient Pulse & Shimmer Animations */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 4s ease-in-out infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  animation: shine-sweep 3.5s infinite;
+  pointer-events: none;
 }
 
 /* Modern Gradient Text */

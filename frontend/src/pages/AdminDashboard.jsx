@@ -691,13 +691,13 @@ export default function AdminDashboard() {
             </div>
 
             {/* Stream 6 */}
-            <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-2.5">
-              <div className="h-10 w-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 shrink-0 shadow-2xs">
-                <Star size={18} className="fill-amber-400 text-amber-400" />
+            <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+              <div className="h-11 w-11 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 shrink-0 shadow-2xs">
+                <Star size={20} className="fill-amber-400 text-amber-400" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">CSAT Score</p>
-                <p className="text-lg sm:text-xl font-black text-amber-500 font-display">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">CSAT Score</p>
+                <p className="text-xl sm:text-2xl font-black text-amber-500 font-display">
                   {analytics?.kpis?.customerSatisfactionScore || 4.9}
                 </p>
               </div>

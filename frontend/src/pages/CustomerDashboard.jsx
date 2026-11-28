@@ -287,6 +287,39 @@ export default function CustomerDashboard() {
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed font-normal mt-3">
             Need urgent repairs for plumbing, electrical, or AC issues? Book a service now and a certified technician will arrive at your home quickly.
           </p>
+
+          {/* Quick 1-Click Common Issues */}
+          <div className="flex flex-wrap items-center gap-2 pt-4">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 font-display mr-1">Quick Select:</span>
+            <Link
+              to="/request?service=plumbing"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-blue-50/80 border border-slate-200/90 hover:border-blue-300 text-xs font-bold text-slate-700 hover:text-blue-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <Flame size={13} className="text-blue-600" />
+              <span>Burst Pipe / Plumbing</span>
+            </Link>
+            <Link
+              to="/request?service=electrical"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-amber-50/80 border border-slate-200/90 hover:border-amber-300 text-xs font-bold text-slate-700 hover:text-amber-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <Zap size={13} className="text-amber-500 fill-amber-500" />
+              <span>Short Circuit / Electrical</span>
+            </Link>
+            <Link
+              to="/request?service=ac_repair"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-cyan-50/80 border border-slate-200/90 hover:border-cyan-300 text-xs font-bold text-slate-700 hover:text-cyan-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <Wind size={13} className="text-cyan-600" />
+              <span>AC Failure</span>
+            </Link>
+            <Link
+              to="/request?service=appliance_repair"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-purple-50/80 border border-slate-200/90 hover:border-purple-300 text-xs font-bold text-slate-700 hover:text-purple-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <Tv size={13} className="text-purple-600" />
+              <span>Major Appliance</span>
+            </Link>
+          </div>
         </div>
 
         {/* Primary Action Buttons */}

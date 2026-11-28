@@ -286,7 +286,7 @@ export default function TechnicianDashboard() {
             type="button"
             onClick={loadDashboard}
             disabled={loading}
-            className="p-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-2xs hover:scale-105 active:scale-95"
+            className="p-3.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
             title="Refresh Status"
           >
             <RefreshCw size={16} className={loading ? "animate-spin text-blue-600" : ""} />
@@ -295,14 +295,15 @@ export default function TechnicianDashboard() {
             type="button"
             onClick={updateAvailability}
             disabled={updatingAvailability}
-            className={`px-6 py-3 rounded-full font-extrabold text-xs tracking-wider uppercase shadow-md transition flex items-center justify-center gap-2 hover:scale-105 active:scale-95 ${
+            className={`px-7 py-3.5 rounded-full font-black text-xs tracking-wider uppercase shadow-lg transition-all duration-200 flex items-center justify-center gap-2.5 hover:scale-[1.03] active:scale-95 cursor-pointer font-display ${
               isOnline
-                ? "bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300"
-                : "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/25"
+                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/30"
+                : "bg-slate-800 hover:bg-slate-900 text-white shadow-slate-800/25"
             }`}
           >
-            {isOnline ? <WifiOff size={14} /> : <Wifi size={14} />}
-            <span>{isOnline ? "Go Offline" : "Go Online"}</span>
+            <span className={`h-2.5 w-2.5 rounded-full ${isOnline ? "bg-emerald-300 animate-ping" : "bg-slate-400"}`} />
+            {isOnline ? <Wifi size={15} /> : <WifiOff size={15} />}
+            <span>{isOnline ? "Duty: Online & Ready" : "Duty: Offline (Click to Start)"}</span>
           </button>
         </div>
       </div>
@@ -424,7 +425,7 @@ export default function TechnicianDashboard() {
                         </div>
 
                         {job.customer && (
-                          <div className="p-3.5 bg-white rounded-2xl border border-slate-200/90 flex items-center justify-between">
+                          <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 flex flex-wrap items-center justify-between gap-3">
                             <div>
                               <p className="text-xs font-bold text-slate-800">
                                 Customer: {job.customer.name}
@@ -433,14 +434,28 @@ export default function TechnicianDashboard() {
                                 Contact: {job.customer.phone || job.customer.email || "No phone provided"}
                               </p>
                             </div>
-                            {job.customer.phone && (
-                              <a
-                                href={`tel:${job.customer.phone}`}
-                                className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-black shadow-md shadow-blue-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
-                              >
-                                <Phone size={13} /> Call Customer
-                              </a>
-                            )}
+                            <div className="flex items-center gap-2">
+                              {job.address && (
+                                <a
+                                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(job.address)}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold shadow-2xs hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
+                                  title="Open in Google Maps"
+                                >
+                                  <Navigation size={13} className="text-blue-600" />
+                                  <span>Open Map</span>
+                                </a>
+                              )}
+                              {job.customer.phone && (
+                                <a
+                                  href={`tel:${job.customer.phone}`}
+                                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-black shadow-md shadow-blue-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
+                                >
+                                  <Phone size={13} /> Call
+                                </a>
+                              )}
+                            </div>
                           </div>
                         )}
 

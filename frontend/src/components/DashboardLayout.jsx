@@ -343,14 +343,14 @@ export default function DashboardLayout({ children }) {
         {/* Bottom: User Identity & Navigation Actions */}
         <div className="space-y-4 pt-4 border-t border-slate-100">
           {/* User Profile Pill & Logout */}
-          <div className="p-2.5 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between">
+          <div className="p-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-xs flex items-center justify-between">
             <Link
               to="/profile"
               className="flex items-center gap-2.5 min-w-0 flex-1 hover:opacity-85 transition group"
               title="View Profile & Credentials"
             >
               <div
-                className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-600 border border-blue-200 font-black text-sm flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white transition duration-200 font-display"
+                className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20 group-hover:scale-105 transition duration-200 font-display"
               >
                 {user?.name ? user.name[0].toUpperCase() : "A"}
               </div>
@@ -358,20 +358,33 @@ export default function DashboardLayout({ children }) {
                 <p className="font-black text-xs text-slate-950 truncate font-display group-hover:text-blue-600 transition tracking-tight">
                   {user?.name || "Abhishek Patil"}
                 </p>
-                <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider truncate font-mono">
-                  {meta.badge}
-                </p>
+                <div className="flex items-center gap-1 mt-0.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider truncate font-mono">
+                    {meta.badge}
+                  </p>
+                </div>
               </div>
             </Link>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+              className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
               title="Sign Out"
             >
               <LogOut size={16} />
             </button>
+          </div>
+
+          {/* 24/7 Emergency Support Quick Card */}
+          <div className="p-3 rounded-2xl bg-gradient-to-br from-blue-50/70 via-indigo-50/50 to-purple-50/60 border border-blue-100/80">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-black uppercase text-blue-900 tracking-wider font-display">Emergency Hotline</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            </div>
+            <p className="text-[11px] font-bold text-slate-700 mt-1">24/7 Priority Support</p>
+            <p className="text-[10px] text-slate-500 font-medium">Instant technician dispatch support</p>
           </div>
         </div>
       </aside>
