@@ -270,14 +270,14 @@ export default function TechnicianDashboard() {
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-800 border border-slate-200 shadow-2xs">
               <Radio size={12} className="text-slate-900" />
-              Live Mobile GPS Radar Online · &lt;45s SLA Match
+              GPS Active · Ready for Nearby Requests
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight font-display">
-            {technician?.user?.name ? `${technician.user.name.split(" ")[0]}’s Field Work Deck` : "Field Specialist Cockpit"}
+            {technician?.user?.name ? `${technician.user.name.split(" ")[0]}’s Dashboard` : "Technician Dashboard"}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1.5 font-medium max-w-xl">
-            Real-time algorithmic emergency dispatches, customer address navigation, and live repair milestone tracking.
+            View assigned service requests, customer addresses, and update job progress.
           </p>
         </div>
 
@@ -302,7 +302,7 @@ export default function TechnicianDashboard() {
             }`}
           >
             {isOnline ? <WifiOff size={14} /> : <Wifi size={14} />}
-            <span>{isOnline ? "End Shift (Go Offline)" : "Start Shift (Go Online)"}</span>
+            <span>{isOnline ? "Go Offline" : "Go Online"}</span>
           </button>
         </div>
       </div>
@@ -310,19 +310,19 @@ export default function TechnicianDashboard() {
       {/* 2. Three Metric Quick-Tiles (Matching PDF Page 5 Format) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">ACTIVE DISPATCHES</p>
+          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">ACTIVE JOBS</p>
           <p className="text-3xl font-black text-slate-950 font-display mt-1">{activeJobs.length}</p>
         </div>
 
         <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">RESOLVED REPAIRS</p>
+          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">COMPLETED JOBS</p>
           <p className="text-3xl font-black text-emerald-600 font-display mt-1">
             {technician?.completedJobs || completedJobsList.length}
           </p>
         </div>
 
         <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">CUSTOMER RATING</p>
+          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">RATING</p>
           <p className="text-3xl font-black text-amber-500 font-display mt-1 flex items-center gap-1.5">
             <Star size={24} className="fill-amber-400" />
             {technician?.averageRating || "5.0"}
@@ -338,7 +338,7 @@ export default function TechnicianDashboard() {
               <div className="flex items-center justify-between mb-5">
                 <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <BriefcaseBusiness size={18} className="text-blue-600" />
-                  Active Emergency Work ({activeJobs.length})
+                  Active Jobs ({activeJobs.length})
                 </h2>
                 <button
                   type="button"
@@ -355,12 +355,12 @@ export default function TechnicianDashboard() {
                     <Clock size={24} />
                   </div>
                   <p className="text-sm font-bold text-slate-800">
-                    No active emergency calls assigned
+                    No active jobs assigned
                   </p>
                   <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
                     {isOnline
-                      ? "You are Online and active on the dispatch radar. The algorithmic engine will route nearby customer emergencies to your console automatically."
-                      : "You are currently Offline. Turn availability Online above to start receiving emergency dispatches."}
+                      ? "You are Online. Nearby customer requests will appear here automatically."
+                      : "You are currently Offline. Turn your status to Online above to receive job requests."}
                   </p>
                 </div>
               ) : (
@@ -556,7 +556,7 @@ export default function TechnicianDashboard() {
                         to={`/request/${cj._id}`}
                         className="px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 font-bold text-xs uppercase tracking-wider transition shrink-0 self-end sm:self-center shadow-2xs"
                       >
-                        View dossier →
+                        View Details →
                       </Link>
                     </div>
                   ))}

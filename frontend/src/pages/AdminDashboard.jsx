@@ -522,18 +522,18 @@ export default function AdminDashboard() {
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2.5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-800 border border-slate-200 shadow-2xs">
-                Platform Mission Control Live
+                Admin Center Active
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-800 border border-slate-200 shadow-2xs">
                 <Radio size={12} className="text-slate-900" />
-                {technicians.length} Patrol Units Ready · &lt;45s Auto-Dispatch SLA
+                {technicians.length} Technicians Available
               </span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 tracking-tight font-display">
-              Autonomous Dispatch Command Center
+              Operations Center
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1.5 font-medium max-w-xl">
-              Autonomous geospatial routing, real-time technician telemetry streams, and algorithmic SLA optimization.
+              Manage service requests, assign technicians, and track repairs in real-time.
             </p>
           </div>
 
@@ -543,7 +543,7 @@ export default function AdminDashboard() {
               onClick={() => loadData(true)}
               disabled={refreshing}
               className="p-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-2xs hover:scale-105 active:scale-95"
-              title="Sync Live Engine State"
+              title="Refresh Data"
             >
               <RefreshCw
                 size={16}
@@ -557,7 +557,7 @@ export default function AdminDashboard() {
               className="flex-1 md:flex-none px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs tracking-wider uppercase shadow-md shadow-blue-500/25 transition flex items-center justify-center gap-2 hover:scale-105 active:scale-95"
             >
               <UserPlus size={16} />
-              <span>Add Certified Technician</span>
+              <span>Add New Technician</span>
             </button>
           </div>
         </div>
@@ -1639,7 +1639,7 @@ export default function AdminDashboard() {
                     Automated Auto-Dispatch
                   </p>
                   <p className="text-2xl font-black text-emerald-300 mt-1">&lt; 1 min</p>
-                  <p className="text-[11px] text-blue-200 mt-0.5">Direct algorithmic lock</p>
+                  <p className="text-[11px] text-blue-200 mt-0.5">Assigned immediately</p>
                 </div>
                 <div>
                   <p className="text-xs text-blue-200 uppercase font-bold">
@@ -2634,7 +2634,7 @@ export default function AdminDashboard() {
 
                 <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-2xl text-[11px] text-rose-800 flex items-center gap-2">
                   <AlertTriangle size={15} className="text-rose-600 shrink-0" />
-                  <span>All associated real-time sessions and telemetry records will be purged.</span>
+                  <span>All associated request records and service history will be permanently deleted.</span>
                 </div>
 
                 <div className="flex items-center gap-3 pt-2">

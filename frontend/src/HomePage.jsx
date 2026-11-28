@@ -268,25 +268,23 @@ export default function HomePage() {
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
             {/* Live Operational Beacon Pill */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-blue-200/80 text-xs text-slate-700 shadow-xs mb-8">
-              <span className="font-extrabold text-blue-900 uppercase tracking-wide">LIVE AUTONOMOUS DISPATCH ENGINE</span>
+              <span className="font-extrabold text-blue-900 uppercase tracking-wide">24/7 Emergency Support</span>
               <span className="text-slate-400 font-bold">·</span>
-              <span className="text-slate-800 font-medium">Instant Proximity Lock</span>
+              <span className="text-slate-800 font-medium">Fast Technician Dispatch</span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-950 tracking-tight leading-[1.08] mb-6 font-display">
-              Instant Emergency Home<br />
+              Fast Emergency Home<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500">
-                Repairs. Auto-Dispatched<br />
+                Repairs. Dispatched<br />
                 in Under 45 Seconds.
               </span>
             </h1>
 
             {/* Sub-headline */}
             <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed mb-10 font-normal">
-              No hold music. No manual phone coordinators. When sudden disasters strike—burst pipes, sparking breaker
-              boxes, or AC shutdowns—the algorithmic proximity engine instantly locks and deploys the closest certified
-              specialist directly to your door.
+              No waiting on hold. When you face burst pipes, power cuts, or AC breakdowns, our smart dispatch system finds and sends the nearest qualified technician straight to your home.
             </p>
 
             {/* Primary Action Buttons */}
@@ -296,7 +294,7 @@ export default function HomePage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/25 hover:scale-[1.02] active:scale-95 transition-all duration-200"
               >
                 <Zap size={16} className="fill-white text-white" />
-                <span>REQUEST INSTANT EMERGENCY SOS</span>
+                <span>Book Emergency Service</span>
                 <ArrowRight size={16} />
               </Link>
 
@@ -305,7 +303,7 @@ export default function HomePage() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 font-extrabold text-xs tracking-wider uppercase shadow-xs transition hover:scale-105 active:scale-95"
               >
                 <Sparkles size={16} className="text-slate-700" />
-                <span>EXPLORE LIVE SYSTEM DEMO</span>
+                <span>Sign In / Demo</span>
               </Link>
             </div>
 
@@ -432,10 +430,10 @@ export default function HomePage() {
               <Compass size={16} /> Operational Advantage
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight font-display">
-              Why ResQ Auto-Dispatch Beats Traditional Call Centers
+              Why ResQ Dispatch is Faster Than Traditional Call Centers
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-2 font-medium">
-              Compare outdated manual telephone coordination against autonomous geospatial auto-dispatching.
+              Compare slow phone helplines with our fast online dispatch system.
             </p>
           </div>
 
@@ -443,25 +441,25 @@ export default function HomePage() {
             {/* Legacy Phone Process */}
             <div className="rounded-3xl bg-white border border-slate-200 p-8 shadow-sm relative overflow-hidden">
               <div className="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-black text-slate-700 mb-4 uppercase">
-                Traditional Helplines (30-45 Mins Hold & Waiting)
+                Traditional Helplines (Slow & Uncertain)
               </div>
               <h3 className="text-xl font-black text-slate-950 mb-6 flex items-center gap-2 font-display">
                 <Clock size={20} className="text-slate-400" />
-                Slow Manual Phone Coordination
+                Slow Phone Calling
               </h3>
 
               <div className="space-y-4 text-xs text-slate-600 font-medium">
                 <div className="flex gap-3 items-start">
                   <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0">1</span>
-                  <p>Customer dials helpline, gets placed on hold for 10-15 minutes while water floods floors or electrical wires smoke.</p>
+                  <p>Call helpline, wait on hold for 10-15 minutes while water leaks or power stays out.</p>
                 </div>
                 <div className="flex gap-3 items-start">
                   <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0">2</span>
-                  <p>Call operators manually phone technicians one-by-one to check availability, negotiate pricing, and determine schedules.</p>
+                  <p>Operators manually phone technicians one by one to find who is available.</p>
                 </div>
                 <div className="flex gap-3 items-start">
                   <span className="h-6 w-6 rounded-full bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0">3</span>
-                  <p>Zero live tracking or arrival visibility. Anxious homeowners repeatedly call back asking "Where is the technician?".</p>
+                  <p>No map tracking. Customers have to keep calling back to check when anyone is arriving.</p>
                 </div>
               </div>
             </div>
@@ -469,25 +467,25 @@ export default function HomePage() {
             {/* ResQDispatch Process */}
             <div className="rounded-3xl bg-white border-2 border-blue-500/30 p-8 shadow-xl shadow-blue-500/5 relative overflow-hidden">
               <div className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-black text-blue-700 mb-4 uppercase">
-                ResQDispatch Engine (&lt; 45 Seconds Auto-Lock)
+                ResQ Dispatch (Under 45s Match)
               </div>
               <h3 className="text-xl font-black text-slate-950 mb-6 flex items-center gap-2 font-display">
                 <Zap size={20} className="text-blue-600" />
-                Autonomous Smart Geo-Dispatch
+                Fast Online Dispatch
               </h3>
 
               <div className="space-y-4 text-xs text-slate-600 font-medium">
                 <div className="flex gap-3 items-start">
                   <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0">1</span>
-                  <p><strong className="text-slate-950 font-bold">1-Click GPS Lock:</strong> Resident pinpoints emergency location and attaches damage photos in under 10 seconds.</p>
+                  <p><strong className="text-slate-950 font-bold">1-Click Booking:</strong> Select your service, enter your home address, and submit in seconds.</p>
                 </div>
                 <div className="flex gap-3 items-start">
                   <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0">2</span>
-                  <p><strong className="text-slate-950 font-bold">Automated Proximity Matching:</strong> Geospatial routing engine locks nearest qualified available specialist with urban road tortuosity (~1.25x).</p>
+                  <p><strong className="text-slate-950 font-bold">Automatic Matching:</strong> Our system immediately assigns the nearest qualified technician.</p>
                 </div>
                 <div className="flex gap-3 items-start">
                   <span className="h-6 w-6 rounded-full bg-blue-600 text-white font-black flex items-center justify-center shrink-0">3</span>
-                  <p><strong className="text-slate-950 font-bold">Live Radar Telemetry:</strong> Resident tracks the specialist vehicle live on an interactive map with dynamic arrival countdown.</p>
+                  <p><strong className="text-slate-950 font-bold">Live Map Tracking:</strong> Watch the technician approach your home live with arrival countdown.</p>
                 </div>
               </div>
             </div>

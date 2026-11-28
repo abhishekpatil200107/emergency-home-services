@@ -149,76 +149,76 @@ export default function DashboardLayout({ children }) {
   const customerNav = [
     {
       to: "/customer/dashboard",
-      label: "Operations Cockpit",
+      label: "Dashboard",
       icon: LayoutDashboard,
-      desc: "Live status & dispatch",
+      desc: "Overview & requests",
     },
     {
       to: "/request",
-      label: "Emergency SOS Call",
+      label: "Request Service",
       icon: Zap,
-      desc: "Instant proximity lock",
+      desc: "Book a technician",
       accent: true,
     },
     {
       to: "/history",
       label: "Service History",
       icon: History,
-      desc: "Past repair records",
+      desc: "Past bookings",
     },
     {
       to: "/profile",
-      label: "Account Profile",
+      label: "My Profile",
       icon: User,
-      desc: "Homeowner credentials",
+      desc: "Account details",
     },
     {
       to: "/",
-      label: "Platform Public Site",
+      label: "Home Page",
       icon: Compass,
-      desc: "Landing & services",
+      desc: "Main website",
     },
   ];
 
   const technicianNav = [
     {
       to: "/technician/dashboard",
-      label: "Field Work Deck",
+      label: "Dashboard",
       icon: Wrench,
-      desc: "Assigned jobs & status",
+      desc: "Jobs & status",
     },
     {
       to: "/profile",
-      label: "Technician Dossier",
+      label: "My Profile",
       icon: User,
-      desc: "Skills & mobile GPS",
+      desc: "Skills & settings",
     },
     {
       to: "/",
-      label: "Platform Public Site",
+      label: "Home Page",
       icon: Compass,
-      desc: "Landing & services",
+      desc: "Main website",
     },
   ];
 
   const adminNav = [
     {
       to: "/admin/dashboard",
-      label: "Mission Command Center",
+      label: "Dashboard",
       icon: ShieldCheck,
-      desc: "Full dispatch operations",
+      desc: "Requests & technicians",
     },
     {
       to: "/profile",
-      label: "Admin Security Profile",
+      label: "Admin Profile",
       icon: Shield,
-      desc: "Root credentials (locked)",
+      desc: "Account settings",
     },
     {
       to: "/",
-      label: "Platform Public Site",
+      label: "Home Page",
       icon: Compass,
-      desc: "Landing & services",
+      desc: "Main website",
     },
   ];
 
@@ -231,22 +231,22 @@ export default function DashboardLayout({ children }) {
 
   const roleMeta = {
     customer: {
-      badge: "Verified Homeowner",
+      badge: "Customer",
       badgeColor: "bg-blue-100 text-blue-900 border-blue-300",
       accentGradient: "from-blue-600 via-indigo-600 to-violet-600",
-      tagline: "Verified Resident Account",
+      tagline: "Verified Customer",
     },
     technician: {
-      badge: "Certified Field Specialist",
+      badge: "Technician",
       badgeColor: "bg-blue-100 text-blue-900 border-blue-300",
       accentGradient: "from-blue-600 via-indigo-600 to-sky-600",
-      tagline: "Live Mobile Unit",
+      tagline: "Service Specialist",
     },
     admin: {
-      badge: "Platform Mission Commander",
+      badge: "Admin",
       badgeColor: "bg-blue-100 text-blue-900 border-blue-300",
       accentGradient: "from-blue-600 via-indigo-600 to-violet-600",
-      tagline: "Super Admin Authority",
+      tagline: "System Administrator",
     },
   };
 
@@ -273,7 +273,7 @@ export default function DashboardLayout({ children }) {
                   ResQ Dispatch
                 </span>
                 <span className="block text-[8px] uppercase font-bold tracking-widest text-slate-400 font-mono -mt-0.5">
-                  Autonomous Emergency Home Services
+                  Fast Emergency Home Services
                 </span>
               </div>
             </Link>
@@ -288,23 +288,24 @@ export default function DashboardLayout({ children }) {
             </button>
           </div>
 
-          {/* Real-time Telemetry Pill */}
+          {/* System Status Pill */}
           <div className="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex items-center justify-between">
             <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               <div>
-                <p className="text-[9px] font-black uppercase text-slate-400 tracking-wider">Geospatial Engine</p>
-                <p className="text-xs font-black text-slate-900 font-display">Live GPS Engine Online</p>
+                <p className="text-[9px] font-black uppercase text-slate-400 tracking-wider">System Status</p>
+                <p className="text-xs font-black text-slate-900 font-display">Online & Ready</p>
               </div>
             </div>
             <span className="font-mono text-[10px] font-black text-blue-700 bg-white px-2 py-0.5 rounded-full border border-blue-200 shadow-2xs">
-              &lt;45s SLA
+              Live
             </span>
           </div>
 
           {/* Navigation Links */}
           <nav className="space-y-1.5">
             <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 px-3 pb-1 font-mono">
-              MODULES & DISPATCH
+              MENU
             </p>
             {currentNav.map((item, idx) => {
               const Icon = item.icon;
@@ -400,34 +401,30 @@ export default function DashboardLayout({ children }) {
               <Menu size={20} />
             </button>
 
-            {/* Sector Indicator */}
+            {/* Breadcrumb Title */}
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">
-                  RESQ COMMAND PLATFORM
+                  ResQ Dispatch
                 </span>
                 <span className="text-slate-300 font-bold">·</span>
                 <span className="text-[10px] font-black uppercase text-blue-600 font-mono">
-                  LIVE PROXIMITY SECTOR
+                  Emergency Support
                 </span>
               </div>
               <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
                 {location.pathname === "/customer/dashboard"
-                  ? "Customer › Operations Cockpit"
+                  ? "Customer Dashboard"
                   : location.pathname === "/request"
-                  ? "Emergency SOS Dispatch Desk"
+                  ? "Request Emergency Service"
                   : location.pathname === "/history"
-                  ? "Emergency Service History"
+                  ? "Service History"
                   : location.pathname === "/admin/dashboard"
-                  ? "Admin › Operations Command Deck"
+                  ? "Admin Dashboard"
                   : location.pathname === "/technician/dashboard"
-                  ? "Technician › Field Work Deck"
+                  ? "Technician Dashboard"
                   : location.pathname === "/profile"
-                  ? role === "admin"
-                    ? "Admin › Security Profile (Locked)"
-                    : role === "technician"
-                    ? "Technician › Dossier & Skills"
-                    : "Customer › Homeowner Profile"
+                  ? "My Profile"
                   : location.pathname.replace(/^\//, "").replace(/\//g, " › ") || "Dashboard"}
               </h2>
             </div>

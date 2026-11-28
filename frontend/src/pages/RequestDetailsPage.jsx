@@ -243,10 +243,10 @@ export default function RequestDetailsPage() {
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display capitalize flex items-center gap-3 leading-[1.08]">
             <ServiceIcon size={26} className="text-blue-600 stroke-[2.5]" />
-            <span>{request.serviceType?.replaceAll("_", " ")} Emergency Mission</span>
+            <span>{request.serviceType?.replaceAll("_", " ")} Service Request</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
-            Destination: <span className="font-bold text-slate-800">{request.address}</span>
+            Address: <span className="font-bold text-slate-800">{request.address}</span>
           </p>
         </div>
 
@@ -256,7 +256,7 @@ export default function RequestDetailsPage() {
             onClick={() => fetchRequest(true)}
             disabled={refreshing}
             className="p-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all duration-200 shadow-xs hover:shadow-md hover:scale-105 active:scale-95 cursor-pointer"
-            title="Refresh GPS telemetry status"
+            title="Refresh Status"
           >
             <RefreshCw size={16} className={refreshing ? "animate-spin text-blue-600" : "text-slate-600"} />
           </button>
@@ -265,7 +265,7 @@ export default function RequestDetailsPage() {
             className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-extrabold text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
           >
             <ArrowLeft size={14} className="stroke-[2.5]" />
-            <span>Back to Console</span>
+            <span>Back to Dashboard</span>
           </Link>
         </div>
       </div>
@@ -277,7 +277,7 @@ export default function RequestDetailsPage() {
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <span className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2 font-display">
             <Radio size={14} className="text-blue-600" />
-            Live Dispatch Lifecycle Stepper
+            Service Progress
           </span>
           <span className="text-xs font-mono font-black text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 uppercase shadow-2xs">
             Status: {request.status.replaceAll("_", " ")}
@@ -360,34 +360,34 @@ export default function RequestDetailsPage() {
               )}
             </div>
 
-            {/* Map Telemetry Sub-Strip */}
+            {/* Map Status Sub-Strip */}
             <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50/30 border border-slate-200/80 flex items-center justify-between text-xs text-slate-700 font-medium">
               <span className="flex items-center gap-1.5 font-bold">
                 <MapPin size={14} className="text-blue-600 stroke-[2.5]" />
-                Customer Destination Locked
+                Service Address Confirmed
               </span>
               <span className="flex items-center gap-1.5 font-bold text-emerald-700">
                 <Radio size={14} className="text-emerald-600 stroke-[2.5]" />
-                Specialist GPS Ping Active
+                Technician GPS Active
               </span>
             </div>
           </div>
 
-          {/* Incident Description & Photo Dossier */}
+          {/* Incident Description & Photo */}
           <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-4">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono">
-              Emergency Incident Dossier
+              Problem Description
             </h3>
             <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
-              {request.description || "Emergency repair call dispatched via ResQ platform."}
+              {request.description || "Emergency service request."}
             </p>
 
             {request.image && (
               <div className="pt-2">
                 <p className="text-[11px] font-black uppercase text-slate-500 mb-2 font-mono">
-                  Uploaded Damage Proof Evidence
+                  Uploaded Photo
                 </p>
                 <div className="border border-slate-200 rounded-2xl p-1.5 inline-block bg-slate-50 shadow-sm">
                   <img
@@ -408,7 +408,7 @@ export default function RequestDetailsPage() {
             <div className="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white p-7 shadow-xl shadow-blue-500/25 relative overflow-hidden text-center space-y-1.5">
               <div className="absolute top-0 right-0 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
               <p className="text-[11px] uppercase font-black tracking-widest text-blue-200 font-mono">
-                Guaranteed Proximity ETA
+                Estimated Arrival
               </p>
               <p className="text-4xl sm:text-5xl font-black font-display tracking-tight">
                 ~{request.estimatedArrivalMinutes || 10}{" "}
@@ -416,19 +416,19 @@ export default function RequestDetailsPage() {
               </p>
               {request.distanceKm && (
                 <p className="text-xs text-blue-100 font-bold font-mono">
-                  {request.distanceKm} km from your door
+                  {request.distanceKm} km from your address
                 </p>
               )}
             </div>
           )}
 
-          {/* Assigned Technician Dossier Card */}
+          {/* Assigned Technician Card */}
           <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono">
-                Assigned Specialist
+                Assigned Technician
               </h3>
               <span className="inline-flex items-center gap-1 text-[10px] font-mono font-black uppercase bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs">
                 <ShieldCheck size={13} className="text-emerald-700" /> Verified Pro
@@ -443,10 +443,10 @@ export default function RequestDetailsPage() {
                   </div>
                   <div>
                     <h4 className="text-lg font-black text-slate-950 font-display tracking-tight">
-                      {request.assignedTechnician.user?.name || "Field Specialist"}
+                      {request.assignedTechnician.user?.name || "Technician"}
                     </h4>
                     <p className="text-xs text-slate-500 capitalize font-medium">
-                      Certified {request.serviceType?.replace("_", " ")} Specialist
+                      Certified {request.serviceType?.replace("_", " ")} Technician
                     </p>
                     <div className="flex items-center gap-1.5 text-amber-500 mt-1">
                       <Star size={14} className="fill-amber-400" />
@@ -463,26 +463,26 @@ export default function RequestDetailsPage() {
                     className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-emerald-500/25 hover:shadow-2xl hover:shadow-emerald-500/40 flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer"
                   >
                     <PhoneCall size={16} className="stroke-[2.5]" />
-                    <span>Call Specialist Direct</span>
+                    <span>Call Technician Directly</span>
                   </a>
                 )}
               </div>
             ) : (
               <div className="p-6 text-center space-y-2.5 bg-slate-50 rounded-2xl border border-slate-200/80">
                 <Radio size={24} className="text-blue-600 mx-auto animate-pulse" />
-                <p className="text-xs sm:text-sm font-black text-slate-800 font-display">Matching Nearby Specialist...</p>
+                <p className="text-xs sm:text-sm font-black text-slate-800 font-display">Finding Nearby Technician...</p>
                 <p className="text-[11px] text-slate-500 font-medium">
-                  Algorithmic proximity engine searching patrol units within radius.
+                  Assigning the closest available specialist to your location.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Safety Protocols */}
+          {/* Safety Instructions */}
           <div className="rounded-3xl bg-amber-50/70 border border-amber-200/90 p-5 sm:p-6 shadow-2xs space-y-3 text-xs text-amber-950">
             <h4 className="font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5 font-display">
               <ShieldAlert size={15} className="text-amber-600" />
-              Resident Emergency Protocols
+              Safety Instructions
             </h4>
             <ul className="space-y-1.5 text-amber-800 font-medium list-disc list-inside leading-relaxed">
               <li>Keep all children and pets clear of the affected area.</li>

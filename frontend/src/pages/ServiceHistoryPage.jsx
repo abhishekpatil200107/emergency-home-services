@@ -270,10 +270,10 @@ export default function ServiceHistoryPage() {
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display leading-[1.08]">
-            Emergency Service History & Invoices
+            Service History & Invoices
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl font-medium">
-            A clear chronological record of dispatches, specialist dossiers, and verified ratings.
+            A clear record of your past requests, technician details, and ratings.
           </p>
         </div>
 
@@ -473,7 +473,7 @@ export default function ServiceHistoryPage() {
                       to={`/request/${req._id}`}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-extrabold text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
                     >
-                      <span>View Dossier</span>
+                      <span>View Details</span>
                       <ArrowRight size={13} className="stroke-[2.5]" />
                     </Link>
                   </div>

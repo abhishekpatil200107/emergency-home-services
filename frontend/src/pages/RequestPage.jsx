@@ -237,14 +237,14 @@ export default function RequestPage() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              &lt; 45s Proximity SLA Lock
+              Fast Response Guarantee
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display leading-[1.08]">
-            Emergency Service Dispatch Desk
+            Request Emergency Service
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl font-medium">
-            Algorithmically route the closest certified specialist to your location via real-time proximity routing.
+            Quickly request a certified technician to your home address.
           </p>
         </div>
 
@@ -606,12 +606,12 @@ export default function RequestPage() {
                   <span className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
                     <Send size={13} className="stroke-[2.5]" />
                   </span>
-                  <span>DISPATCH EMERGENCY SPECIALIST NOW</span>
+                  <span>REQUEST SERVICE NOW</span>
                 </>
               )}
             </button>
             <p className="text-[11px] text-slate-400 text-center font-medium">
-              Real-time telemetry stream activates immediately upon dispatch confirmation.
+              Live map tracking starts as soon as a technician accepts your request.
             </p>
           </div>
         </div>

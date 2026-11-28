@@ -375,7 +375,7 @@ export default function ProfilePage() {
                     <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-                        <span>Autonomous Emergency Fleet Routing & Geospatial Dispatch</span>
+                        <span>Emergency Home Services Fleet</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
@@ -474,12 +474,12 @@ export default function ProfilePage() {
               <div>
                 <h2 className="text-base sm:text-lg font-black text-slate-950 font-display flex items-center gap-2.5 tracking-tight">
                   <User size={20} className="text-blue-600 stroke-[2.5]" />
-                  <span>{isTechnician ? "Field Specialist Dossier & Contact" : "Personal Credentials & Delivery Address"}</span>
+                  <span>{isTechnician ? "Technician Profile & Contact" : "Personal Details & Address"}</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
                   {isTechnician
-                    ? "Maintained for algorithmic emergency matching, dispatch routing, and customer communication."
-                    : "Used by the algorithmic proximity engine to auto-route certified specialists to your door."}
+                    ? "Used to assign emergency service requests and contact customers."
+                    : "Used to dispatch the nearest technician to your home address."}
                 </p>
               </div>
 
@@ -560,7 +560,7 @@ export default function ProfilePage() {
                 {isTechnician && (
                   <div className="pt-2">
                     <label className="block text-[11px] font-black uppercase text-slate-700 mb-2 flex items-center gap-1.5 font-display">
-                      <Wrench size={14} className="text-emerald-600 stroke-[2.5]" /> Certified Trade Disciplines
+                      <Wrench size={14} className="text-emerald-600 stroke-[2.5]" /> Service Skills
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {ALL_SKILLS.map((skill) => {
@@ -599,7 +599,7 @@ export default function ProfilePage() {
                   }`}
                 >
                   <Save size={16} className="stroke-[2.5]" />
-                  <span>{saving ? "Saving Changes..." : isTechnician ? "Save Specialist Dossier" : "Save Profile Details"}</span>
+                  <span>{saving ? "Saving Changes..." : isTechnician ? "Save Profile" : "Save Details"}</span>
                 </button>
               </form>
             </div>
