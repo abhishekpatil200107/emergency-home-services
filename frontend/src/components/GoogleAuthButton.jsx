@@ -126,7 +126,11 @@ export default function GoogleAuthButton({
 
         // 4. Prompt Google One-Tap automatically to show device accounts
         try {
-          window.google.accounts.id.prompt();
+          window.google.accounts.id.prompt((notification) => {
+            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+              // Notification was dismissed, timed out, or suppressed by browser FedCM
+            }
+          });
         } catch {
           // ignore prompt throttling
         }

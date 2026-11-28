@@ -1,8 +1,14 @@
 
 import axios from "axios";
 
+// Normalize baseURL so it always points to /api regardless of whether
+// VITE_API_URL was set with or without the trailing /api in Render/hosting
+const rawApiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").trim();
+const cleanApiUrl = rawApiUrl.replace(/\/+$/, "");
+const baseURL = cleanApiUrl.endsWith("/api") ? cleanApiUrl : `${cleanApiUrl}/api`;
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL,
   headers: {
     "Content-Type": "application/json",
   },

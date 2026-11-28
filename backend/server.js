@@ -110,16 +110,16 @@ app.use(
 );
 
 // =====================================================
-// API ROUTES
+// API ROUTES (Supports both /api/* and root /* fallbacks)
 // =====================================================
 
-app.use("/api/auth", authRoutes);
-app.use("/api/technicians", technicianRoutes);
-app.use("/api/service-requests", serviceRequestRoutes);
-app.use("/api/notifications", notificationRoutes);
+app.use(["/api/auth", "/auth"], authRoutes);
+app.use(["/api/technicians", "/technicians"], technicianRoutes);
+app.use(["/api/service-requests", "/service-requests"], serviceRequestRoutes);
+app.use(["/api/notifications", "/notifications"], notificationRoutes);
 
 // Image upload endpoint
-app.post("/api/upload", protect, upload.single("image"), (req, res) => {
+app.post(["/api/upload", "/upload"], protect, upload.single("image"), (req, res) => {
   if (!req.file) {
     return res.status(400).json({
       success: false,
