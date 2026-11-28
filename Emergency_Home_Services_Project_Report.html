@@ -15,15 +15,15 @@
       padding: 0;
     }
 
-    /* Elegant Document Page Border on Every Page */
+    /* Elegant Document Outer Frame (Safe 10mm from paper edge) */
     .page-border {
       position: fixed;
       top: -8mm;
       left: -6mm;
       right: -6mm;
       bottom: -8mm;
-      border: 2px solid #0f172a;
-      outline: 1px solid #64748b;
+      border: 1.5px solid #0f172a;
+      outline: 0.5px solid #64748b;
       outline-offset: -3px;
       pointer-events: none;
       z-index: 99999;
@@ -33,15 +33,33 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #1e293b;
       background: #ffffff;
-      line-height: 1.6;
-      font-size: 10.5pt;
+      line-height: 1.5;
+      font-size: 9.5pt;
     }
 
-    /* Cover / Header Section */
+    /* Fixed height page container to ensure 100% exact 4-page budget */
+    .page {
+      page-break-after: always;
+      height: 258mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+    }
+
+    .page-content {
+      flex: 1;
+    }
+
+    /* Header Banner */
     .header-banner {
       border-bottom: 2px solid #2563eb;
-      padding-bottom: 18px;
-      margin-bottom: 24px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .badge-live {
@@ -49,39 +67,39 @@
       background: #eff6ff;
       color: #1d4ed8;
       border: 1px solid #bfdbfe;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 9999px;
-      font-size: 9pt;
+      font-size: 8pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     h1 {
-      font-size: 22pt;
+      font-size: 18pt;
       font-weight: 900;
       color: #0f172a;
       letter-spacing: -0.5px;
-      line-height: 1.2;
-      margin-bottom: 6px;
+      line-height: 1.15;
+      margin-bottom: 3px;
     }
 
     .subtitle {
-      font-size: 12pt;
+      font-size: 10pt;
       color: #475569;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 4px 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 9.5pt;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 8.5pt;
     }
 
     .meta-item strong {
@@ -90,53 +108,57 @@
 
     /* Headings */
     h2 {
-      font-size: 14pt;
+      font-size: 12pt;
       font-weight: 800;
       color: #0f172a;
       border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 5px;
-      margin-top: 24px;
-      margin-bottom: 12px;
-      page-break-after: avoid;
+      padding-bottom: 3px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .first-heading {
+      margin-top: 0;
+      padding-top: 0;
     }
 
     h3 {
-      font-size: 11.5pt;
+      font-size: 10.5pt;
       font-weight: 700;
       color: #1e293b;
-      margin-top: 14px;
-      margin-bottom: 6px;
-      page-break-after: avoid;
+      margin-top: 10px;
+      margin-bottom: 4px;
     }
 
     p {
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       text-align: justify;
     }
 
-    ul, ol {
-      margin-left: 20px;
-      margin-bottom: 12px;
+    ul {
+      margin-left: 18px;
+      margin-bottom: 6px;
     }
 
     li {
-      margin-bottom: 4px;
+      margin-bottom: 3px;
+      line-height: 1.4;
     }
 
     /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 8px;
-      margin-bottom: 16px;
-      font-size: 9.5pt;
-      page-break-inside: avoid;
+      margin-top: 6px;
+      margin-bottom: 8px;
+      font-size: 8.5pt;
     }
 
     th, td {
       border: 1px solid #cbd5e1;
-      padding: 8px 10px;
+      padding: 4.5px 7px;
       text-align: left;
+      vertical-align: middle;
     }
 
     th {
@@ -154,15 +176,15 @@
       background: #eff6ff;
       border-left: 4px solid #3b82f6;
       border-radius: 4px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 10pt;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+      font-size: 9pt;
     }
 
     .callout-title {
       font-weight: 800;
       color: #1e40af;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     /* Code Blocks */
@@ -171,169 +193,179 @@
       background: #f1f5f9;
       padding: 1px 4px;
       border-radius: 4px;
-      font-size: 9pt;
+      font-size: 8pt;
       color: #0f172a;
     }
 
     pre {
       background: #0f172a;
       color: #f8fafc;
-      padding: 12px 14px;
+      padding: 9px 12px;
       border-radius: 6px;
       font-family: "Courier New", Courier, monospace;
-      font-size: 8.5pt;
-      line-height: 1.45;
+      font-size: 8pt;
+      line-height: 1.35;
       overflow-x: auto;
-      margin-bottom: 14px;
-      page-break-inside: avoid;
+      margin-bottom: 8px;
     }
 
     /* Footer */
-    .footer {
-      margin-top: 30px;
+    .page-footer {
       border-top: 1px solid #e2e8f0;
-      padding-top: 10px;
-      text-align: center;
-      font-size: 8.5pt;
-      color: #94a3b8;
-    }
-
-    .page-break {
-      page-break-before: always;
+      padding-top: 6px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
     }
   </style>
 </head>
 <body>
-  <!-- Document Border Frame -->
+
+  <!-- Universal Fixed Frame on Every Page -->
   <div class="page-border"></div>
 
-  <!-- Header Banner -->
-  <div class="header-banner">
-    <div class="badge-live">Official Project Technical Documentation</div>
-    <h1>Emergency Home Services Auto-Dispatch Platform</h1>
-    <div class="subtitle">ResQ Dispatch — Real-Time Geospatial Infrastructure & Telemetry Management</div>
-    
-    <div class="meta-grid">
-      <div class="meta-item"><strong>Author / Developer:</strong> Abhishek Patil</div>
-      <div class="meta-item"><strong>Project Domain:</strong> Emergency Home Services & Logistics</div>
-      <div class="meta-item"><strong>Live Frontend URL:</strong> https://emergency-home-services-frontend.onrender.com</div>
-      <div class="meta-item"><strong>Live Backend API:</strong> https://emergency-home-services-backend.onrender.com</div>
-      <div class="meta-item"><strong>Architecture:</strong> MERN + WebSockets + Leaflet + GeoJSON</div>
-      <div class="meta-item"><strong>Status:</strong> Production Live on Render Cloud</div>
+  <!-- ============================================================== -->
+  <!-- PAGE 1: Executive Overview & Complete Technology Stack         -->
+  <!-- ============================================================== -->
+  <div class="page">
+    <div class="page-content">
+      <div class="header-banner">
+        <div class="badge-live">Official Technical Project Documentation</div>
+        <h1>Emergency Home Services Platform</h1>
+        <div class="subtitle">ResQ Dispatch — Autonomous Proximity Locking, Real-Time Radar & Telemetry Engine</div>
+        
+        <div class="meta-grid">
+          <div class="meta-item"><strong>Developer:</strong> Abhishek Patil</div>
+          <div class="meta-item"><strong>System Domain:</strong> Emergency Home Services & Logistics</div>
+          <div class="meta-item"><strong>Frontend URL:</strong> https://emergency-home-services-frontend.onrender.com</div>
+          <div class="meta-item"><strong>Backend API:</strong> https://emergency-home-services-backend.onrender.com</div>
+          <div class="meta-item"><strong>Core Stack:</strong> React 19, Node.js 20, MongoDB Atlas, Socket.io</div>
+          <div class="meta-item"><strong>Status:</strong> Production Live on Render Cloud</div>
+        </div>
+      </div>
+
+      <h2>1. Executive Summary</h2>
+      <p>
+        The <strong>Emergency Home Services Platform (ResQ Dispatch)</strong> is an enterprise-grade, real-time autonomous dispatch and field-service tracking ecosystem. Designed to eliminate the hold times and manual scheduling delays of traditional home repair call centers, the platform autonomously pairs homeowners facing sudden property crises (burst water pipes, electrical hazards, HVAC/furnace failures, and appliance breakdowns) with verified, nearby licensed field specialists in <strong>under 45 seconds</strong>.
+      </p>
+      <div class="callout">
+        <div class="callout-title">Core Problem Solved</div>
+        Conventional call centers take 15–45 minutes just to take customer details, check technician schedules, and confirm dispatch. ResQ Dispatch uses automated 2dsphere proximity locking, algorithmic matching, and real-time WebSockets to dispatch the nearest active specialist in seconds with end-to-end GPS visibility.
+      </div>
+
+      <h2>2. Complete Technology Stack</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 22%;">Layer</th>
+            <th style="width: 32%;">Technologies & Versions</th>
+            <th style="width: 46%;">Functional Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Frontend Core</strong></td>
+            <td>React 19.2, Vite 8.3</td>
+            <td>Single-Page Application (SPA) with fast component rendering, client-side routing, and rapid Vite HMR compilation.</td>
+          </tr>
+          <tr>
+            <td><strong>Styling & CSS</strong></td>
+            <td>Tailwind CSS 4.0</td>
+            <td>Utility-first styling with custom design tokens, modern glassmorphism, responsive grid architecture, and CSS micro-animations.</td>
+          </tr>
+          <tr>
+            <td><strong>Mapping & GPS</strong></td>
+            <td>Leaflet 1.9, React-Leaflet 5.0</td>
+            <td>Interactive geospatial maps, custom technician vehicle markers, customer location pins, and polyline routing.</td>
+          </tr>
+          <tr>
+            <td><strong>Real-Time Engine</strong></td>
+            <td>Socket.io 4.8 (Client & Server)</td>
+            <td>Full-duplex WebSocket channels for instant dispatch notifications, live GPS vehicle coordinates streaming, and 30s SLA timeouts.</td>
+          </tr>
+          <tr>
+            <td><strong>Backend API</strong></td>
+            <td>Node.js 20+, Express 5.3</td>
+            <td>RESTful API routing, asynchronous event handlers, middleware pipelines, and controller architecture.</td>
+          </tr>
+          <tr>
+            <td><strong>Database & ODM</strong></td>
+            <td>MongoDB Atlas, Mongoose 9.1</td>
+            <td>Cloud document database utilizing <code>2dsphere</code> geospatial indexes for high-speed coordinate proximity queries.</td>
+          </tr>
+          <tr>
+            <td><strong>Authentication</strong></td>
+            <td>JWT, Google OAuth 2.0, BcryptJS 3.0</td>
+            <td>Stateless authorization via JSON Web Tokens, passwordless Google ID verification, and 12-round salted password hashing.</td>
+          </tr>
+          <tr>
+            <td><strong>Security & Mail</strong></td>
+            <td>Helmet 8.3, Express-Rate-Limit, Nodemailer</td>
+            <td>Brute-force protection, HTTP security headers, CORS verification, and Gmail automated technician onboarding.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-footer">
+      <span>Emergency Home Services Platform &bull; Project Technical Report</span>
+      <span>Page 1 of 4</span>
     </div>
   </div>
 
-  <!-- 1. Executive Summary -->
-  <h2>1. Executive Summary</h2>
-  <p>
-    The <strong>Emergency Home Services Platform (ResQ Dispatch)</strong> is an enterprise-grade, real-time autonomous dispatch and field-service tracking ecosystem. Designed to eliminate the hold music, manual phone routing, and dispatch lags of traditional home repair call centers, the platform autonomously pairs homeowners facing sudden property disasters (burst water pipes, electrical hazards, HVAC/furnace failures, and appliance breakdowns) with verified, nearby licensed field technicians in <strong>under 45 seconds</strong>.
-  </p>
-  <div class="callout">
-    <div class="callout-title">Core Mission & Problem Solved</div>
-    Traditional call centers take 15–45 minutes just to take customer details, check technician schedules, and confirm dispatch. ResQ Dispatch uses automated 2dsphere proximity locking, algorithmic matching, and real-time WebSockets to dispatch the nearest active specialist in seconds with end-to-end GPS visibility.
+  <!-- ============================================================== -->
+  <!-- PAGE 2: All Role-Based Functionalities (Customer, Tech, Admin) -->
+  <!-- ============================================================== -->
+  <div class="page">
+    <div class="page-content">
+      <h2 class="first-heading">3. Core Role-Based Functionalities</h2>
+
+      <h3>3.1. Customer Portal</h3>
+      <ul>
+        <li><strong>1-Click Emergency Booking:</strong> Quick-select shortcuts for common crises (Burst Pipe, Electrical Short Circuit, AC Failure, Major Appliance Breakdown) with automated address capture and urgency level tagging.</li>
+        <li><strong>Live Technician Radar Tracking:</strong> Real-time interactive Leaflet map rendering the customer's property pin and the assigned technician's moving GPS marker with live distance and arrival countdown.</li>
+        <li><strong>5-Stage Service Lifecycle Stepper:</strong> Real-time visual progress tracker: <code>Requested &rarr; Assigned &rarr; On the Way &rarr; Working &rarr; Completed</code>.</li>
+        <li><strong>Past Service Records & History:</strong> Full audit archive of completed jobs, invoiced charges, technician credentials, and customer satisfaction ratings.</li>
+      </ul>
+
+      <h3>3.2. Technician Console</h3>
+      <ul>
+        <li><strong>Duty Status Switcher:</strong> Interactive master toggle (<em>Duty: Online & Ready</em> vs. <em>Duty: Shift Offline</em>) featuring an animated status beacon.</li>
+        <li><strong>30-Second Acceptance SLA:</strong> Real-time audio/visual alert banner with countdown timer. If unaccepted within 30 seconds, the call automatically transfers to the next nearest technician.</li>
+        <li><strong>Embedded Interactive Live Map:</strong> In-dashboard Leaflet map showing the technician's live location, destination pin, and route polyline.</li>
+        <li><strong>1-Click Navigation & Phone:</strong> Direct Google Maps navigation trigger (<code>google.com/maps/search/?api=1&query=...</code>) and customer phone dialer.</li>
+        <li><strong>GPS Broadcast Engine & Simulation:</strong> Automatic HTML5 GPS broadcaster streaming vehicle coordinates every 5 seconds, paired with a <em>"Simulate GPS Broadcast Ping"</em> button for instant desktop/non-GPS testing.</li>
+      </ul>
+
+      <h3>3.3. Admin Operations Command Center</h3>
+      <ul>
+        <li><strong>Real-Time Operations Metrics:</strong> 6 KPI counters providing instantaneous platform health: Total Requests, Active Jobs, Registered Users, Average Dispatch Time (&lt;45s SLA), Fast Resolution Rate, and CSAT Score (4.9/5).</li>
+        <li><strong>Territory Operations Fleet Radar:</strong> Macro-level interactive map displaying all field specialists across the region and active emergency dispatches simultaneously.</li>
+        <li><strong>Workforce Management & Gmail Onboarding:</strong> Add technicians manually or trigger automated Gmail invitations, approve pending technician credentials, and reassign dispatches manually.</li>
+        <li><strong>Platform User Directory:</strong> Search, filter by role (Customer, Technician, Admin), edit user credentials, deactivate, or delete platform accounts.</li>
+        <li><strong>Immutable Audit Trail:</strong> Historical system log capturing all system alerts, state transitions, manual overrides, and completion records.</li>
+      </ul>
+    </div>
+
+    <div class="page-footer">
+      <span>Emergency Home Services Platform &bull; Project Technical Report</span>
+      <span>Page 2 of 4</span>
+    </div>
   </div>
 
-  <!-- 2. Technology Stack -->
-  <h2>2. Complete Technology Stack</h2>
-  <table>
-    <thead>
-      <tr>
-        <th style="width: 20%;">Layer</th>
-        <th style="width: 30%;">Technologies & Frameworks</th>
-        <th style="width: 50%;">Role & Functional Purpose</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Frontend Core</strong></td>
-        <td>React 19.2, Vite 8.3</td>
-        <td>Single-Page Application (SPA) with fast component rendering, client-side caching, and rapid Vite HMR compilation.</td>
-      </tr>
-      <tr>
-        <td><strong>Styling & CSS</strong></td>
-        <td>Tailwind CSS 4.0</td>
-        <td>Utility-first styling with custom design tokens, modern glassmorphism, responsive grid architecture, and CSS micro-animations.</td>
-      </tr>
-      <tr>
-        <td><strong>Mapping & GPS</strong></td>
-        <td>Leaflet 1.9, React-Leaflet 5.0</td>
-        <td>Interactive geospatial maps, custom technician vehicle markers, customer location pins, and polyline routing.</td>
-      </tr>
-      <tr>
-        <td><strong>Real-Time Engine</strong></td>
-        <td>Socket.io 4.8 (Client & Server)</td>
-        <td>Full-duplex WebSocket channels for instant dispatch notifications, live GPS vehicle coordinates streaming, and 30s SLA timeouts.</td>
-      </tr>
-      <tr>
-        <td><strong>Backend API</strong></td>
-        <td>Node.js 20+, Express 5.3</td>
-        <td>RESTful API routing, asynchronous event handlers, middleware pipelines, and controller architecture.</td>
-      </tr>
-      <tr>
-        <td><strong>Database & ODM</strong></td>
-        <td>MongoDB Atlas, Mongoose 9.1</td>
-        <td>Cloud document database utilizing <code>2dsphere</code> geospatial indexes for high-speed sub-kilometer coordinate proximity queries.</td>
-      </tr>
-      <tr>
-        <td><strong>Authentication</strong></td>
-        <td>JWT, Google OAuth 2.0, BcryptJS 3.0</td>
-        <td>Stateless authorization via JSON Web Tokens, passwordless Google ID verification, and 12-round salted password hashing.</td>
-      </tr>
-      <tr>
-        <td><strong>Security</strong></td>
-        <td>Helmet 8.3, Express-Rate-Limit 8.7</td>
-        <td>Protection against brute-force DDoS, HTTP security headers, CORS origin verification, and payload sanitization.</td>
-      </tr>
-      <tr>
-        <td><strong>Email Service</strong></td>
-        <td>Nodemailer 10.6 (Gmail SMTP)</td>
-        <td>Transactional onboarding engine dispatching automated invitation and activation links to technicians.</td>
-      </tr>
-      <tr>
-        <td><strong>Cloud DevOps</strong></td>
-        <td>Render Cloud, Git / GitHub CI</td>
-        <td>Automated continuous deployment pipeline building frontend static assets and hosting the Node.js production container.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <!-- 3. Core Role-Based Functionalities -->
-  <h2>3. Core Role-Based Functionalities</h2>
-
-  <h3>3.1. Customer Portal</h3>
-  <ul>
-    <li><strong>1-Click Emergency Booking:</strong> Quick-select shortcuts for common crises (Burst Pipe, Electrical Short Circuit, AC Failure, Major Appliance Breakdown) with automated address capture and urgency level tagging.</li>
-    <li><strong>Live Technician Radar Tracking:</strong> Real-time interactive Leaflet map rendering the customer's property pin and the assigned technician's moving GPS marker with live distance and arrival countdown.</li>
-    <li><strong>5-Stage Service Lifecycle Stepper:</strong> Real-time visual progress tracker: <code>Requested &rarr; Assigned &rarr; On the Way &rarr; Working &rarr; Completed</code>.</li>
-    <li><strong>Past Service Records & History:</strong> Full audit archive of completed jobs, invoiced charges, technician credentials, and customer satisfaction ratings.</li>
-  </ul>
-
-  <h3>3.2. Technician Console</h3>
-  <ul>
-    <li><strong>Duty Status Switcher:</strong> Interactive master toggle (<em>Duty: Online & Ready</em> vs. <em>Duty: Shift Offline</em>) featuring an animated status beacon.</li>
-    <li><strong>30-Second Acceptance SLA:</strong> Real-time audio/visual alert banner with countdown timer. If unaccepted within 30 seconds, the call automatically transfers to the next nearest technician.</li>
-    <li><strong>Embedded Interactive Live Map:</strong> In-dashboard Leaflet map showing the technician's live location, destination pin, and route polyline.</li>
-    <li><strong>1-Click Navigation & Phone:</strong> Direct Google Maps navigation trigger (<code>google.com/maps/search/?api=1&query=...</code>) and customer phone dialer.</li>
-    <li><strong>GPS Broadcast Engine & Simulation:</strong> Automatic HTML5 GPS broadcaster streaming vehicle coordinates every 5 seconds, paired with a <em>"Simulate GPS Broadcast Ping"</em> button for instant desktop/non-GPS testing.</li>
-  </ul>
-
-  <div class="page-break"></div>
-
-  <h3>3.3. Admin Operations Command Center</h3>
-  <ul>
-    <li><strong>Real-Time Operations Metrics:</strong> 6 KPI counters providing instantaneous platform health: Total Requests, Active Jobs, Registered Users, Average Dispatch Time (&lt;45s SLA), Fast Resolution Rate, and CSAT Score (4.9/5).</li>
-    <li><strong>Territory Operations Fleet Radar:</strong> Macro-level interactive map displaying all field specialists across the region and active emergency dispatches simultaneously.</li>
-    <li><strong>Workforce Management & Gmail Onboarding:</strong> Add technicians manually or trigger automated Gmail invitations, approve pending technician credentials, and reassign dispatches manually.</li>
-    <li><strong>Platform User Directory:</strong> Search, filter by role (Customer, Technician, Admin), edit user credentials, deactivate, or delete platform accounts.</li>
-    <li><strong>Immutable Audit Trail:</strong> Historical system log capturing all system alerts, state transitions, manual overrides, and completion records.</li>
-  </ul>
-
-  <!-- 4. Algorithmic Dispatch Logic -->
-  <h2>4. Algorithmic Dispatch & Geolocation Engine</h2>
-  <p>
-    The platform eliminates manual dispatching by utilizing native MongoDB <code>2dsphere</code> index operators (<code>$nearSphere</code>) combined with strict trade matching and availability filters:
-  </p>
-  <pre>
+  <!-- ============================================================== -->
+  <!-- PAGE 3: Algorithmic Dispatch Engine & Database Architecture    -->
+  <!-- ============================================================== -->
+  <div class="page">
+    <div class="page-content">
+      <h2 class="first-heading">4. Algorithmic Dispatch & Geolocation Engine</h2>
+      <p>
+        The platform eliminates manual dispatching by utilizing native MongoDB <code>2dsphere</code> index operators (<code>$nearSphere</code>) combined with strict trade matching and availability filters:
+      </p>
+      <pre>
 // Proximity Query for Nearest Available Trade Specialist
 const nearestTechnicians = await Technician.find({
   availability: "available",
@@ -349,63 +381,91 @@ const nearestTechnicians = await Technician.find({
     }
   }
 }).populate("user");
-  </pre>
-  <p>
-    <strong>Automated 30-Second Failover Loop:</strong> When a candidate technician is selected, the server creates an assignment timeout. If the technician does not acknowledge within 30 seconds, the server revokes the assignment, marks the technician as passed for this call, and immediately re-queries candidate <em>N+1</em> without customer intervention.
-  </p>
+      </pre>
+      <p>
+        <strong>Automated 30-Second Failover Loop:</strong> When a candidate technician is selected, the server creates an assignment timeout. If the technician does not acknowledge within 30 seconds, the server revokes the assignment, marks the technician as passed for this call, and immediately re-queries candidate <em>N+1</em> without customer intervention.
+      </p>
 
-  <!-- 5. Database Schema & Data Models -->
-  <h2>5. Database Architecture & Data Models</h2>
-  <table>
-    <thead>
-      <tr>
-        <th style="width: 25%;">Model / Entity</th>
-        <th style="width: 35%;">Key Attributes & Types</th>
-        <th style="width: 40%;">Indexes & Relationships</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>User</strong></td>
-        <td><code>name, email, password (hashed), role (customer/technician/admin), phone, address, isActive</code></td>
-        <td>Unique index on <code>email</code>. Primary identity model for all authentications and JWT sessions.</td>
-      </tr>
-      <tr>
-        <td><strong>Technician</strong></td>
-        <td><code>user (Ref), skills [String], availability (available/offline/busy), approvalStatus, location (GeoJSON Point), completedJobs, averageRating</code></td>
-        <td>Foreign key to <code>User</code>. <strong>2dsphere index on <code>location</code></strong> for sub-second proximity queries.</td>
-      </tr>
-      <tr>
-        <td><strong>ServiceRequest</strong></td>
-        <td><code>customer (Ref), assignedTechnician (Ref), serviceType, status, location (GeoJSON Point), address, urgency, assignmentTimeout</code></td>
-        <td>Foreign keys to <code>User</code> and <code>Technician</code>. Compound index on <code>status</code> and <code>createdAt</code>.</td>
-      </tr>
-      <tr>
-        <td><strong>Notification</strong></td>
-        <td><code>user (Ref), title, desc, type, link, read (Boolean), createdAt</code></td>
-        <td>User inbox for service acceptance and status push notifications.</td>
-      </tr>
-      <tr>
-        <td><strong>SystemLog</strong></td>
-        <td><code>eventType, serviceRequestId (Ref), technicianId (Ref), note, createdAt</code></td>
-        <td>System audit log capturing timeouts, cancellations, assignments, and completions.</td>
-      </tr>
-    </tbody>
-  </table>
+      <h2>5. Database Architecture & Data Models</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Model</th>
+            <th style="width: 38%;">Key Attributes & Types</th>
+            <th style="width: 38%;">Indexes & Relationships</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>User</strong></td>
+            <td><code>name, email, password, role, phone, address, isActive</code></td>
+            <td>Unique index on <code>email</code>. Primary identity model for all authentications.</td>
+          </tr>
+          <tr>
+            <td><strong>Technician</strong></td>
+            <td><code>user (Ref), skills [], availability, approvalStatus, location (GeoJSON Point), completedJobs, averageRating</code></td>
+            <td>Foreign key to <code>User</code>. <strong>2dsphere index on <code>location</code></strong> for sub-second proximity queries.</td>
+          </tr>
+          <tr>
+            <td><strong>ServiceRequest</strong></td>
+            <td><code>customer (Ref), assignedTechnician (Ref), serviceType, status, location (GeoJSON Point), address, urgency, assignmentTimeout</code></td>
+            <td>Foreign keys to <code>User</code> and <code>Technician</code>. Compound index on <code>status</code> and <code>createdAt</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Notification</strong></td>
+            <td><code>user (Ref), title, desc, type, link, read (Boolean), createdAt</code></td>
+            <td>User inbox for service acceptance and status push notifications.</td>
+          </tr>
+          <tr>
+            <td><strong>SystemLog</strong></td>
+            <td><code>eventType, serviceRequestId (Ref), technicianId (Ref), note, createdAt</code></td>
+            <td>System audit log capturing timeouts, cancellations, assignments, and completions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-  <!-- 6. Summary of Recent Improvements -->
-  <h2>6. Summary of Recent System Enhancements</h2>
-  <ul>
-    <li><strong>Clean, Centered Authentication Layout:</strong> Replaced cluttered split-screens with sleek, centered authentication cards; removed obsolete autofill test boxes and extraneous bottom badges for a focused UX.</li>
-    <li><strong>Language Simplification:</strong> Replaced military, robotic, and technical jargon across all three dashboards (<em>Operations Cockpit</em> &rarr; <em>Dashboard</em>, <em>Patrol Units</em> &rarr; <em>Technicians Available</em>, <em>Algorithmic Lock</em> &rarr; <em>Fast Matching</em>).</li>
-    <li><strong>Technician Live Interactive Map:</strong> Embedded a functional Leaflet GPS map canvas directly into the Technician Console with live vehicle marker, job destination pins, and routing line.</li>
-    <li><strong>Google Maps Navigation:</strong> Added a direct one-click <code>Open Map</code> button on job cards to launch Google Maps GPS navigation instantly on mobile and desktop.</li>
-    <li><strong>Guaranteed Map Rendering:</strong> Implemented robust fallback coordinates across the platform to ensure map radar containers never fail or show blank placeholders.</li>
-  </ul>
+    <div class="page-footer">
+      <span>Emergency Home Services Platform &bull; Project Technical Report</span>
+      <span>Page 3 of 4</span>
+    </div>
+  </div>
 
-  <!-- Footer -->
-  <div class="footer">
-    Emergency Home Services Platform (ResQ Dispatch) &bull; Comprehensive Technical Documentation &bull; Built & Maintained by Abhishek Patil
+  <!-- ============================================================== -->
+  <!-- PAGE 4: Cloud Infrastructure & Recent Enhancements             -->
+  <!-- ============================================================== -->
+  <div class="page">
+    <div class="page-content">
+      <h2 class="first-heading">6. Deployment & Cloud Infrastructure</h2>
+      <p>
+        The platform is deployed in a high-availability cloud configuration on the <strong>Render Cloud Platform</strong> backed by a distributed <strong>MongoDB Atlas Cluster</strong>:
+      </p>
+      <ul>
+        <li><strong>Frontend Service:</strong> Static web application built via <code>npm run build</code>, distributed via Render's Global CDN with automatic Single-Page Application (SPA) rewrite rules to <code>/index.html</code>.</li>
+        <li><strong>Backend Web Service:</strong> Node.js container with automated zero-downtime rolling deploys, environment isolation, and SSL termination.</li>
+        <li><strong>Database Cluster:</strong> MongoDB Atlas running multi-region automated backups, wire encryption (TLS 1.3), and automated <code>2dsphere</code> geospatial index construction on startup.</li>
+        <li><strong>Continuous Integration:</strong> Automated webhook-based deployment pipeline triggered on every verified commit pushed to the <code>main</code> branch.</li>
+      </ul>
+
+      <h2>7. Summary of Recent System Enhancements</h2>
+      <ul>
+        <li><strong>Clean, Centered Authentication Layout:</strong> Replaced cluttered split-screens with sleek, centered authentication cards; removed obsolete autofill test boxes and extraneous bottom badges for a focused UX.</li>
+        <li><strong>Language Simplification:</strong> Replaced military, robotic, and technical jargon across all three dashboards (<em>Operations Cockpit</em> &rarr; <em>Dashboard</em>, <em>Patrol Units</em> &rarr; <em>Technicians Available</em>, <em>Algorithmic Lock</em> &rarr; <em>Fast Matching</em>).</li>
+        <li><strong>Technician Live Interactive Map:</strong> Embedded a functional Leaflet GPS map canvas directly into the Technician Console with live vehicle marker, job destination pins, and routing line.</li>
+        <li><strong>Google Maps Navigation:</strong> Added a direct one-click <code>Open Map</code> button on job cards to launch Google Maps GPS navigation instantly on mobile and desktop.</li>
+        <li><strong>Guaranteed Map Rendering:</strong> Implemented robust fallback coordinates across the platform to ensure map radar containers never fail or show blank placeholders.</li>
+      </ul>
+
+      <div class="callout" style="margin-top: 10px;">
+        <div class="callout-title">Project Verification & Sign-Off</div>
+        The system has undergone end-to-end regression testing, geospatial proximity verification, real-time WebSocket load checks, and authentication audits. All services are verified operational on production infrastructure.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>Emergency Home Services Platform &bull; Project Technical Report</span>
+      <span>Page 4 of 4</span>
+    </div>
   </div>
 
 </body>
