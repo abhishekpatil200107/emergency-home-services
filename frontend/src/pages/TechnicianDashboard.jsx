@@ -307,26 +307,44 @@ export default function TechnicianDashboard() {
         </div>
       </div>
 
-      {/* 2. Three Metric Quick-Tiles (Matching PDF Page 5 Format) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">ACTIVE JOBS</p>
-          <p className="text-3xl font-black text-slate-950 font-display mt-1">{activeJobs.length}</p>
+      {/* 2. Three Metric Quick-Tiles (Stylish Cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">ACTIVE JOBS</p>
+            <p className="text-3xl font-black text-slate-950 font-display mt-1">{activeJobs.length}</p>
+            <p className="text-[11px] text-slate-500 font-medium mt-0.5">In progress & assigned</p>
+          </div>
+          <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shadow-xs shrink-0">
+            <BriefcaseBusiness size={22} />
+          </div>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">COMPLETED JOBS</p>
-          <p className="text-3xl font-black text-emerald-600 font-display mt-1">
-            {technician?.completedJobs || completedJobsList.length}
-          </p>
+        <div className="p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">COMPLETED JOBS</p>
+            <p className="text-3xl font-black text-emerald-600 font-display mt-1">
+              {technician?.completedJobs || completedJobsList.length}
+            </p>
+            <p className="text-[11px] text-emerald-700/80 font-medium mt-0.5">Successfully finished</p>
+          </div>
+          <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shadow-xs shrink-0">
+            <CheckCircle2 size={22} />
+          </div>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm">
-          <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">RATING</p>
-          <p className="text-3xl font-black text-amber-500 font-display mt-1 flex items-center gap-1.5">
-            <Star size={24} className="fill-amber-400" />
-            {technician?.averageRating || "5.0"}
-          </p>
+        <div className="p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">OVERALL RATING</p>
+            <p className="text-3xl font-black text-amber-500 font-display mt-1 flex items-center gap-1.5">
+              <Star size={24} className="fill-amber-400 text-amber-400" />
+              {technician?.averageRating || "5.0"}
+            </p>
+            <p className="text-[11px] text-amber-700/80 font-medium mt-0.5">Customer verified</p>
+          </div>
+          <div className="h-12 w-12 rounded-2xl bg-amber-50 text-amber-500 border border-amber-100 flex items-center justify-center shadow-xs shrink-0">
+            <Sparkles size={22} />
+          </div>
         </div>
       </div>
 

@@ -620,56 +620,56 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        {/* Mission Control Live Telemetry Stream (Zero Cards) */}
-        <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-4 sm:p-5 mb-8">
+        {/* Operations Live Metrics Ribbon */}
+        <div className="rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-4 sm:p-6 mb-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
             {/* Stream 1 */}
-            <div className="flex items-center gap-3 sm:px-2.5">
-              <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0 shadow-2xs">
-                <Layers size={18} />
+            <div className="flex items-center gap-3.5 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+              <div className="h-11 w-11 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0 shadow-2xs">
+                <Layers size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Total Calls</p>
-                <p className="text-lg sm:text-xl font-black text-slate-900 font-display">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Total Requests</p>
+                <p className="text-xl sm:text-2xl font-black text-slate-950 font-display">
                   {analytics?.totalRequests || requests.length}
                 </p>
               </div>
             </div>
 
             {/* Stream 2 */}
-            <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-2.5">
-              <div className="h-10 w-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 shadow-2xs">
-                <Radio size={18} />
+            <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+              <div className="h-11 w-11 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 shadow-2xs">
+                <Radio size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Active Jobs</p>
-                <p className="text-lg sm:text-xl font-black text-indigo-700 font-display">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Active Jobs</p>
+                <p className="text-xl sm:text-2xl font-black text-indigo-700 font-display">
                   {activeJobs.length}
                 </p>
               </div>
             </div>
 
             {/* Stream 3 */}
-            <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-2.5">
-              <div className="h-10 w-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 shrink-0 shadow-2xs">
-                <Users size={18} />
+            <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+              <div className="h-11 w-11 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 shrink-0 shadow-2xs">
+                <Users size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Users</p>
-                <p className="text-lg sm:text-xl font-black text-slate-900 font-display">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Users</p>
+                <p className="text-xl sm:text-2xl font-black text-slate-950 font-display">
                   {userSummary.total || users.length}
                 </p>
               </div>
             </div>
 
             {/* Stream 4 */}
-            <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-2.5">
-              <div className="h-10 w-10 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 shrink-0 shadow-2xs">
-                <Clock size={18} />
+            <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+              <div className="h-11 w-11 rounded-2xl bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600 shrink-0 shadow-2xs">
+                <Clock size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Avg Dispatch</p>
-                <p className="text-lg sm:text-xl font-black text-slate-900 font-display">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Avg Match</p>
+                <p className="text-xl sm:text-2xl font-black text-slate-950 font-display">
                   {analytics?.kpis?.averageResponseSeconds || analytics?.kpis?.avgResponseTimeSeconds
                     ? `${analytics?.kpis?.averageResponseSeconds || analytics?.kpis?.avgResponseTimeSeconds}s`
                     : '38s'}
@@ -678,13 +678,13 @@ export default function AdminDashboard() {
             </div>
 
             {/* Stream 5 */}
-            <div className="flex items-center gap-3 pt-3 sm:pt-0 sm:px-2.5">
-              <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 shadow-2xs">
-                <TrendingUp size={18} />
+            <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+              <div className="h-11 w-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 shadow-2xs">
+                <TrendingUp size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Response Drop</p>
-                <p className="text-lg sm:text-xl font-black text-emerald-600 font-display">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Fast Resolution</p>
+                <p className="text-xl sm:text-2xl font-black text-emerald-600 font-display">
                   89%
                 </p>
               </div>

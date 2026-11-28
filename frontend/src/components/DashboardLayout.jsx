@@ -544,20 +544,20 @@ export default function DashboardLayout({ children }) {
             {role === "customer" && (
               <Link
                 to="/request"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer font-display"
               >
                 <Zap size={14} className="text-amber-300 fill-amber-300 stroke-[2.5]" />
-                <span>RAISE SOS</span>
+                <span>Book Service</span>
               </Link>
             )}
 
             {role === "admin" && (
               <Link
                 to="/admin/dashboard"
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-purple-500/25 transition flex items-center gap-2 hover:scale-[1.02] active:scale-95"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-indigo-500/25 transition-all duration-200 hover:scale-[1.02] active:scale-95 font-display"
               >
                 <ShieldCheck size={14} />
-                <span>Mission Deck</span>
+                <span>Admin Console</span>
               </Link>
             )}
           </div>

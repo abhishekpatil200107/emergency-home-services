@@ -102,62 +102,64 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-4 sm:p-6 font-sans antialiased selection:bg-blue-600 selection:text-white relative">
-      {/* Background ambient gradient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-72 bg-gradient-to-b from-blue-100/60 to-transparent blur-3xl pointer-events-none" />
+    <main className="min-h-screen bg-slate-50 text-slate-900 flex flex-col items-center justify-center p-4 sm:p-6 font-sans antialiased selection:bg-blue-600 selection:text-white relative overflow-hidden">
+      {/* Dynamic ambient mesh gradients */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-blue-200/50 via-indigo-200/40 to-violet-200/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-100/50 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -top-20 -right-20 w-80 h-80 bg-violet-100/50 rounded-full blur-2xl pointer-events-none" />
 
       <div className="w-full max-w-lg relative z-10 my-4">
-        {/* Main Card */}
-        <div className="rounded-[28px] bg-white border border-slate-200/90 shadow-xl shadow-slate-200/50 overflow-hidden relative">
+        {/* Main Card with Stylish Glassmorphism */}
+        <div className="rounded-[32px] bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-2xl shadow-indigo-950/5 overflow-hidden relative transition-all duration-300">
           {/* Top accent line */}
-          <div className="h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600" />
+          <div className="h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600" />
 
-          <div className="p-6 sm:p-8 space-y-5">
+          <div className="p-7 sm:p-9 space-y-5">
             {/* Top Brand & Home link */}
             <div className="flex items-center justify-between">
-              <Link to="/" className="inline-flex items-center gap-2.5 group">
-                <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-                  <ShieldAlert size={18} className="text-white" />
+              <Link to="/" className="inline-flex items-center gap-3 group">
+                <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 group-hover:rotate-1 transition-all duration-200">
+                  <ShieldAlert size={20} className="text-white" />
                 </div>
                 <div>
-                  <span className="font-black text-lg text-slate-950 tracking-tight flex items-center gap-1 font-display">
-                    ResQ<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Dispatch</span>
+                  <span className="font-black text-xl text-slate-950 tracking-tight flex items-center gap-1 font-display">
+                    ResQ<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600">Dispatch</span>
                   </span>
-                  <span className="block text-[8px] uppercase font-bold tracking-widest text-slate-400 font-mono">
-                    Resident Registration
+                  <span className="block text-[9px] uppercase font-bold tracking-widest text-slate-400 font-mono -mt-0.5">
+                    Emergency Home Services
                   </span>
                 </div>
               </Link>
 
               <Link
                 to="/"
-                className="text-xs font-bold text-slate-400 hover:text-slate-800 transition flex items-center gap-1 group font-display"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold text-slate-500 hover:text-slate-900 bg-slate-100/70 hover:bg-slate-100 border border-slate-200/60 transition group font-display"
               >
                 <span>Home</span>
                 <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
 
-            {/* Tab Switcher */}
-            <div className="grid grid-cols-2 p-1 rounded-xl bg-slate-100/90 border border-slate-200/60">
+            {/* Segmented Tab Switcher */}
+            <div className="grid grid-cols-2 p-1.5 rounded-2xl bg-slate-100/80 border border-slate-200/60">
               <Link
                 to="/login"
-                className="py-1.5 rounded-lg text-xs font-bold text-center text-slate-500 hover:text-slate-900 transition font-display"
+                className="py-2 rounded-xl text-xs font-bold text-center text-slate-500 hover:text-slate-900 transition font-display"
               >
                 Sign In
               </Link>
-              <span className="py-1.5 rounded-lg text-xs font-black text-center bg-white text-slate-900 shadow-xs font-display">
+              <span className="py-2 rounded-xl text-xs font-black text-center bg-white text-slate-950 shadow-sm shadow-slate-200/80 font-display">
                 Create Account
               </span>
             </div>
 
             {/* Header Title */}
             <div className="space-y-1">
-              <h1 className="text-2xl font-black text-slate-950 tracking-tight font-display">
-                Create Resident Account
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight font-display">
+                Create Account
               </h1>
-              <p className="text-xs text-slate-500 font-normal">
-                Register your primary service address for instant 1-click autonomous emergency dispatch.
+              <p className="text-xs text-slate-500 font-normal leading-relaxed">
+                Register your address for fast emergency home services and real-time tracking.
               </p>
             </div>
 

@@ -341,44 +341,44 @@ export default function CustomerDashboard() {
       )}
 
       {/* ========================================================================= */}
-      {/* 2. SIMPLE STATS RIBBON                                                    */}
+      {/* 2. SIMPLE STATS RIBBON (STYLISH METRIC TILES)                            */}
       {/* ========================================================================= */}
-      <div className="w-full rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-md p-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-          <div className="text-center px-3">
+      <div className="w-full rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+          <div className="text-center px-3 hover:-translate-y-0.5 transition-transform duration-200">
             <p className="text-3xl sm:text-4xl font-black text-emerald-600 font-display">82%</p>
-            <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider font-display">
+            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
               Faster Response
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5 font-medium font-sans">Quick arrival at your door</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Quick arrival at your door</p>
           </div>
 
-          <div className="text-center pt-3 md:pt-0 px-3">
+          <div className="text-center pt-4 md:pt-0 px-3 hover:-translate-y-0.5 transition-transform duration-200">
             <p className="text-3xl sm:text-4xl font-black text-blue-600 font-display">&lt; 45s</p>
-            <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider font-display">
+            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
               Fast Matching
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5 font-medium font-sans">Technician assigned in seconds</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Technician assigned in seconds</p>
           </div>
 
-          <div className="text-center pt-3 md:pt-0 px-3">
-            <p className="text-3xl sm:text-4xl font-black text-purple-600 font-display">
+          <div className="text-center pt-4 md:pt-0 px-3 hover:-translate-y-0.5 transition-transform duration-200">
+            <p className="text-3xl sm:text-4xl font-black text-violet-600 font-display">
               {completedRequests.length > 0 ? `${completedRequests.length} Done` : "99%"}
             </p>
-            <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider font-display">
+            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
               Completed Repairs
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5 font-medium font-sans">Fixed on the first visit</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Fixed on the first visit</p>
           </div>
 
-          <div className="text-center pt-3 md:pt-0 px-3">
-            <p className="text-3xl sm:text-4xl font-black text-amber-500 font-display flex items-center justify-center gap-1">
+          <div className="text-center pt-4 md:pt-0 px-3 hover:-translate-y-0.5 transition-transform duration-200">
+            <p className="text-3xl sm:text-4xl font-black text-amber-500 font-display flex items-center justify-center gap-1.5">
               <Star size={24} className="fill-amber-400 text-amber-400" /> 4.9
             </p>
-            <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider font-display">
+            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
               Customer Rating
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5 font-medium font-sans">From verified homeowners</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">From verified homeowners</p>
           </div>
         </div>
       </div>
