@@ -30,6 +30,8 @@ import {
   Radio,
   ExternalLink,
   Sparkles,
+  Inbox,
+  EyeOff,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import api from "../api/axios";
@@ -44,6 +46,15 @@ export default function TechnicianDashboard() {
 
   const [technician, setTechnician] = useState(null);
   const [jobs, setJobs] = useState([]);
+  const [pendingRequests, setPendingRequests] = useState([]);
+  const [ignoredIds, setIgnoredIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem("technician_ignored_jobs");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [loading, setLoading] = useState(true);
   const [updatingAvailability, setUpdatingAvailability] = useState(false);
   const [actionJobId, setActionJobId] = useState("");
@@ -56,9 +67,10 @@ export default function TechnicianDashboard() {
     setError("");
 
     try {
-      const [profileRes, jobsRes] = await Promise.all([
+      const [profileRes, jobsRes, pendingRes] = await Promise.all([
         api.get("/technicians/me"),
         api.get("/technicians/jobs"),
+        api.get("/technicians/pending-requests").catch(() => ({ data: { data: [] } })),
       ]);
 
       const techData = profileRes.data.technician || profileRes.data.data;
@@ -66,6 +78,9 @@ export default function TechnicianDashboard() {
 
       const jobList = jobsRes.data.data || jobsRes.data.jobs || [];
       setJobs(Array.isArray(jobList) ? jobList : []);
+
+      const pendingList = pendingRes.data.data || [];
+      setPendingRequests(Array.isArray(pendingList) ? pendingList : []);
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -111,30 +126,44 @@ export default function TechnicianDashboard() {
       loadDashboard();
     });
 
+    socket.on("request:claimed", () => {
+      loadDashboard();
+    });
+
+    socket.on("request:updated", () => {
+      loadDashboard();
+    });
+
     return () => {
       socket.disconnect();
     };
   }, [loadDashboard]);
 
-  // Countdown timer for 30s timeout on assigned jobs
+  // Countdown timer for 45s timeout on assigned jobs and incoming alerts
   useEffect(() => {
     const timer = setInterval(() => {
       const now = Date.now();
       const updatedSeconds = {};
 
       jobs.forEach((job) => {
-        if (job.status === "assigned" && job.assignmentTimeout) {
-          const deadline = new Date(job.assignmentTimeout).getTime();
+        if (job.status === "assigned" && (job.acceptanceDeadline || job.assignmentTimeout)) {
+          const deadline = new Date(job.acceptanceDeadline || job.assignmentTimeout).getTime();
           const diff = Math.max(0, Math.ceil((deadline - now) / 1000));
           updatedSeconds[job._id] = diff;
         }
       });
 
+      if (incomingAlert && (incomingAlert.acceptanceDeadline || incomingAlert.assignmentTimeout)) {
+        const deadline = new Date(incomingAlert.acceptanceDeadline || incomingAlert.assignmentTimeout).getTime();
+        const diff = Math.max(0, Math.ceil((deadline - now) / 1000));
+        updatedSeconds[incomingAlert._id] = diff;
+      }
+
       setSecondsRemaining(updatedSeconds);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [jobs]);
+  }, [jobs, incomingAlert]);
 
   const updateAvailability = async () => {
     if (!technician) return;
@@ -189,6 +218,40 @@ export default function TechnicianDashboard() {
     }
   };
 
+  const handleClaimPending = async (jobId) => {
+    setActionJobId(jobId);
+    setError("");
+    setNotice("");
+
+    try {
+      const res = await api.patch(`/technicians/jobs/${jobId}/claim`);
+      setNotice(res.data.message || "Request accepted! You are now assigned to this call.");
+      setIgnoredIds((prev) => {
+        const next = prev.filter((id) => id !== jobId);
+        try {
+          localStorage.setItem("technician_ignored_jobs", JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+      await loadDashboard();
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to claim request.");
+    } finally {
+      setActionJobId("");
+    }
+  };
+
+  const handleIgnorePending = (jobId) => {
+    setIgnoredIds((prev) => {
+      const next = [...new Set([...prev, jobId])];
+      try {
+        localStorage.setItem("technician_ignored_jobs", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    setNotice("Request dismissed from your pending list.");
+  };
+
   const isOnline = technician?.availability === "available" || technician?.availability === "busy";
 
   const activeJobs = jobs.filter(
@@ -196,6 +259,24 @@ export default function TechnicianDashboard() {
   );
 
   const completedJobsList = jobs.filter((j) => j.status === "completed");
+
+  const visiblePendingRequests = pendingRequests.filter(
+    (req) =>
+      !ignoredIds.includes(req._id) &&
+      !jobs.some(
+        (j) =>
+          j._id === req._id &&
+          ["accepted", "on_the_way", "in_progress", "completed"].includes(j.status)
+      )
+  );
+
+  const alertRemaining = incomingAlert
+    ? secondsRemaining[incomingAlert._id] !== undefined
+      ? secondsRemaining[incomingAlert._id]
+      : incomingAlert.acceptanceDeadline
+      ? Math.max(0, Math.ceil((new Date(incomingAlert.acceptanceDeadline).getTime() - Date.now()) / 1000))
+      : 45
+    : 45;
 
   return (
     <div className="space-y-6">
@@ -210,12 +291,15 @@ export default function TechnicianDashboard() {
                 <Bell size={26} className="text-white" />
               </div>
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="relative flex h-2 w-2">
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
                   </span>
                   <span className="text-[10px] font-black uppercase tracking-widest bg-white/20 text-white border border-white/30 px-2.5 py-0.5 rounded-full">
                     Incoming Emergency Dispatched Nearby
+                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-widest bg-amber-400 text-amber-950 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+                    <Clock size={11} /> {alertRemaining}s left
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-white font-display">
@@ -308,42 +392,55 @@ export default function TechnicianDashboard() {
         </div>
       </div>
 
-      {/* 2. Three Metric Quick-Tiles (Stylish Cards) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+      {/* 2. Four Metric Quick-Tiles (Stylish Cards) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
           <div>
             <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">ACTIVE JOBS</p>
-            <p className="text-3xl font-black text-slate-950 font-display mt-1">{activeJobs.length}</p>
+            <p className="text-2xl sm:text-3xl font-black text-slate-950 font-display mt-1">{activeJobs.length}</p>
             <p className="text-[11px] text-slate-500 font-medium mt-0.5">In progress & assigned</p>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shadow-xs shrink-0">
+          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shadow-xs shrink-0">
             <BriefcaseBusiness size={22} />
           </div>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">COMPLETED JOBS</p>
-            <p className="text-3xl font-black text-emerald-600 font-display mt-1">
+            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">PENDING CALLS</p>
+            <p className="text-2xl sm:text-3xl font-black text-amber-600 font-display mt-1">
+              {visiblePendingRequests.length}
+            </p>
+            <p className="text-[11px] text-amber-700/80 font-medium mt-0.5">Open & timed-out</p>
+          </div>
+          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center shadow-xs shrink-0">
+            <Inbox size={22} />
+          </div>
+        </div>
+
+        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">COMPLETED</p>
+            <p className="text-2xl sm:text-3xl font-black text-emerald-600 font-display mt-1">
               {technician?.completedJobs || completedJobsList.length}
             </p>
             <p className="text-[11px] text-emerald-700/80 font-medium mt-0.5">Successfully finished</p>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shadow-xs shrink-0">
+          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shadow-xs shrink-0">
             <CheckCircle2 size={22} />
           </div>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">OVERALL RATING</p>
-            <p className="text-3xl font-black text-amber-500 font-display mt-1 flex items-center gap-1.5">
-              <Star size={24} className="fill-amber-400 text-amber-400" />
+            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">RATING</p>
+            <p className="text-2xl sm:text-3xl font-black text-amber-500 font-display mt-1 flex items-center gap-1.5">
+              <Star size={22} className="fill-amber-400 text-amber-400" />
               {technician?.averageRating || "5.0"}
             </p>
             <p className="text-[11px] text-amber-700/80 font-medium mt-0.5">Customer verified</p>
           </div>
-          <div className="h-12 w-12 rounded-2xl bg-amber-50 text-amber-500 border border-amber-100 flex items-center justify-center shadow-xs shrink-0">
+          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-amber-50 text-amber-500 border border-amber-100 flex items-center justify-center shadow-xs shrink-0">
             <Sparkles size={22} />
           </div>
         </div>
@@ -407,7 +504,7 @@ export default function TechnicianDashboard() {
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
                               <Clock size={14} className="text-amber-600" /> Accept within:{" "}
                               <span className="text-sm font-black text-amber-700">
-                                {remaining !== undefined ? `${remaining}s` : "30s"}
+                                {remaining !== undefined ? `${remaining}s` : "45s"}
                               </span>
                             </div>
                           )}
@@ -527,6 +624,144 @@ export default function TechnicianDashboard() {
                       </div>
                     );
                   })}
+                </div>
+              )}
+            </div>
+
+            {/* Pending Requests & Open Dispatches (Calls not accepted within 45s or queued) */}
+            <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center shrink-0 shadow-xs">
+                    <Inbox size={20} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">
+                        OPEN CALL POOL
+                      </span>
+                      {visiblePendingRequests.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-white shadow-xs">
+                          {visiblePendingRequests.length} Available
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg font-black text-slate-950 font-display">
+                      Pending Requests
+                    </h3>
+                  </div>
+                </div>
+
+                {ignoredIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIgnoredIds([]);
+                      localStorage.removeItem("technician_ignored_jobs");
+                      setNotice("Dismissed requests restored to pending list.");
+                    }}
+                    className="text-xs text-blue-600 hover:text-blue-700 font-bold hover:underline py-1 px-2.5 rounded-xl bg-blue-50/70 border border-blue-200/60"
+                  >
+                    Restore Ignored ({ignoredIds.length})
+                  </button>
+                )}
+              </div>
+
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Emergency calls in your trade that timed out after the initial 45-second window or are awaiting assignment. You can accept them into your queue or ignore to remove them from view.
+              </p>
+
+              {visiblePendingRequests.length === 0 ? (
+                <div className="py-10 text-center space-y-2 border border-dashed border-slate-200 rounded-2xl bg-slate-50/60">
+                  <div className="h-10 w-10 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                    <Inbox size={20} />
+                  </div>
+                  <p className="text-xs font-bold text-slate-800">No pending requests right now</p>
+                  <p className="text-[11px] text-slate-500 max-w-sm mx-auto leading-relaxed">
+                    When an emergency call isn't answered within 45 seconds or requires a specialist, it will appear here so you can accept it when ready or ignore it.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {visiblePendingRequests.map((req) => (
+                    <div
+                      key={req._id}
+                      className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg transition-all duration-300 space-y-4 relative overflow-hidden"
+                    >
+                      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400" />
+                      
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase bg-amber-500 text-white shadow-xs tracking-wider">
+                            {req.serviceType?.replaceAll("_", " ")}
+                          </span>
+                          <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-amber-50 text-amber-900 border border-amber-200">
+                            PENDING CALL
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-slate-100 text-slate-700">
+                            {req.urgency || "Emergency"}
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-slate-400 font-medium">
+                          Received {new Date(req.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                        </span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <h4 className="font-bold text-slate-900 text-base font-display">
+                          {req.description}
+                        </h4>
+                        <p className="text-xs text-slate-600 flex items-center gap-1.5 font-medium">
+                          <MapPin size={14} className="text-amber-600 shrink-0" />
+                          {req.address}
+                        </p>
+                      </div>
+
+                      {req.customer && (
+                        <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 flex flex-wrap items-center justify-between gap-3 text-xs">
+                          <div>
+                            <p className="font-bold text-slate-800">
+                              Customer: {req.customer.name}
+                            </p>
+                            <p className="text-[11px] text-slate-500">
+                              Contact: {req.customer.phone || req.customer.email || "No phone provided"}
+                            </p>
+                          </div>
+                          {req.distanceKm && (
+                            <span className="px-3 py-1 rounded-xl bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
+                              ~{req.distanceKm} km away (ETA ~{req.estimatedArrivalMinutes || 15} mins)
+                            </span>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleClaimPending(req._id)}
+                          disabled={actionJobId === req._id}
+                          className="flex-1 py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-emerald-500/25 transition flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                          <Check size={16} /> Accept Call Now
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleIgnorePending(req._id)}
+                          disabled={actionJobId === req._id}
+                          className="py-3.5 px-6 rounded-full bg-white hover:bg-slate-100 active:scale-95 text-slate-600 hover:text-slate-800 border border-slate-200 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                          title="Dismiss this call from your pending list"
+                        >
+                          <EyeOff size={15} /> Ignore
+                        </button>
+                        <Link
+                          to={`/request/${req._id}`}
+                          className="py-3.5 px-5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 font-bold text-xs uppercase tracking-wider transition shadow-2xs"
+                        >
+                          Details
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

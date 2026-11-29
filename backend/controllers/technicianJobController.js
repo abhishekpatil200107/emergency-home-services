@@ -1,7 +1,10 @@
 import ServiceRequest from "../models/ServiceRequest.js";
 import Technician from "../models/Technician.js";
 import { logSystemEvent } from "../services/auditLogger.js";
-import { autoDispatchTechnician } from "../services/dispatchEngine.js";
+import {
+  autoDispatchTechnician,
+  calculateDistanceAndETA,
+} from "../services/dispatchEngine.js";
 import { createNotification } from "./notificationController.js";
 
 // Get jobs assigned to the logged-in technician
@@ -530,6 +533,195 @@ export const declineJob = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to decline dispatch.",
+    });
+  }
+};
+
+// Get pending / unassigned / timed-out requests matching technician trade skills
+export const getPendingRequests = async (req, res) => {
+  try {
+    const technician = await Technician.findOne({
+      user: req.user._id,
+    });
+
+    if (!technician) {
+      return res.status(404).json({
+        success: false,
+        message: "Technician profile not found.",
+      });
+    }
+
+    const pendingRequests = await ServiceRequest.find({
+      serviceType: { $in: technician.skills },
+      $or: [
+        { status: { $in: ["pending", "unassigned", "reassigning"] } },
+        {
+          status: "assigned",
+          acceptanceDeadline: { $lte: new Date() },
+        },
+      ],
+    })
+      .populate("customer", "name email phone address")
+      .sort({ createdAt: -1 })
+      .limit(30);
+
+    return res.status(200).json({
+      success: true,
+      count: pendingRequests.length,
+      data: pendingRequests,
+    });
+  } catch (error) {
+    console.error("Get pending requests error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch pending requests.",
+    });
+  }
+};
+
+// Claim and accept a pending / unassigned / timed-out request
+export const claimPendingJob = async (req, res) => {
+  try {
+    const technician = await Technician.findOne({
+      user: req.user._id,
+    });
+
+    if (!technician) {
+      return res.status(404).json({
+        success: false,
+        message: "Technician profile not found.",
+      });
+    }
+
+    const existingJob = await ServiceRequest.findOne({
+      _id: req.params.id,
+      serviceType: { $in: technician.skills },
+      $or: [
+        { status: { $in: ["pending", "unassigned", "reassigning"] } },
+        {
+          status: "assigned",
+          acceptanceDeadline: { $lte: new Date() },
+        },
+        {
+          status: "assigned",
+          assignedTechnician: technician._id,
+        },
+      ],
+    });
+
+    if (!existingJob) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "This request is no longer available or has already been accepted by another specialist.",
+      });
+    }
+
+    const now = new Date();
+    const responseDurationSeconds = Math.max(
+      1,
+      Math.round((now.getTime() - new Date(existingJob.createdAt).getTime()) / 1000)
+    );
+
+    const { distanceKm, estimatedArrivalMinutes } = calculateDistanceAndETA(
+      technician.location?.coordinates,
+      existingJob.location?.coordinates
+    );
+
+    const job = await ServiceRequest.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        $or: [
+          { status: { $in: ["pending", "unassigned", "reassigning"] } },
+          {
+            status: "assigned",
+            acceptanceDeadline: { $lte: new Date() },
+          },
+          {
+            status: "assigned",
+            assignedTechnician: technician._id,
+          },
+        ],
+      },
+      {
+        $set: {
+          status: "accepted",
+          assignedTechnician: technician._id,
+          assignedAt: now,
+          acceptedAt: now,
+          acceptanceDeadline: null,
+          distanceKm,
+          estimatedArrivalMinutes,
+          responseDurationSeconds,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    ).populate("customer", "name email phone address");
+
+    if (!job) {
+      return res.status(400).json({
+        success: false,
+        message: "This job was just claimed by another specialist.",
+      });
+    }
+
+    await Technician.findByIdAndUpdate(technician._id, {
+      activeJob: job._id,
+      availability: "busy",
+      $inc: { totalJobs: 1 },
+    });
+
+    await logSystemEvent({
+      eventType: "ACCEPTANCE",
+      requestId: job._id,
+      technicianId: technician._id,
+      customerId: job.customer?._id || job.customer,
+      serviceType: job.serviceType,
+      previousStatus: existingJob.status,
+      newStatus: "accepted",
+      responseTimeSeconds: responseDurationSeconds,
+      details: `Technician ${req.user.name} claimed request #${job._id.toString().slice(-6)}`,
+    });
+
+    const io = req.app.get("io");
+    if (io) {
+      io.to(`request:${job._id}`).emit("request:updated", job);
+      io.to(`user:${job.customer?._id || job.customer}`).emit(
+        "customer:request:updated",
+        job
+      );
+      io.to("admin_room").emit("admin:request:updated", job);
+      io.emit("request:claimed", {
+        requestId: job._id,
+        technicianId: technician._id,
+      });
+    }
+
+    const customerId = job.customer?._id || job.customer;
+    if (customerId) {
+      await createNotification({
+        recipient: customerId,
+        title: "Service Request Accepted",
+        desc: `Specialist ${req.user.name} has claimed your ${job.serviceType?.replaceAll("_", " ")} request and is on the way (ETA: ~${job.estimatedArrivalMinutes || 15} mins).`,
+        type: "dispatch",
+        link: `/request/${job._id}`,
+        io,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Job accepted successfully.",
+      data: job,
+    });
+  } catch (error) {
+    console.error("Claim pending job error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to claim this job.",
     });
   }
 };

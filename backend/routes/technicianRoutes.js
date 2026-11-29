@@ -15,6 +15,8 @@ import {
 } from "../controllers/technicianController.js";
 import {
   getMyAssignedJobs,
+  getPendingRequests,
+  claimPendingJob,
   acceptJob,
   declineJob,
   startTripJob,
@@ -65,6 +67,20 @@ router.get(
   authorize("technician"),
   requireApprovedTechnician,
   getMyAssignedJobs
+);
+
+router.get(
+  "/pending-requests",
+  authorize("technician"),
+  requireApprovedTechnician,
+  getPendingRequests
+);
+
+router.patch(
+  "/jobs/:id/claim",
+  authorize("technician"),
+  requireApprovedTechnician,
+  claimPendingJob
 );
 
 router.patch(

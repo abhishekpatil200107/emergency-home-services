@@ -3,7 +3,7 @@ import Technician from "../models/Technician.js";
 import { autoDispatchTechnician } from "./dispatchEngine.js";
 
 const getTimeoutSeconds = () =>
-  Math.max(1, Number(process.env.ASSIGNMENT_TIMEOUT_SECONDS) || 30);
+  Math.max(1, Number(process.env.ASSIGNMENT_TIMEOUT_SECONDS) || 45);
 
 const RECOVERY_DELAY_MS = 60 * 1000;
 

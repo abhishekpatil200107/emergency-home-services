@@ -11,7 +11,7 @@ import {
 } from "../services/dispatchEngine.js";
 
 const getTimeoutSeconds = () =>
-  Math.max(1, Number(process.env.ASSIGNMENT_TIMEOUT_SECONDS) || 30);
+  Math.max(1, Number(process.env.ASSIGNMENT_TIMEOUT_SECONDS) || 45);
 
 // Customer: create an emergency service request with smart auto-dispatch
 export const createServiceRequest = async (req, res) => {
