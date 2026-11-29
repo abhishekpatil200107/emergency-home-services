@@ -592,13 +592,13 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className={`w-full py-4 px-6 rounded-full text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl transition-all duration-300 flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 disabled:opacity-50 mt-5 cursor-pointer ${
+                  className={`w-full py-3 px-6 rounded-xl text-white font-bold text-xs sm:text-sm shadow-md transition-all duration-200 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 mt-5 cursor-pointer font-sans ${
                     isTechnician
-                      ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-600 hover:from-emerald-700 hover:to-blue-700 shadow-teal-500/25 hover:shadow-2xl hover:shadow-teal-500/40"
-                      : "bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 shadow-blue-500/25 hover:shadow-2xl hover:shadow-blue-500/40"
+                      ? "bg-gradient-to-r from-emerald-600 via-teal-600 to-blue-600 hover:from-emerald-700 hover:to-blue-700 shadow-teal-500/20"
+                      : "bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 shadow-blue-500/20"
                   }`}
                 >
-                  <Save size={16} className="stroke-[2.5]" />
+                  <Save size={16} className="stroke-[2.2]" />
                   <span>{saving ? "Saving Changes..." : isTechnician ? "Save Profile" : "Save Details"}</span>
                 </button>
               </form>
@@ -687,10 +687,10 @@ export default function ProfilePage() {
                 <button
                   type="submit"
                   disabled={changingPass}
-                  className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-amber-500/25 hover:shadow-2xl hover:shadow-amber-500/40 transition-all duration-300 disabled:opacity-50 mt-3 hover:scale-[1.02] active:scale-95 cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-all duration-200 disabled:opacity-50 mt-3 active:scale-95 cursor-pointer flex items-center justify-center gap-2 font-sans"
                 >
-                  <KeyRound size={16} className="stroke-[2.5]" />
-                  <span>{changingPass ? "Updating Password..." : "Update Security Password"}</span>
+                  <KeyRound size={16} className="stroke-[2.2]" />
+                  <span>{changingPass ? "Updating Password..." : "Update Password"}</span>
                 </button>
               </form>
             </div>

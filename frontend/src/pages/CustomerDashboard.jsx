@@ -290,31 +290,31 @@ export default function CustomerDashboard() {
 
           {/* Quick 1-Click Common Issues */}
           <div className="flex flex-wrap items-center gap-2 pt-4">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 font-display mr-1">Quick Select:</span>
+            <span className="text-xs font-semibold text-slate-400 font-sans mr-1">Quick Select:</span>
             <Link
               to="/request?service=plumbing"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-blue-50/80 border border-slate-200/90 hover:border-blue-300 text-xs font-bold text-slate-700 hover:text-blue-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/95 hover:bg-blue-50/80 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 font-sans"
             >
               <Flame size={13} className="text-blue-600" />
               <span>Burst Pipe / Plumbing</span>
             </Link>
             <Link
               to="/request?service=electrical"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-amber-50/80 border border-slate-200/90 hover:border-amber-300 text-xs font-bold text-slate-700 hover:text-amber-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/95 hover:bg-amber-50/80 border border-slate-200 hover:border-amber-300 text-xs font-semibold text-slate-700 hover:text-amber-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 font-sans"
             >
               <Zap size={13} className="text-amber-500 fill-amber-500" />
               <span>Short Circuit / Electrical</span>
             </Link>
             <Link
               to="/request?service=ac_repair"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-cyan-50/80 border border-slate-200/90 hover:border-cyan-300 text-xs font-bold text-slate-700 hover:text-cyan-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/95 hover:bg-cyan-50/80 border border-slate-200 hover:border-cyan-300 text-xs font-semibold text-slate-700 hover:text-cyan-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 font-sans"
             >
               <Wind size={13} className="text-cyan-600" />
               <span>AC Failure</span>
             </Link>
             <Link
               to="/request?service=appliance_repair"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-purple-50/80 border border-slate-200/90 hover:border-purple-300 text-xs font-bold text-slate-700 hover:text-purple-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/95 hover:bg-purple-50/80 border border-slate-200 hover:border-purple-300 text-xs font-semibold text-slate-700 hover:text-purple-700 shadow-2xs hover:-translate-y-0.5 transition-all duration-200 font-sans"
             >
               <Tv size={13} className="text-purple-600" />
               <span>Major Appliance</span>
@@ -323,28 +323,28 @@ export default function CustomerDashboard() {
         </div>
 
         {/* Primary Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => loadData(true)}
             disabled={refreshing}
-            className="p-4 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center"
+            className="p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-xs hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center"
             title="Refresh Status"
           >
             <RefreshCw
-              size={18}
+              size={17}
               className={refreshing ? "animate-spin text-blue-600" : ""}
             />
           </button>
 
           <Link
             to="/request"
-            className="relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer overflow-hidden group font-display"
+            className="relative inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-500/25 hover:shadow-lg transition-all active:scale-95 cursor-pointer overflow-hidden group font-sans"
           >
             <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-            <Zap size={16} className="fill-white text-white" />
+            <Zap size={15} className="fill-white text-white" />
             <span>Book Emergency Service</span>
-            <ArrowRight size={16} className="stroke-[2.5]" />
+            <ArrowRight size={15} className="stroke-[2.2]" />
           </Link>
         </div>
       </div>
@@ -689,10 +689,10 @@ export default function CustomerDashboard() {
 
                     <Link
                       to={`/request?service=${item.id}`}
-                      className="w-full py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer font-display"
+                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer font-sans"
                     >
                       <span>Book Service</span>
-                      <ArrowRight size={14} className="stroke-[2.5]" />
+                      <ArrowRight size={14} className="stroke-[2.2]" />
                     </Link>
                   </div>
                 </div>
@@ -708,7 +708,7 @@ export default function CustomerDashboard() {
       <div className="rounded-3xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
-            <span className="text-xs font-black uppercase tracking-wider text-blue-600 flex items-center gap-1.5 mb-1 font-display">
+            <span className="text-xs font-semibold text-blue-600 flex items-center gap-1.5 mb-1 font-sans">
               <Compass size={14} /> YOUR BOOKINGS
             </span>
             <h3 className="text-2xl font-black text-slate-950 font-display">
@@ -720,10 +720,10 @@ export default function CustomerDashboard() {
           </div>
           <Link
             to="/history"
-            className="self-start sm:self-auto px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-black transition flex items-center gap-2 shadow-2xs hover:scale-105 active:scale-95 shrink-0 cursor-pointer font-display uppercase tracking-wider"
+            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs hover:shadow-xs active:scale-95 shrink-0 cursor-pointer font-sans"
           >
             <span>View All History</span>
-            <ArrowRight size={13} className="stroke-[2.5]" />
+            <ArrowRight size={13} className="stroke-[2.2]" />
           </Link>
         </div>
 
@@ -766,18 +766,18 @@ export default function CustomerDashboard() {
 
                     <div className="space-y-1.5 min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-blue-50 text-blue-700 border border-blue-200 font-mono tracking-wider">
+                        <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/70 font-sans">
                           {r.serviceType?.replaceAll("_", " ")} service
                         </span>
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border font-mono ${STATUS_STYLES[r.status] || "bg-slate-100 text-slate-700 border-slate-200"}`}>
-                          {r.status === "assigned" || r.status === "accepted" ? "ACCEPTED" : r.status?.replaceAll("_", " ").toUpperCase()}
+                        <span className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold capitalize border font-sans ${STATUS_STYLES[r.status] || "bg-slate-100 text-slate-700 border-slate-200"}`}>
+                          {r.status === "assigned" || r.status === "accepted" ? "Accepted" : r.status?.replaceAll("_", " ")}
                         </span>
                         {r.urgency && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200 font-mono">
+                          <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold capitalize bg-amber-50 text-amber-700 border border-amber-200/70 font-sans">
                             {r.urgency}
                           </span>
                         )}
-                        <span className="text-[11px] text-slate-400 font-mono font-medium ml-auto sm:ml-0">
+                        <span className="text-xs text-slate-400 font-sans font-medium ml-auto sm:ml-0">
                           {new Date(r.createdAt).toLocaleDateString([], {
                             month: "short",
                             day: "numeric",
@@ -786,7 +786,7 @@ export default function CustomerDashboard() {
                         </span>
                       </div>
 
-                      <h4 className="font-black text-slate-950 text-sm capitalize truncate font-display tracking-tight">
+                      <h4 className="font-bold text-slate-900 text-sm font-sans tracking-tight">
                         {r.description || `${r.serviceType?.replaceAll("_", " ")} Emergency`}
                       </h4>
 
@@ -811,23 +811,24 @@ export default function CustomerDashboard() {
                       <button
                         type="button"
                         onClick={() => openDeleteModal(r)}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-black text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:shadow-rose-500/25 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group font-display"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all duration-200 active:scale-95 cursor-pointer group font-sans"
                         title="Permanently remove record from history"
                       >
-                        <Trash2 size={13} className="text-rose-600 group-hover:text-white transition-colors" />
+                        <Trash2 size={13.5} className="text-slate-400 group-hover:text-rose-600 transition-colors" />
                         <span>Delete Record</span>
                       </button>
                     )}
 
                     <Link
                       to={`/request/${r._id}`}
-                      className={`px-6 py-2.5 rounded-full font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs flex items-center gap-2 hover:scale-105 active:scale-95 cursor-pointer font-display ${isResolved
-                        ? "bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300"
+                      className={`px-4 py-2 rounded-xl font-semibold text-xs transition-all duration-200 shadow-2xs hover:shadow-xs flex items-center gap-1.5 active:scale-95 cursor-pointer font-sans ${isResolved
+                        ? "bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 hover:border-slate-900"
                         : "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/20"
                         }`}
                     >
                       {!isResolved && <Radio size={12} className="animate-pulse" />}
-                      <span>{isResolved ? "View Details →" : "Track Technician →"}</span>
+                      <span>{isResolved ? "View Details" : "Track Technician"}</span>
+                      <ArrowRight size={13} className="stroke-[2.2]" />
                     </Link>
                   </div>
                 </div>
@@ -927,7 +928,7 @@ export default function CustomerDashboard() {
                 type="button"
                 onClick={closeCancelModal}
                 disabled={cancellingLoading}
-                className="px-6 py-3 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer font-sans"
               >
                 Keep Request
               </button>
@@ -935,11 +936,11 @@ export default function CustomerDashboard() {
                 type="button"
                 onClick={handleConfirmCancel}
                 disabled={cancellingLoading}
-                className="px-7 py-3 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-500/25 transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-md shadow-red-500/20 transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50 font-sans"
               >
                 {cancellingLoading ? (
                   <>
-                    <RefreshCw size={14} className="animate-spin" />
+                    <RefreshCw size={13} className="animate-spin" />
                     <span>Cancelling...</span>
                   </>
                 ) : (
@@ -956,18 +957,18 @@ export default function CustomerDashboard() {
       {/* ========================================================================= */}
       {deleteModalOpen && deleteTargetRequest && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-[28px] border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200 font-sans">
             {/* Header */}
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
-                  <Trash2 size={20} />
+                <div className="h-10 w-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
+                  <Trash2 size={18} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-950 font-display">
+                  <h3 className="text-base font-bold text-slate-900 font-sans">
                     Delete Service History?
                   </h3>
-                  <p className="text-xs text-slate-400 font-medium">
+                  <p className="text-xs text-slate-400 font-medium font-sans">
                     Permanent removal from your archive
                   </p>
                 </div>
@@ -984,18 +985,18 @@ export default function CustomerDashboard() {
 
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Are you sure you want to permanently delete this{" "}
-              <strong className="text-slate-900 font-extrabold capitalize">
+              <strong className="text-slate-900 font-semibold capitalize">
                 {deleteTargetRequest.serviceType?.replaceAll("_", " ")}
               </strong>{" "}
               record ({new Date(deleteTargetRequest.createdAt).toLocaleDateString()})? This action cannot be undone.
             </p>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={closeDeleteModal}
                 disabled={deletingLoading}
-                className="px-6 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black uppercase tracking-wider transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer font-sans"
               >
                 Cancel
               </button>
@@ -1003,7 +1004,7 @@ export default function CustomerDashboard() {
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={deletingLoading}
-                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-500/30 hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-md shadow-red-500/20 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 font-sans"
               >
                 <Trash2 size={13} />
                 <span>{deletingLoading ? "Deleting..." : "Delete Record"}</span>

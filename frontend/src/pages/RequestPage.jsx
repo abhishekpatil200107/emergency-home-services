@@ -517,10 +517,10 @@ export default function RequestPage() {
               type="button"
               onClick={getLocation}
               disabled={locating}
-              className="w-full py-3.5 px-4 rounded-full border border-blue-200 bg-blue-50/60 hover:bg-blue-100 text-blue-700 text-xs font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-xs hover:shadow-md hover:scale-[1.01] active:scale-95 cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer font-sans"
             >
-              <Navigation size={15} className={locating ? "animate-spin text-blue-600" : "text-blue-600 stroke-[2.5]"} />
-              <span>{locating ? "Locking Browser GPS Hardware..." : "Lock Exact GPS Coordinates"}</span>
+              <Navigation size={15} className={locating ? "animate-spin text-blue-600" : "text-blue-600 stroke-[2.2]"} />
+              <span>{locating ? "Detecting GPS location..." : "Use Current GPS Location"}</span>
             </button>
 
             {/* Address Input */}
@@ -591,7 +591,7 @@ export default function RequestPage() {
             <button
               type="submit"
               disabled={loading || uploadingImage}
-              className="relative w-full py-4.5 px-6 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2.5 overflow-hidden group cursor-pointer disabled:opacity-50"
+              className="relative w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 hover:shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2.5 overflow-hidden group cursor-pointer disabled:opacity-50 font-sans"
             >
               {/* Gloss sweep */}
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
@@ -604,9 +604,9 @@ export default function RequestPage() {
               ) : (
                 <>
                   <span className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
-                    <Send size={13} className="stroke-[2.5]" />
+                    <Send size={13} className="stroke-[2.2]" />
                   </span>
-                  <span>REQUEST SERVICE NOW</span>
+                  <span>Request Emergency Service Now</span>
                 </>
               )}
             </button>

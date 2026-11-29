@@ -256,16 +256,16 @@ export default function RequestDetailsPage() {
             type="button"
             onClick={() => fetchRequest(true)}
             disabled={refreshing}
-            className="p-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all duration-200 shadow-xs hover:shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all duration-200 shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
             title="Refresh Status"
           >
             <RefreshCw size={16} className={refreshing ? "animate-spin text-blue-600" : "text-slate-600"} />
           </button>
           <Link
             to="/customer/dashboard"
-            className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-extrabold text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
+            className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold text-xs shadow-2xs hover:shadow-xs transition-all duration-200 active:scale-95 font-sans"
           >
-            <ArrowLeft size={14} className="stroke-[2.5]" />
+            <ArrowLeft size={14} className="stroke-[2.2]" />
             <span>Back to Dashboard</span>
           </Link>
         </div>
@@ -461,9 +461,9 @@ export default function RequestDetailsPage() {
                 {request.assignedTechnician.user?.phone && (
                   <a
                     href={`tel:${request.assignedTechnician.user.phone}`}
-                    className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-emerald-500/25 hover:shadow-2xl hover:shadow-emerald-500/40 flex items-center justify-center gap-2.5 hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer"
+                    className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer font-sans"
                   >
-                    <PhoneCall size={16} className="stroke-[2.5]" />
+                    <PhoneCall size={15} className="stroke-[2.2]" />
                     <span>Call Technician Directly</span>
                   </a>
                 )}
@@ -471,8 +471,8 @@ export default function RequestDetailsPage() {
             ) : (
               <div className="p-6 text-center space-y-2.5 bg-slate-50 rounded-2xl border border-slate-200/80">
                 <Radio size={24} className="text-blue-600 mx-auto animate-pulse" />
-                <p className="text-xs sm:text-sm font-black text-slate-800 font-display">Finding Nearby Technician...</p>
-                <p className="text-[11px] text-slate-500 font-medium">
+                <p className="text-xs sm:text-sm font-bold text-slate-800 font-sans">Finding Nearby Technician...</p>
+                <p className="text-[11px] text-slate-500 font-medium font-sans">
                   Assigning the closest available specialist to your location.
                 </p>
               </div>
@@ -480,12 +480,12 @@ export default function RequestDetailsPage() {
           </div>
 
           {/* Safety Instructions */}
-          <div className="rounded-3xl bg-amber-50/70 border border-amber-200/90 p-5 sm:p-6 shadow-2xs space-y-3 text-xs text-amber-950">
-            <h4 className="font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5 font-display">
+          <div className="rounded-3xl bg-amber-50/70 border border-amber-200/90 p-5 sm:p-6 shadow-2xs space-y-3 text-xs text-amber-950 font-sans">
+            <h4 className="font-bold text-amber-900 flex items-center gap-1.5 font-sans">
               <ShieldAlert size={15} className="text-amber-600" />
               Safety Instructions
             </h4>
-            <ul className="space-y-1.5 text-amber-800 font-medium list-disc list-inside leading-relaxed">
+            <ul className="space-y-1.5 text-amber-800 font-medium list-disc list-inside leading-relaxed font-sans">
               <li>Keep all children and pets clear of the affected area.</li>
               <li>If water/gas is leaking, shut off the main isolation valve immediately.</li>
               <li>Do not touch electrical outlets or wet wires under any circumstances.</li>
@@ -499,15 +499,10 @@ export default function RequestDetailsPage() {
                 type="button"
                 onClick={handleCancelRequest}
                 disabled={cancelling}
-                className="relative w-full py-4 px-6 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-700 hover:via-rose-700 hover:to-red-700 text-white font-black text-xs sm:text-sm tracking-widest uppercase shadow-xl shadow-red-500/30 hover:shadow-2xl hover:shadow-red-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2.5 overflow-hidden group cursor-pointer disabled:opacity-50"
+                className="relative w-full py-3 px-5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-red-500/20 transition-all flex items-center justify-center gap-2 font-sans cursor-pointer disabled:opacity-50"
               >
-                {/* Gloss sweep */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
-                
-                <span className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
-                  <XCircle size={14} className="stroke-[2.5]" />
-                </span>
-                <span>{cancelling ? "CANCELLING DISPATCH..." : "CANCEL EMERGENCY SOS"}</span>
+                <XCircle size={15} className="stroke-[2.2]" />
+                <span>{cancelling ? "Cancelling Dispatch..." : "Cancel Emergency Request"}</span>
               </button>
             </div>
           )}

@@ -282,25 +282,25 @@ export default function ServiceHistoryPage() {
             <button
               type="button"
               onClick={() => setClearAllModalOpen(true)}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-rose-500/25 hover:shadow-xl hover:shadow-rose-500/35 transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 font-semibold text-xs shadow-2xs hover:shadow-xs transition-all duration-200 active:scale-95 cursor-pointer font-sans"
             >
-              <Trash2 size={14} className="stroke-[2.5]" />
-              <span>Clear Service History</span>
+              <Trash2 size={13.5} className="text-slate-400 group-hover:text-rose-600 transition-colors" />
+              <span>Clear History</span>
             </button>
           )}
 
           <Link
             to="/request"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 text-white font-black text-xs uppercase tracking-wider shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:shadow-blue-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-200 shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 hover:shadow-lg transition-all active:scale-95 font-sans cursor-pointer"
           >
-            <Zap size={14} className="text-amber-300 fill-amber-300" />
-            <span>RAISE NEW SOS</span>
+            <Zap size={13.5} className="text-amber-300 fill-amber-300" />
+            <span>Book Emergency Service</span>
           </Link>
         </div>
       </div>
 
       {notice && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between shadow-xs">
+        <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between shadow-xs font-sans">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
             <span>{notice}</span>
@@ -313,22 +313,22 @@ export default function ServiceHistoryPage() {
 
       {/* 2. Three Metric Quick-Tiles */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-cyan-500" />
-          <p className="text-[10px] font-mono font-black uppercase tracking-wider text-slate-400">TOTAL LIFETIME CALLS</p>
-          <p className="text-3xl sm:text-4xl font-black text-slate-950 font-display mt-1.5 tracking-tight">{requests.length}</p>
+          <p className="text-xs font-semibold text-slate-500 font-sans">Total Lifetime Calls</p>
+          <p className="text-3xl sm:text-4xl font-bold text-slate-950 font-display mt-1.5 tracking-tight">{requests.length}</p>
         </div>
 
-        <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
-          <p className="text-[10px] font-mono font-black uppercase tracking-wider text-slate-400">RESOLVED REPAIRS</p>
-          <p className="text-3xl sm:text-4xl font-black text-emerald-600 font-display mt-1.5 tracking-tight">{completedCount}</p>
+          <p className="text-xs font-semibold text-slate-500 font-sans">Resolved Repairs</p>
+          <p className="text-3xl sm:text-4xl font-bold text-emerald-600 font-display mt-1.5 tracking-tight">{completedCount}</p>
         </div>
 
-        <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
+        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-600 to-purple-600" />
-          <p className="text-[10px] font-mono font-black uppercase tracking-wider text-slate-400">ACTIVE RADAR DISPATCHES</p>
-          <p className="text-3xl sm:text-4xl font-black text-indigo-600 font-display mt-1.5 tracking-tight">{activeCount}</p>
+          <p className="text-xs font-semibold text-slate-500 font-sans">Active Dispatches</p>
+          <p className="text-3xl sm:text-4xl font-bold text-indigo-600 font-display mt-1.5 tracking-tight">{activeCount}</p>
         </div>
       </div>
 
@@ -345,22 +345,22 @@ export default function ServiceHistoryPage() {
             placeholder="Search address, specialist, trade..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50/70 border border-slate-300 text-xs font-semibold focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition"
+            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50/70 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition font-sans"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
           {/* Status Filter Tabs */}
-          <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-bold border border-slate-200/70">
+          <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-medium border border-slate-200/80 font-sans">
             {["all", "active", "completed", "cancelled"].map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-lg transition capitalize text-xs ${
+                className={`px-3 py-1.5 rounded-lg transition capitalize text-xs font-sans ${
                   statusFilter === st
-                    ? "bg-white text-slate-900 shadow-2xs font-black"
-                    : "text-slate-600 hover:text-slate-950 font-semibold"
+                    ? "bg-white text-slate-900 shadow-2xs font-semibold"
+                    : "text-slate-600 hover:text-slate-950 font-medium"
                 }`}
               >
                 {st}
@@ -372,7 +372,7 @@ export default function ServiceHistoryPage() {
           <select
             value={serviceFilter}
             onChange={(e) => setServiceFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-700 focus:outline-none focus:border-blue-600 shadow-2xs"
+            className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:border-blue-600 shadow-2xs font-sans"
           >
             <option value="all">All Emergency Trades</option>
             <option value="plumbing">Plumbing</option>
@@ -417,19 +417,19 @@ export default function ServiceHistoryPage() {
                 {/* Top Row: Category, Status, Urgency & Date */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-black uppercase px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/60 shadow-2xs">
-                      <SrvIcon size={12} className="stroke-[2.5]" />
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/70 shadow-2xs font-sans">
+                      <SrvIcon size={12} className="stroke-[2.2]" />
                       {SERVICE_LABELS[req.serviceType] || req.serviceType}
                     </span>
-                    <span className="text-[10px] font-mono font-black uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/60 shadow-2xs">
-                      {req.status === "assigned" || req.status === "accepted" ? "ACCEPTED" : req.status?.replaceAll("_", " ").toUpperCase()}
+                    <span className="text-[11px] font-semibold capitalize px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/70 shadow-2xs font-sans">
+                      {req.status === "assigned" || req.status === "accepted" ? "Accepted" : req.status?.replaceAll("_", " ")}
                     </span>
-                    <span className="text-[10px] font-mono font-black uppercase px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200/60 shadow-2xs">
-                      {req.urgency?.toUpperCase()}
+                    <span className="text-[11px] font-semibold capitalize px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200/70 shadow-2xs font-sans">
+                      {req.urgency}
                     </span>
                   </div>
 
-                  <span className="text-xs text-slate-400 font-mono font-medium flex items-center gap-1.5">
+                  <span className="text-xs text-slate-400 font-sans font-medium flex items-center gap-1.5">
                     <Calendar size={13} className="text-slate-400" />
                     {new Date(req.createdAt).toLocaleDateString([], {
                       month: "short",
@@ -439,20 +439,20 @@ export default function ServiceHistoryPage() {
                   </span>
                 </div>
 
-                {/* Middle Row: Title & View Dossier Button */}
+                {/* Middle Row: Title & Action Buttons */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <h3 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 font-sans tracking-tight group-hover:text-blue-600 transition-colors">
                     {req.description}
                   </h3>
 
-                  <div className="flex items-center gap-2.5 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     {req.status === "completed" && !req.rating && (
                       <button
                         type="button"
                         onClick={() => openFeedbackModal(req)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-black tracking-wider uppercase transition shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-200/90 bg-amber-50 hover:bg-amber-100/90 text-amber-800 text-xs font-semibold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer font-sans"
                       >
-                        <Star size={13} className="text-amber-500 fill-amber-400" />
+                        <Star size={13.5} className="text-amber-500 fill-amber-400" />
                         <span>Rate Specialist</span>
                       </button>
                     )}
@@ -461,20 +461,20 @@ export default function ServiceHistoryPage() {
                       <button
                         type="button"
                         onClick={() => openDeleteModal(req)}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-black text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:shadow-rose-500/25 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all duration-200 active:scale-95 cursor-pointer group font-sans"
                         title="Permanently delete service record"
                       >
-                        <Trash2 size={13} className="text-rose-600 group-hover:text-white transition-colors" />
+                        <Trash2 size={13.5} className="text-slate-400 group-hover:text-rose-600 transition-colors" />
                         <span>Delete Record</span>
                       </button>
                     )}
 
                     <Link
                       to={`/request/${req._id}`}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-extrabold text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 hover:border-slate-900 font-semibold text-xs transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-95 font-sans"
                     >
                       <span>View Details</span>
-                      <ArrowRight size={13} className="stroke-[2.5]" />
+                      <ArrowRight size={13.5} className="text-slate-400 group-hover:text-white transition-colors" />
                     </Link>
                   </div>
                 </div>
@@ -588,9 +588,9 @@ export default function ServiceHistoryPage() {
               <button
                 type="submit"
                 disabled={feedbackModal.submitting}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-indigo-500/25 transition disabled:opacity-50"
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-xs shadow-md shadow-indigo-500/20 transition disabled:opacity-50 font-sans cursor-pointer"
               >
-                {feedbackModal.submitting ? "Submitting Rating..." : "Submit Verified Review"}
+                {feedbackModal.submitting ? "Submitting Rating..." : "Submit Review"}
               </button>
             </form>
           </div>
@@ -600,17 +600,17 @@ export default function ServiceHistoryPage() {
       {/* 6. Delete Service History Record Modal */}
       {deleteModal.isOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-[28px] border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200 font-sans">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
-                  <Trash2 size={20} />
+                <div className="h-10 w-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
+                  <Trash2 size={18} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-950 font-display">
-                    Delete Service History?
+                  <h3 className="text-base font-bold text-slate-900 font-sans">
+                    Delete Service Record?
                   </h3>
-                  <p className="text-xs text-slate-400 font-medium">
+                  <p className="text-xs text-slate-400 font-medium font-sans">
                     Permanent removal from your archive
                   </p>
                 </div>
@@ -633,18 +633,18 @@ export default function ServiceHistoryPage() {
 
             <p className="text-xs text-slate-600 leading-relaxed font-medium">
               Are you sure you want to permanently delete this{" "}
-              <strong className="text-slate-900 font-extrabold capitalize">
+              <strong className="text-slate-900 font-semibold capitalize">
                 {SERVICE_LABELS[deleteModal.serviceType] || deleteModal.serviceType}
               </strong>{" "}
               record ({deleteModal.date})? This action cannot be undone.
             </p>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={closeDeleteModal}
                 disabled={deleteModal.submitting}
-                className="px-6 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black uppercase tracking-wider transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer font-sans"
               >
                 Cancel
               </button>
@@ -652,7 +652,7 @@ export default function ServiceHistoryPage() {
                 type="button"
                 onClick={handleDeleteSubmit}
                 disabled={deleteModal.submitting}
-                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-500/30 hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-md shadow-red-500/20 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 font-sans"
               >
                 <Trash2 size={13} />
                 <span>{deleteModal.submitting ? "Deleting..." : "Delete Record"}</span>
@@ -665,17 +665,17 @@ export default function ServiceHistoryPage() {
       {/* 7. Clear All Service History Confirmation Modal */}
       {clearAllModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-[28px] border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-[28px] border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-5 relative overflow-hidden animate-in fade-in zoom-in-95 duration-200 font-sans">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="h-11 w-11 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
-                  <Trash2 size={20} />
+                <div className="h-10 w-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0">
+                  <Trash2 size={18} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-950 font-display">
+                  <h3 className="text-base font-bold text-slate-900 font-sans">
                     Clear Entire Service History?
                   </h3>
-                  <p className="text-xs text-slate-400 font-medium">
+                  <p className="text-xs text-slate-400 font-medium font-sans">
                     Permanent batch deletion of all past records
                   </p>
                 </div>
@@ -694,12 +694,12 @@ export default function ServiceHistoryPage() {
               Are you sure you want to permanently delete all completed and cancelled service records from your history archive? This action cannot be undone.
             </p>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setClearAllModalOpen(false)}
                 disabled={clearingLoading}
-                className="px-6 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black uppercase tracking-wider transition cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer font-sans"
               >
                 Cancel
               </button>
@@ -707,7 +707,7 @@ export default function ServiceHistoryPage() {
                 type="button"
                 onClick={handleClearAllHistory}
                 disabled={clearingLoading}
-                className="px-6 py-2.5 rounded-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-500/30 hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-md shadow-red-500/20 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 font-sans"
               >
                 <Trash2 size={13} />
                 <span>{clearingLoading ? "Clearing..." : "Yes, Clear History"}</span>
