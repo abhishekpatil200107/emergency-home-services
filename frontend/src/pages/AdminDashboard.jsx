@@ -37,6 +37,8 @@ import {
   Copy,
   Send,
   Lock,
+  Check,
+  ChevronRight,
 } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup, Circle } from "react-leaflet";
 import L from "leaflet";
@@ -621,85 +623,91 @@ export default function AdminDashboard() {
         )}
 
         {/* Operations Live Metrics Ribbon */}
-        <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-4 sm:p-6 mb-8">
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-4 sm:p-5 mb-8 font-sans">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
             {/* Stream 1 */}
             <div className="flex items-center gap-3.5 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
-              <div className="h-11 w-11 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0 shadow-2xs">
+              <div className="h-11 w-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs">
                 <Layers size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Total Requests</p>
-                <p className="text-xl sm:text-2xl font-black text-slate-950 font-display">
+                <p className="text-xl sm:text-2xl font-bold text-slate-950 font-sans leading-none">
                   {analytics?.totalRequests || requests.length}
                 </p>
+                <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Total Requests</p>
+                <p className="text-[10px] text-slate-400 font-medium">All recorded SOS</p>
               </div>
             </div>
 
             {/* Stream 2 */}
             <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
-              <div className="h-11 w-11 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 shadow-2xs">
+              <div className="h-11 w-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 shadow-2xs">
                 <Radio size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Active Jobs</p>
-                <p className="text-xl sm:text-2xl font-black text-indigo-700 font-display">
+                <p className="text-xl sm:text-2xl font-bold text-indigo-700 font-sans leading-none">
                   {activeJobs.length}
                 </p>
+                <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Active Jobs</p>
+                <p className="text-[10px] text-indigo-700/80 font-medium">Underway on site</p>
               </div>
             </div>
 
             {/* Stream 3 */}
             <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
-              <div className="h-11 w-11 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 shrink-0 shadow-2xs">
+              <div className="h-11 w-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 shadow-2xs">
                 <Users size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Users</p>
-                <p className="text-xl sm:text-2xl font-black text-slate-950 font-display">
+                <p className="text-xl sm:text-2xl font-bold text-slate-950 font-sans leading-none">
                   {userSummary.total || users.length}
                 </p>
+                <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Total Users</p>
+                <p className="text-[10px] text-slate-400 font-medium">Registered accounts</p>
               </div>
             </div>
 
             {/* Stream 4 */}
             <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
-              <div className="h-11 w-11 rounded-2xl bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600 shrink-0 shadow-2xs">
+              <div className="h-11 w-11 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0 shadow-2xs">
                 <Clock size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Avg Match</p>
-                <p className="text-xl sm:text-2xl font-black text-slate-950 font-display">
+                <p className="text-xl sm:text-2xl font-bold text-slate-950 font-sans leading-none">
                   {analytics?.kpis?.averageResponseSeconds || analytics?.kpis?.avgResponseTimeSeconds
                     ? `${analytics?.kpis?.averageResponseSeconds || analytics?.kpis?.avgResponseTimeSeconds}s`
                     : '38s'}
                 </p>
+                <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Avg Match</p>
+                <p className="text-[10px] text-slate-400 font-medium">Auto-dispatch time</p>
               </div>
             </div>
 
             {/* Stream 5 */}
             <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
-              <div className="h-11 w-11 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 shadow-2xs">
+              <div className="h-11 w-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
                 <TrendingUp size={20} />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">Fast Resolution</p>
-                <p className="text-xl sm:text-2xl font-black text-emerald-600 font-display">
+                <p className="text-xl sm:text-2xl font-bold text-emerald-600 font-sans leading-none">
                   89%
                 </p>
+                <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Fast Resolution</p>
+                <p className="text-[10px] text-emerald-700/80 font-medium">Under 45m repairs</p>
               </div>
             </div>
 
             {/* Stream 6 */}
             <div className="flex items-center gap-3.5 pt-3 sm:pt-0 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
-              <div className="h-11 w-11 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 shrink-0 shadow-2xs">
+              <div className="h-11 w-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0 shadow-2xs">
                 <Star size={20} className="fill-amber-400 text-amber-400" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">CSAT Score</p>
-                <p className="text-xl sm:text-2xl font-black text-amber-500 font-display">
+                <p className="text-xl sm:text-2xl font-bold text-amber-500 font-sans leading-none">
                   {analytics?.kpis?.customerSatisfactionScore || 4.9}
                 </p>
+                <p className="text-xs font-semibold text-slate-700 font-sans mt-1">CSAT Rating</p>
+                <p className="text-[10px] text-slate-400 font-medium">Customer verified</p>
               </div>
             </div>
           </div>
@@ -1136,27 +1144,52 @@ export default function AdminDashboard() {
         {/* ==================================================== */}
         {activeTab === "users" && (
           <div className="space-y-6">
-            {/* User Breakdown KPI Banner */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Total Registered</span>
-                <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 font-display">{userSummary.total || users.length}</p>
-                <span className="text-[11px] font-bold text-blue-600">Active Platform Accounts</span>
-              </div>
-              <div className="bg-white rounded-2xl border border-blue-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-blue-50/40">
-                <span className="text-[10px] font-black uppercase text-blue-600 tracking-wider">Customers</span>
-                <p className="text-2xl sm:text-3xl font-black text-blue-700 mt-1 font-display">{userSummary.customers || 0}</p>
-                <span className="text-[11px] font-bold text-slate-500">Service Callers</span>
-              </div>
-              <div className="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-emerald-50/40">
-                <span className="text-[10px] font-black uppercase text-emerald-600 tracking-wider">Technicians</span>
-                <p className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1 font-display">{userSummary.technicians || technicians.length}</p>
-                <span className="text-[11px] font-bold text-slate-500">Field Specialists</span>
-              </div>
-              <div className="bg-white rounded-2xl border border-indigo-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-indigo-50/40">
-                <span className="text-[10px] font-black uppercase text-indigo-600 tracking-wider">Administrators</span>
-                <p className="text-2xl sm:text-3xl font-black text-indigo-700 mt-1 font-display">{userSummary.admins || 1}</p>
-                <span className="text-[11px] font-bold text-slate-500">System Command</span>
+            {/* User Breakdown Telemetry Ribbon (Single Connected Bar) */}
+            <div className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-4 sm:p-5 font-sans">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+                <div className="flex items-center gap-3.5 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+                  <div className="h-11 w-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 shadow-2xs">
+                    <Users size={20} />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold text-slate-900 font-sans leading-none">{userSummary.total || users.length}</p>
+                    <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Total Registered</p>
+                    <p className="text-[10px] text-slate-400 font-medium">Active platform accounts</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+                  <div className="h-11 w-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs">
+                    <Users size={20} />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold text-blue-600 font-sans leading-none">{userSummary.customers || 0}</p>
+                    <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Customers</p>
+                    <p className="text-[10px] text-slate-400 font-medium">Emergency callers</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+                  <div className="h-11 w-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
+                    <Wrench size={20} />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold text-emerald-600 font-sans leading-none">{userSummary.technicians || technicians.length}</p>
+                    <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Technicians</p>
+                    <p className="text-[10px] text-slate-400 font-medium">Field specialists</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+                  <div className="h-11 w-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 shadow-2xs">
+                    <Shield size={20} />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-bold text-purple-600 font-sans leading-none">{userSummary.admins || 1}</p>
+                    <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Administrators</p>
+                    <p className="text-[10px] text-slate-400 font-medium">Operations command</p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1456,106 +1489,97 @@ export default function AdminDashboard() {
             {/* 1. Core Platform Success KPIs Banner */}
             <div>
               <div className="mb-4">
-                <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                  <BarChart3 size={20} className="text-blue-600" />
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 font-sans">
+                  <BarChart3 size={18} className="text-blue-600" />
                   Key Performance Indicators (Platform Success)
                 </h3>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5 font-sans">
                   Real-time operational benchmarks measuring dispatch latency, workforce efficiency, and customer satisfaction.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                {/* KPI 1: Response Time Reduction */}
-                <div className="bg-gradient-to-br from-white via-emerald-50/40 to-emerald-100/30 rounded-2xl border border-emerald-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Response Reduction</span>
-                    <span className="p-2 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-500/25 group-hover:scale-110 transition-transform">
-                      <TrendingUp size={14} />
-                    </span>
+              {/* Unified Platform Success KPI Ribbon (Single Connected Bar) */}
+              <div className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-4 sm:p-5 font-sans">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+                  {/* KPI 1: Response Reduction */}
+                  <div className="flex items-center gap-3.5 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+                    <div className="h-11 w-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
+                      <TrendingUp size={20} />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-emerald-600 font-sans leading-none">
+                        {analytics?.kpis?.responseTimeReductionPct || 82}%
+                      </p>
+                      <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Response Reduction</p>
+                      <p className="text-[10px] text-slate-400 font-medium">Avg: {analytics?.kpis?.avgResponseTimeSeconds || 45}s</p>
+                    </div>
                   </div>
-                  <p className="text-3xl font-black text-emerald-600 tracking-tight">
-                    {analytics?.kpis?.responseTimeReductionPct || 82}%
-                  </p>
-                  <div className="mt-3 pt-2.5 border-t border-emerald-100 text-[10px] text-slate-500 font-medium">
-                    Vs ~40m manual baseline (avg: {analytics?.kpis?.avgResponseTimeSeconds || 45}s)
-                  </div>
-                </div>
 
-                {/* KPI 2: Technician Utilization Rate */}
-                <div className="bg-gradient-to-br from-white via-blue-50/40 to-blue-100/30 rounded-2xl border border-blue-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Tech Utilization</span>
-                    <span className="p-2 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 group-hover:scale-110 transition-transform">
-                      <Users size={14} />
-                    </span>
+                  {/* KPI 2: Tech Utilization */}
+                  <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+                    <div className="h-11 w-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs">
+                      <Users size={20} />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-blue-600 font-sans leading-none">
+                        {analytics?.kpis?.technicianUtilizationRate || 65}%
+                      </p>
+                      <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Tech Utilization</p>
+                      <p className="text-[10px] text-slate-400 font-medium">Active on-shift techs</p>
+                    </div>
                   </div>
-                  <p className="text-3xl font-black text-blue-600 tracking-tight">
-                    {analytics?.kpis?.technicianUtilizationRate || 65}%
-                  </p>
-                  <div className="mt-3 pt-2.5 border-t border-blue-100 text-[10px] text-slate-500 font-medium">
-                    Active on-shift technicians assigned to service calls
-                  </div>
-                </div>
 
-                {/* KPI 3: Job Completion Rate */}
-                <div className="bg-gradient-to-br from-white via-indigo-50/40 to-indigo-100/30 rounded-2xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Completion Rate</span>
-                    <span className="p-2 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-700 text-white shadow-md shadow-indigo-500/25 group-hover:scale-110 transition-transform">
-                      <CheckCircle size={14} />
-                    </span>
+                  {/* KPI 3: Completion Rate */}
+                  <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+                    <div className="h-11 w-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 shadow-2xs">
+                      <CheckCircle size={20} />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-indigo-600 font-sans leading-none">
+                        {analytics?.kpis?.completionRate || 94}%
+                      </p>
+                      <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Completion Rate</p>
+                      <p className="text-[10px] text-slate-400 font-medium">Resolved dispatches</p>
+                    </div>
                   </div>
-                  <p className="text-3xl font-black text-indigo-600 tracking-tight">
-                    {analytics?.kpis?.completionRate || 94}%
-                  </p>
-                  <div className="mt-3 pt-2.5 border-t border-indigo-100 text-[10px] text-slate-500 font-medium">
-                    Successfully finished emergency service dispatches
-                  </div>
-                </div>
 
-                {/* KPI 4: Customer Satisfaction Score */}
-                <div className="bg-gradient-to-br from-white via-amber-50/40 to-amber-100/30 rounded-2xl border border-amber-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Customer CSAT</span>
-                    <span className="p-2 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/25 group-hover:scale-110 transition-transform">
-                      <Star size={14} className="fill-white text-white" />
-                    </span>
+                  {/* KPI 4: CSAT Rating */}
+                  <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+                    <div className="h-11 w-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0 shadow-2xs">
+                      <Star size={20} className="fill-amber-400 text-amber-400" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-amber-500 font-sans leading-none">
+                        {analytics?.kpis?.customerSatisfactionScore || 4.9}
+                      </p>
+                      <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Customer CSAT</p>
+                      <p className="text-[10px] text-slate-400 font-medium">Verified ratings</p>
+                    </div>
                   </div>
-                  <p className="text-3xl font-black text-amber-500 tracking-tight flex items-center gap-1.5">
-                    <Star size={20} className="fill-amber-400 text-amber-400" />
-                    {analytics?.kpis?.customerSatisfactionScore || 4.9}
-                    <span className="text-xs font-bold text-slate-400">/ 5.0</span>
-                  </p>
-                  <div className="mt-3 pt-2.5 border-t border-amber-100 text-[10px] text-slate-500 font-medium">
-                    Verified post-completion customer reviews
-                  </div>
-                </div>
 
-                {/* KPI 5: Dispatch Accuracy */}
-                <div className="bg-gradient-to-br from-white via-indigo-50/40 to-blue-100/30 rounded-2xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Dispatch Accuracy</span>
-                    <span className="p-2 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 group-hover:scale-110 transition-transform">
-                      <ShieldCheck size={14} />
-                    </span>
-                  </div>
-                  <p className="text-3xl font-black text-indigo-700 tracking-tight">
-                    {analytics?.kpis?.dispatchAccuracy || 98.4}%
-                  </p>
-                  <div className="mt-3 pt-2.5 border-t border-indigo-100 text-[10px] text-slate-500 font-medium">
-                    Nearest qualified trade match without reassignment
+                  {/* KPI 5: Dispatch Accuracy */}
+                  <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+                    <div className="h-11 w-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 shadow-2xs">
+                      <ShieldCheck size={20} />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-purple-600 font-sans leading-none">
+                        {analytics?.kpis?.dispatchAccuracy || 98.4}%
+                      </p>
+                      <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Dispatch Accuracy</p>
+                      <p className="text-[10px] text-slate-400 font-medium">Nearest trade match</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* 2. Demand & Status Distribution */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Category Breakdown Card */}
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <h3 className="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
-                  <Flame size={18} className="text-red-500" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
+              {/* Category Breakdown Ledger */}
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs font-sans">
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-4 flex items-center gap-2 font-sans">
+                  <Flame size={17} className="text-rose-500" />
                   Service Category Demand Distribution
                 </h3>
 
@@ -1566,16 +1590,16 @@ export default function AdminDashboard() {
                       const pct = Math.round((count / total) * 100);
 
                       return (
-                        <div key={cat} className="space-y-1">
-                          <div className="flex justify-between text-xs font-bold text-slate-700 capitalize">
+                        <div key={cat} className="space-y-1.5">
+                          <div className="flex justify-between text-xs font-semibold text-slate-700 capitalize font-sans">
                             <span>{cat.replaceAll("_", " ")}</span>
-                            <span>
-                              {count} jobs ({pct}%)
+                            <span className="text-slate-500">
+                              {count} jobs <span className="font-bold text-slate-900">({pct}%)</span>
                             </span>
                           </div>
                           <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full"
+                              className="h-full bg-blue-600 rounded-full transition-all duration-300"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -1586,26 +1610,26 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              {/* Status Breakdown Card */}
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <h3 className="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
-                  <Activity size={18} className="text-blue-500" />
+              {/* Status Breakdown Ledger */}
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs font-sans">
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-4 flex items-center gap-2 font-sans">
+                  <Activity size={17} className="text-blue-600" />
                   Dispatch Lifecycle Status Distribution
                 </h3>
 
-                <div className="space-y-3">
+                <div className="divide-y divide-slate-100 rounded-xl border border-slate-200/80 overflow-hidden bg-white">
                   {Object.entries(analytics?.statusBreakdown || {}).map(
                     ([st, count]) => {
                       if (count === 0) return null;
                       return (
                         <div
                           key={st}
-                          className="flex items-center justify-between p-3 bg-slate-50 rounded-xl text-xs font-semibold"
+                          className="flex items-center justify-between p-3 hover:bg-slate-50/50 transition-colors text-xs font-medium"
                         >
-                          <span className="capitalize text-slate-700">
+                          <span className="capitalize text-slate-700 font-sans">
                             {st.replaceAll("_", " ")}
                           </span>
-                          <span className="font-black text-slate-900 bg-white px-2 py-0.5 rounded shadow-xs">
+                          <span className="font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded-md font-sans">
                             {count}
                           </span>
                         </div>
@@ -1617,96 +1641,100 @@ export default function AdminDashboard() {
             </div>
 
             {/* 3. Performance Impact Comparison */}
-            <div className="bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-700 text-white rounded-2xl p-8 shadow-xl shadow-blue-500/15">
-              <h3 className="text-xl font-black mb-2 flex items-center gap-2">
-                <TrendingUp size={24} className="text-emerald-300" />
-                Operational Impact & Response Time Optimization
-              </h3>
-              <p className="text-xs text-blue-100 leading-relaxed max-w-2xl mb-6">
-                Automated dispatch algorithms replace manual dispatcher phone calls with sub-minute geo-spatial assignment. Nearest-first routing drastically cuts customer waiting times and fuel mileage.
-              </p>
+            <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-800 font-sans relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+              
+              <div className="relative z-10">
+                <h3 className="text-lg sm:text-xl font-bold mb-1.5 flex items-center gap-2 text-white font-sans">
+                  <TrendingUp size={20} className="text-emerald-400" />
+                  Operational Impact & Response Optimization
+                </h3>
+                <p className="text-xs text-slate-300 leading-relaxed max-w-2xl mb-6 font-sans">
+                  Automated dispatch algorithms replace manual dispatcher phone calls with sub-minute geo-spatial assignment. Nearest-first routing drastically cuts customer waiting times and fuel mileage.
+                </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-white/20">
-                <div>
-                  <p className="text-xs text-blue-200 uppercase font-bold">
-                    Manual Dispatch Baseline
-                  </p>
-                  <p className="text-2xl font-black text-white mt-1">~40 mins</p>
-                  <p className="text-[11px] text-blue-200 mt-0.5">Phone coordination delay</p>
-                </div>
-                <div>
-                  <p className="text-xs text-blue-200 uppercase font-bold">
-                    Automated Auto-Dispatch
-                  </p>
-                  <p className="text-2xl font-black text-emerald-300 mt-1">&lt; 1 min</p>
-                  <p className="text-[11px] text-blue-200 mt-0.5">Assigned immediately</p>
-                </div>
-                <div>
-                  <p className="text-xs text-blue-200 uppercase font-bold">
-                    Dispatch Accuracy
-                  </p>
-                  <p className="text-2xl font-black text-amber-300 mt-1">
-                    {analytics?.kpis?.dispatchAccuracy || 98.4}%
-                  </p>
-                  <p className="text-[11px] text-blue-200 mt-0.5">Nearest qualified match</p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-5 border-t border-slate-800">
+                  <div>
+                    <p className="text-[11px] text-slate-400 font-semibold font-sans">
+                      Manual Baseline Delay
+                    </p>
+                    <p className="text-2xl font-bold text-slate-200 mt-1 font-sans">~40 mins</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Phone coordination lag</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-emerald-400 font-semibold font-sans">
+                      Automated Auto-Dispatch
+                    </p>
+                    <p className="text-2xl font-bold text-emerald-400 mt-1 font-sans">&lt; 1 min</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Instant lock & assign</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-amber-400 font-semibold font-sans">
+                      Dispatch Accuracy
+                    </p>
+                    <p className="text-2xl font-bold text-amber-400 mt-1 font-sans">
+                      {analytics?.kpis?.dispatchAccuracy || 98.4}%
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Nearest qualified match</p>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* 4. Expected Impact Matrix */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <h3 className="text-base font-black text-slate-900 mb-4 flex items-center gap-2">
-                <Zap size={18} className="text-amber-500" />
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs font-sans">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-4 flex items-center gap-2 font-sans">
+                <Zap size={17} className="text-amber-500" />
                 Expected Business & Operational Impact
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                  <h4 className="font-bold text-xs text-slate-900">Faster Emergency Response</h4>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                  <h4 className="font-bold text-xs text-slate-900 font-sans">Faster Emergency Response</h4>
+                  <p className="text-[11px] text-slate-600 leading-relaxed font-sans">
                     Sub-minute automated matching eliminates 30-45 min phone coordination lag during high-stress utility emergencies.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                  <h4 className="font-bold text-xs text-slate-900">Improved Operational Efficiency</h4>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
-                    Eliminates manual call-center overhead and optimizes driving routes with city curvature calculations (~1.25x tortuosity).
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                  <h4 className="font-bold text-xs text-slate-900 font-sans">Improved Operational Efficiency</h4>
+                  <p className="text-[11px] text-slate-600 leading-relaxed font-sans">
+                    Eliminates manual call-center overhead and optimizes driving routes with city curvature calculations.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                  <h4 className="font-bold text-xs text-slate-900">Better Technician Allocation</h4>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                  <h4 className="font-bold text-xs text-slate-900 font-sans">Better Technician Allocation</h4>
+                  <p className="text-[11px] text-slate-600 leading-relaxed font-sans">
                     Dynamic workload distribution prevents specialist burnout while maximizing overall workforce utilization (65-85%).
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                  <h4 className="font-bold text-xs text-slate-900">Increased Customer Trust</h4>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                  <h4 className="font-bold text-xs text-slate-900 font-sans">Increased Customer Trust</h4>
+                  <p className="text-[11px] text-slate-600 leading-relaxed font-sans">
                     Live GPS radar tracking, dynamic ETA countdown, and verified ratings convert anxious callers into retained clients.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-                  <h4 className="font-bold text-xs text-slate-900">Higher Service Reliability</h4>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
-                    30-second automated timeout reassignment guarantees zero dropped emergencies, even when a technician is unreachable.
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+                  <h4 className="font-bold text-xs text-slate-900 font-sans">Higher Service Reliability</h4>
+                  <p className="text-[11px] text-slate-600 leading-relaxed font-sans">
+                    45-second automated timeout reassignment guarantees zero dropped emergencies, even when a technician is unreachable.
                   </p>
                 </div>
               </div>
             </div>
 
             {/* 5. Assumptions & Constraints Reference Panel */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
               {/* Assumptions */}
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs font-sans">
+                <h4 className="font-bold text-xs text-slate-700 mb-3 flex items-center gap-2 font-sans">
                   <CheckCircle size={15} className="text-emerald-600" />
                   System Operational Assumptions
                 </h4>
-                <ul className="space-y-2.5 text-xs text-slate-700">
+                <ul className="space-y-2.5 text-xs text-slate-700 font-sans">
                   <li className="flex items-start gap-2.5">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
                     <span><strong>Technician GPS Persistence:</strong> Field personnel keep GPS location services enabled and devices charged during shifts.</span>
@@ -1723,12 +1751,12 @@ export default function AdminDashboard() {
               </div>
 
               {/* Constraints */}
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs font-sans">
+                <h4 className="font-bold text-xs text-slate-700 mb-3 flex items-center gap-2 font-sans">
                   <AlertTriangle size={15} className="text-amber-500" />
                   Technical & Operational Constraints
                 </h4>
-                <ul className="space-y-2.5 text-xs text-slate-700">
+                <ul className="space-y-2.5 text-xs text-slate-700 font-sans">
                   <li className="flex items-start gap-2.5">
                     <ChevronRight size={14} className="text-amber-500 mt-0.5 shrink-0" />
                     <span><strong>Map API Accuracy:</strong> Routing relies on OpenStreetMap / Leaflet tile precision and urban road-network availability.</span>
