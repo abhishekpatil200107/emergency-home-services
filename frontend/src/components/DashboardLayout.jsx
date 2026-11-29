@@ -414,18 +414,9 @@ export default function DashboardLayout({ children }) {
               <Menu size={20} />
             </button>
 
-            {/* Breadcrumb Title */}
+            {/* Top Page Title */}
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">
-                  ResQ Dispatch
-                </span>
-                <span className="text-slate-300 font-bold">·</span>
-                <span className="text-[10px] font-black uppercase text-blue-600 font-mono">
-                  Emergency Support
-                </span>
-              </div>
-              <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 font-sans tracking-tight">
                 {location.pathname === "/customer/dashboard"
                   ? "Customer Dashboard"
                   : location.pathname === "/request"

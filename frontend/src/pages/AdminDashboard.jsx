@@ -554,7 +554,7 @@ export default function AdminDashboard() {
             <button
               type="button"
               onClick={() => setShowCreateModal(true)}
-              className="flex-1 md:flex-none px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs tracking-wider uppercase shadow-md shadow-blue-500/25 transition flex items-center justify-center gap-2 hover:scale-105 active:scale-95"
+              className="flex-1 md:flex-none px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer font-sans"
             >
               <UserPlus size={16} />
               <span>Add New Technician</span>

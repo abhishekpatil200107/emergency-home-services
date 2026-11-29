@@ -417,92 +417,90 @@ export default function CustomerDashboard() {
       </div>
 
       {/* ========================================================================= */}
-      {/* 3. ACTIVE IN-FLIGHT MISSION RADAR (BUILT IN PUBLIC SITE CARD ARCHITECTURE) */}
+      {/* 3. ACTIVE IN-FLIGHT MISSION STATUS (STREAMLINED CONSOLE)                  */}
       {/* ========================================================================= */}
       {primaryActive ? (
-        <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 p-6 sm:p-8 space-y-6 relative overflow-hidden">
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-5 relative overflow-hidden font-sans">
           {/* Top Color Accent Line */}
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
           {/* Status Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200/80 text-xs text-slate-700 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50/70 border border-blue-200/70 text-xs text-blue-900 font-sans">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-extrabold text-blue-900 uppercase tracking-wide">TECHNICIAN ON THE WAY</span>
-              <span className="text-slate-400 font-bold">·</span>
-              <span className="font-mono text-slate-700">Request #{primaryActive._id.slice(-6)}</span>
+              <span className="font-semibold">Technician On The Way</span>
+              <span className="text-slate-300">·</span>
+              <span className="font-mono text-slate-600">Request #{primaryActive._id.slice(-6)}</span>
               {activeRequests.length > 1 && (
-                <span className="ml-1 px-2 py-0.5 rounded-full bg-blue-600 text-[10px] font-bold text-white">
-                  +{activeRequests.length - 1} MORE
+                <span className="ml-1 px-1.5 py-0.2 rounded-md bg-blue-600 text-[10px] font-bold text-white">
+                  +{activeRequests.length - 1} more
                 </span>
               )}
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-bold shadow-md shadow-blue-500/20 font-mono">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold shadow-xs font-sans">
               <Clock size={13} />
-              Arriving in ~{primaryActive.estimatedArrivalMinutes || 16} mins
+              <span>Arriving in ~{primaryActive.estimatedArrivalMinutes || 16} mins</span>
             </span>
           </div>
 
           {/* Title & Actions */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-3 mb-1">
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-950 font-display tracking-tight">
+              <div className="flex items-center gap-2.5 mb-1">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-sans tracking-tight">
                   {primaryActive.serviceType?.replaceAll("_", " ")} Service
                 </h2>
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 tracking-wider shadow-2xs">
-                  {primaryActive.status === "assigned" || primaryActive.status === "accepted" ? "ACCEPTED" : primaryActive.status?.replaceAll("_", " ").toUpperCase()}
+                <span className="px-2.5 py-0.5 rounded-lg text-xs font-semibold capitalize bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-sans">
+                  {primaryActive.status === "assigned" || primaryActive.status === "accepted" ? "Accepted" : primaryActive.status?.replaceAll("_", " ")}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium italic font-sans">
+              <p className="text-xs sm:text-sm text-slate-500 font-normal italic font-sans">
                 "{primaryActive.description || "Technician has been assigned to your request."}"
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => openCancelModal(primaryActive)}
-                className="relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-700 hover:via-rose-700 hover:to-red-700 text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-red-500/30 hover:shadow-2xl hover:shadow-red-500/45 hover:scale-[1.03] active:scale-95 transition-all duration-200 cursor-pointer overflow-hidden group"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs transition cursor-pointer font-sans"
                 title="Cancel Request"
               >
-                <div className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                  <X size={14} className="stroke-[3] text-white" />
-                </div>
-                <span className="font-display font-black tracking-wider">CANCEL REQUEST</span>
+                <X size={14} />
+                <span>Cancel Request</span>
               </button>
 
               <Link
                 to={`/request/${primaryActive._id}`}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 hover:from-blue-700 hover:via-indigo-700 hover:to-blue-700 text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:shadow-blue-500/35 transition-all duration-200 hover:scale-[1.03] active:scale-95 cursor-pointer font-display"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition active:scale-95 cursor-pointer font-sans"
               >
-                <Radio size={14} className="animate-pulse" />
-                <span>TRACK TECHNICIAN</span>
-                <ArrowRight size={14} className="stroke-[2.5]" />
+                <Radio size={13} className="animate-pulse" />
+                <span>Track Technician</span>
+                <ArrowRight size={13} />
               </Link>
             </div>
           </div>
 
-          {/* Address & Assigned Technician Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex items-center gap-3.5">
-              <div className="h-11 w-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
-                <MapPin size={20} className="stroke-[2.5]" />
+          {/* Address & Assigned Technician Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 flex items-center gap-3">
+              <div className="h-9 w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <MapPin size={17} />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] uppercase font-black tracking-widest text-slate-400 font-mono">SERVICE ADDRESS</p>
-                <p className="font-extrabold text-slate-950 truncate mt-0.5 text-sm font-display tracking-tight">{primaryActive.address}</p>
+                <p className="text-[10px] uppercase font-semibold text-slate-400 font-sans">Service Address</p>
+                <p className="font-semibold text-slate-900 truncate mt-0.5 text-xs font-sans">{primaryActive.address}</p>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex items-center gap-3.5">
-              <div className="h-11 w-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 shadow-xs">
-                <Wrench size={20} className="stroke-[2.5]" />
+            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 flex items-center gap-3">
+              <div className="h-9 w-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <Wrench size={17} />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] uppercase font-black tracking-widest text-slate-400 font-mono">ASSIGNED TECHNICIAN</p>
-                <p className="font-extrabold text-slate-950 truncate mt-0.5 text-sm font-display tracking-tight">
+                <p className="text-[10px] uppercase font-semibold text-slate-400 font-sans">Assigned Specialist</p>
+                <p className="font-semibold text-slate-900 truncate mt-0.5 text-xs font-sans">
                   {primaryActive.assignedTechnician?.user?.name
                     ? (() => {
                       const raw = primaryActive.assignedTechnician.user.name;
@@ -517,13 +515,10 @@ export default function CustomerDashboard() {
             </div>
           </div>
 
-          {/* Connected Stepper with Visual Track */}
-          <div className="pt-3 border-t border-slate-100">
+          {/* Stepper with Visual Track */}
+          <div className="pt-2 border-t border-slate-100">
             <div className="relative">
-              {/* Base Track */}
               <div className="absolute top-3.5 left-8 right-8 h-1 bg-slate-200 rounded-full" />
-
-              {/* Dynamic Active Blue Track */}
               {(() => {
                 const status = primaryActive.status;
                 const progressWidth =
@@ -544,7 +539,7 @@ export default function CustomerDashboard() {
                 );
               })()}
 
-              <div className="grid grid-cols-5 relative z-10 text-center">
+              <div className="grid grid-cols-5 relative z-10 text-center font-sans">
                 {[
                   { label: "Requested", active: true },
                   { label: "Assigned", active: ["assigned", "accepted", "on_the_way", "in_progress", "completed"].includes(primaryActive.status) },
@@ -554,16 +549,16 @@ export default function CustomerDashboard() {
                 ].map((step, idx) => (
                   <div key={idx} className="flex flex-col items-center">
                     <div
-                      className={`h-7 w-7 rounded-full flex items-center justify-center transition-all ${
+                      className={`h-6 w-6 rounded-full flex items-center justify-center transition-all ${
                         step.active
-                          ? "bg-white border-2 border-blue-600 ring-4 ring-blue-100 shadow-xs"
+                          ? "bg-white border-2 border-blue-600 ring-3 ring-blue-100 shadow-2xs"
                           : "bg-white border-2 border-slate-200 text-slate-300"
                       }`}
                     >
-                      <span className={`h-2.5 w-2.5 rounded-full ${step.active ? "bg-blue-600" : "bg-transparent"}`} />
+                      <span className={`h-2 w-2 rounded-full ${step.active ? "bg-blue-600" : "bg-transparent"}`} />
                     </div>
                     <span
-                      className={`text-xs mt-2.5 font-display ${step.active ? "text-slate-950 font-black" : "text-slate-400 font-bold"
+                      className={`text-xs mt-2 font-sans ${step.active ? "text-slate-900 font-semibold" : "text-slate-400 font-normal"
                         }`}
                     >
                       {step.label}
@@ -575,46 +570,45 @@ export default function CustomerDashboard() {
           </div>
         </div>
       ) : (
-        <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500" />
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4 relative overflow-hidden font-sans">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500" />
 
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200/80 text-xs text-slate-700 shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 font-sans">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-extrabold text-blue-900 uppercase tracking-wide">SYSTEM READY</span>
-              <span className="text-slate-400 font-bold">·</span>
-              <span className="text-slate-800 font-medium">{dashboardSummary?.activeUnitsCount || 13} Technicians Online</span>
+              <span className="font-semibold text-slate-900">System Ready</span>
+              <span className="text-slate-300">·</span>
+              <span className="text-slate-600 font-medium">{dashboardSummary?.activeUnitsCount || 13} Technicians Online</span>
             </div>
 
-            <span className="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 flex items-center gap-2 font-mono">
-              <Clock size={13} className="text-blue-600" />
-              Fast Dispatch
+            <span className="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 flex items-center gap-1.5 font-sans">
+              <Clock size={12} className="text-blue-600" />
+              <span>Fast Response</span>
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 py-2">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-1">
             <div>
-              <div className="flex items-center gap-2.5 mb-1.5">
-                <h3 className="text-2xl sm:text-3xl font-black text-slate-950 font-display tracking-tight">
+              <div className="flex items-center gap-2 mb-1">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-sans tracking-tight">
                   No Active Requests
                 </h3>
-                <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200 font-mono">
-                  READY
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold uppercase bg-blue-50 text-blue-700 border border-blue-200 font-sans">
+                  Ready
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-500 font-normal max-w-xl leading-relaxed font-sans">
                 You do not have any active service requests right now. When you need help, request below.
               </p>
             </div>
 
             <Link
               to="/request"
-              className="relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:via-indigo-700 hover:to-cyan-600 text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-[1.02] active:scale-95 transition-all duration-300 cursor-pointer shrink-0 overflow-hidden group font-display"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition active:scale-95 cursor-pointer shrink-0 font-sans"
             >
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-              <Zap size={16} className="fill-white text-white" />
+              <Zap size={14} className="fill-white text-white" />
               <span>Book Emergency Service</span>
-              <ArrowRight size={16} className="stroke-[2.5]" />
+              <ArrowRight size={14} />
             </Link>
           </div>
         </div>
@@ -703,137 +697,235 @@ export default function CustomerDashboard() {
       </div>
 
       {/* ========================================================================= */}
-      {/* 5. RECENT SERVICE HISTORY                                                 */}
+      {/* 5. RECENT SERVICE HISTORY (DATA LEDGER TABLE VIEW)                        */}
       {/* ========================================================================= */}
-      <div className="rounded-3xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+      <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden font-sans">
+        <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-semibold text-blue-600 flex items-center gap-1.5 mb-1 font-sans">
-              <Compass size={14} /> YOUR BOOKINGS
-            </span>
-            <h3 className="text-2xl font-black text-slate-950 font-display">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans tracking-tight">
               Recent Service History
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5 font-medium">
+            <p className="text-xs text-slate-500 mt-0.5">
               Check past bookings, technician details, and service status.
             </p>
           </div>
           <Link
             to="/history"
-            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs hover:shadow-xs active:scale-95 shrink-0 cursor-pointer font-sans"
+            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5 active:scale-95 shrink-0 cursor-pointer font-sans"
           >
             <span>View All History</span>
-            <ArrowRight size={13} className="stroke-[2.2]" />
+            <ArrowRight size={13} />
           </Link>
         </div>
 
         {loading ? (
-          <div className="p-12 text-center text-slate-400 text-xs font-bold font-mono">
-            Loading emergency service stream...
+          <div className="p-12 text-center text-slate-400 text-xs font-semibold">
+            Loading recent service records...
           </div>
         ) : requests.length === 0 ? (
-          <div className="p-12 text-center space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-              <ClipboardList size={22} />
+          <div className="p-12 text-center space-y-2.5">
+            <div className="h-10 w-10 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+              <ClipboardList size={20} />
             </div>
-            <p className="text-sm font-black text-slate-800 font-display">No emergency calls logged yet</p>
+            <p className="text-sm font-bold text-slate-800 font-sans">No emergency calls logged yet</p>
             <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              When you face a plumbing burst, electrical hazard, or AC shutdown, trigger instant auto-dispatch.
+              When you face an urgent home issue, trigger instant auto-dispatch.
             </p>
           </div>
         ) : (
-          <div className="space-y-4">
-            {requests.slice(0, 5).map((r) => {
-              const isResolved = r.status === "completed";
-              const ServiceIcon =
-                r.serviceType === "electrical"
-                  ? Zap
-                  : r.serviceType === "ac_repair"
-                  ? Wind
-                  : r.serviceType === "appliance_repair"
-                  ? Tv
-                  : Flame;
+          <div>
+            {/* Desktop Table View */}
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-semibold text-slate-500 tracking-wider font-sans uppercase">
+                    <th className="py-3 px-5">Service & Issue</th>
+                    <th className="py-3 px-5">Assigned Specialist</th>
+                    <th className="py-3 px-5">Status & Priority</th>
+                    <th className="py-3 px-5">Date</th>
+                    <th className="py-3 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs font-sans">
+                  {requests.slice(0, 5).map((r) => {
+                    const isResolved = r.status === "completed";
+                    const ServiceIcon =
+                      r.serviceType === "electrical"
+                        ? Zap
+                        : r.serviceType === "ac_repair"
+                        ? Wind
+                        : r.serviceType === "appliance_repair"
+                        ? Tv
+                        : Flame;
 
-              return (
-                <div
-                  key={r._id}
-                  className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-200 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
-                >
-                  <div className="flex items-start gap-4 min-w-0 flex-1">
-                    <div className="h-11 w-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs group-hover:scale-105 transition-transform duration-200">
-                      <ServiceIcon size={20} />
-                    </div>
+                    return (
+                      <tr key={r._id} className="hover:bg-slate-50/60 transition-colors group">
+                        <td className="py-4 px-5">
+                          <div className="flex items-start gap-3">
+                            <span className="p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0 mt-0.5">
+                              <ServiceIcon size={16} />
+                            </span>
+                            <div className="space-y-0.5">
+                              <p className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 max-w-xs">
+                                {r.description || `${r.serviceType?.replaceAll("_", " ")} Emergency`}
+                              </p>
+                              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                                <MapPin size={11} className="shrink-0" />
+                                <span className="truncate max-w-xs">{r.address}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
 
-                    <div className="space-y-1.5 min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/70 font-sans">
-                          {r.serviceType?.replaceAll("_", " ")} service
-                        </span>
-                        <span className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold capitalize border font-sans ${STATUS_STYLES[r.status] || "bg-slate-100 text-slate-700 border-slate-200"}`}>
-                          {r.status === "assigned" || r.status === "accepted" ? "Accepted" : r.status?.replaceAll("_", " ")}
-                        </span>
-                        {r.urgency && (
-                          <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold capitalize bg-amber-50 text-amber-700 border border-amber-200/70 font-sans">
-                            {r.urgency}
-                          </span>
-                        )}
-                        <span className="text-xs text-slate-400 font-sans font-medium ml-auto sm:ml-0">
+                        <td className="py-4 px-5">
+                          {r.assignedTechnician?.user ? (
+                            <div className="space-y-0.5">
+                              <div className="font-semibold text-slate-800 flex items-center gap-1.5">
+                                <Wrench size={12} className="text-blue-600 shrink-0" />
+                                <span>{r.assignedTechnician.user.name?.replace(/(\s*\([^)]*\))+$/gi, "").trim()}</span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 capitalize">
+                                {r.serviceType?.replaceAll("_", " ")} Specialist
+                              </p>
+                            </div>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 italic font-sans">
+                              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+                              Auto-matching GPS...
+                            </span>
+                          )}
+                        </td>
+
+                        <td className="py-4 px-5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold capitalize ${
+                              isResolved
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                                : r.status === "cancelled"
+                                ? "bg-rose-50 text-rose-700 border border-rose-200/60"
+                                : "bg-blue-50 text-blue-700 border border-blue-200/60"
+                            }`}>
+                              {r.status === "assigned" || r.status === "accepted" ? "Accepted" : r.status?.replaceAll("_", " ")}
+                            </span>
+                            {r.urgency && (
+                              <span className="px-2 py-0.5 rounded-lg text-[11px] font-medium capitalize bg-slate-100 text-slate-600 border border-slate-200/60">
+                                {r.urgency}
+                              </span>
+                            )}
+                          </div>
+                        </td>
+
+                        <td className="py-4 px-5 text-slate-500 whitespace-nowrap">
                           {new Date(r.createdAt).toLocaleDateString([], {
                             month: "short",
                             day: "numeric",
                             year: "numeric",
                           })}
+                        </td>
+
+                        <td className="py-4 px-5 text-right">
+                          <div className="inline-flex items-center justify-end gap-1.5">
+                            {["completed", "cancelled"].includes(r.status) && (
+                              <button
+                                type="button"
+                                onClick={() => openDeleteModal(r)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-200 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold transition cursor-pointer font-sans"
+                                title="Delete record"
+                              >
+                                <Trash2 size={12} />
+                                <span>Delete</span>
+                              </button>
+                            )}
+
+                            <Link
+                              to={`/request/${r._id}`}
+                              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition font-sans ${
+                                isResolved
+                                  ? "bg-slate-900 hover:bg-slate-800 text-white"
+                                  : "bg-blue-600 hover:bg-blue-700 text-white"
+                              }`}
+                            >
+                              <span>{isResolved ? "Details" : "Track"}</span>
+                              <ArrowRight size={12} />
+                            </Link>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Connected Rows (inside the single container) */}
+            <div className="lg:hidden divide-y divide-slate-100">
+              {requests.slice(0, 5).map((r) => {
+                const isResolved = r.status === "completed";
+                const ServiceIcon =
+                  r.serviceType === "electrical"
+                    ? Zap
+                    : r.serviceType === "ac_repair"
+                    ? Wind
+                    : r.serviceType === "appliance_repair"
+                    ? Tv
+                    : Flame;
+
+                return (
+                  <div key={r._id} className="p-4 space-y-2.5 hover:bg-slate-50/50 transition-colors">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="p-1.5 rounded-lg bg-blue-50 text-blue-700">
+                          <ServiceIcon size={14} />
+                        </span>
+                        <span className="text-xs font-semibold text-slate-900 capitalize">
+                          {r.serviceType?.replaceAll("_", " ")}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold capitalize ${
+                          isResolved
+                            ? "bg-emerald-50 text-emerald-700"
+                            : r.status === "cancelled"
+                            ? "bg-rose-50 text-rose-700"
+                            : "bg-blue-50 text-blue-700"
+                        }`}>
+                          {r.status === "assigned" || r.status === "accepted" ? "Accepted" : r.status?.replaceAll("_", " ")}
                         </span>
                       </div>
+                      <span className="text-[11px] text-slate-400 font-sans">
+                        {new Date(r.createdAt).toLocaleDateString([], { month: "short", day: "numeric" })}
+                      </span>
+                    </div>
 
-                      <h4 className="font-bold text-slate-900 text-sm font-sans tracking-tight">
-                        {r.description || `${r.serviceType?.replaceAll("_", " ")} Emergency`}
-                      </h4>
+                    <p className="text-xs font-medium text-slate-800 line-clamp-2">
+                      {r.description || `${r.serviceType?.replaceAll("_", " ")} Emergency`}
+                    </p>
 
-                      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-0.5">
-                        <span className="flex items-center gap-1.5 truncate max-w-sm">
-                          <MapPin size={13} className="text-slate-400 shrink-0" />
-                          <span className="truncate font-medium">{r.address}</span>
-                        </span>
-
-                        {r.assignedTechnician?.user && (
-                          <span className="flex items-center gap-1.5 font-bold text-slate-800">
-                            <Wrench size={13} className="text-blue-600 shrink-0" />
-                            <span>{r.assignedTechnician.user.name}</span>
-                          </span>
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                      <span className="text-[11px] text-slate-400 truncate max-w-xs flex items-center gap-1">
+                        <MapPin size={11} /> {r.address}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {["completed", "cancelled"].includes(r.status) && (
+                          <button
+                            type="button"
+                            onClick={() => openDeleteModal(r)}
+                            className="px-2 py-1 rounded-lg border border-slate-200 text-slate-600 text-xs font-semibold"
+                          >
+                            Delete
+                          </button>
                         )}
+                        <Link
+                          to={`/request/${r._id}`}
+                          className="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold flex items-center gap-1"
+                        >
+                          <span>{isResolved ? "Details" : "Track"}</span>
+                          <ArrowRight size={11} />
+                        </Link>
                       </div>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                    {["completed", "cancelled"].includes(r.status) && (
-                      <button
-                        type="button"
-                        onClick={() => openDeleteModal(r)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all duration-200 active:scale-95 cursor-pointer group font-sans"
-                        title="Permanently remove record from history"
-                      >
-                        <Trash2 size={13.5} className="text-slate-400 group-hover:text-rose-600 transition-colors" />
-                        <span>Delete Record</span>
-                      </button>
-                    )}
-
-                    <Link
-                      to={`/request/${r._id}`}
-                      className={`px-4 py-2 rounded-xl font-semibold text-xs transition-all duration-200 shadow-2xs hover:shadow-xs flex items-center gap-1.5 active:scale-95 cursor-pointer font-sans ${isResolved
-                        ? "bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 hover:border-slate-900"
-                        : "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/20"
-                        }`}
-                    >
-                      {!isResolved && <Radio size={12} className="animate-pulse" />}
-                      <span>{isResolved ? "View Details" : "Track Technician"}</span>
-                      <ArrowRight size={13} className="stroke-[2.2]" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

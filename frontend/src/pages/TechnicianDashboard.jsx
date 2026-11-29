@@ -413,78 +413,78 @@ export default function TechnicianDashboard() {
             type="button"
             onClick={loadDashboard}
             disabled={loading}
-            className="p-3.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
+            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-2xs active:scale-95 cursor-pointer"
             title="Refresh Status"
           >
-            <RefreshCw size={16} className={loading ? "animate-spin text-blue-600" : ""} />
+            <RefreshCw size={15} className={loading ? "animate-spin text-blue-600" : ""} />
           </button>
           <button
             type="button"
             onClick={updateAvailability}
             disabled={updatingAvailability}
-            className={`px-7 py-3.5 rounded-full font-black text-xs tracking-wider uppercase shadow-lg transition-all duration-200 flex items-center justify-center gap-2.5 hover:scale-[1.03] active:scale-95 cursor-pointer font-display ${
+            className={`px-5 py-2.5 rounded-xl font-semibold text-xs shadow-xs transition-all duration-200 flex items-center justify-center gap-2 active:scale-95 cursor-pointer font-sans ${
               isOnline
-                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/30"
-                : "bg-slate-800 hover:bg-slate-900 text-white shadow-slate-800/25"
+                ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/20"
+                : "bg-slate-800 hover:bg-slate-900 text-white"
             }`}
           >
-            <span className={`h-2.5 w-2.5 rounded-full ${isOnline ? "bg-emerald-300 animate-ping" : "bg-slate-400"}`} />
-            {isOnline ? <Wifi size={15} /> : <WifiOff size={15} />}
+            <span className={`h-2 w-2 rounded-full ${isOnline ? "bg-emerald-300 animate-pulse" : "bg-slate-400"}`} />
+            {isOnline ? <Wifi size={14} /> : <WifiOff size={14} />}
             <span>{isOnline ? "Duty: Online & Ready" : "Duty: Offline (Click to Start)"}</span>
           </button>
         </div>
       </div>
 
-      {/* 2. Four Metric Quick-Tiles (Stylish Cards) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+      {/* 2. Four Metric Quick-Tiles */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-sans">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">ACTIVE JOBS</p>
-            <p className="text-2xl sm:text-3xl font-black text-slate-950 font-display mt-1">{activeJobs.length}</p>
-            <p className="text-[11px] text-slate-500 font-medium mt-0.5">In progress & assigned</p>
+            <p className="text-xs font-medium text-slate-500 font-sans">Active Jobs</p>
+            <p className="text-2xl font-bold text-slate-900 font-sans mt-0.5">{activeJobs.length}</p>
+            <p className="text-[11px] text-slate-400 font-medium">In progress & assigned</p>
           </div>
-          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shadow-xs shrink-0">
-            <BriefcaseBusiness size={22} />
+          <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <BriefcaseBusiness size={18} />
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">PENDING CALLS</p>
-            <p className="text-2xl sm:text-3xl font-black text-amber-600 font-display mt-1">
+            <p className="text-xs font-medium text-slate-500 font-sans">Pending Calls</p>
+            <p className="text-2xl font-bold text-amber-600 font-sans mt-0.5">
               {visiblePendingRequests.length}
             </p>
-            <p className="text-[11px] text-amber-700/80 font-medium mt-0.5">Open & timed-out</p>
+            <p className="text-[11px] text-amber-700/80 font-medium">Open & pool requests</p>
           </div>
-          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center shadow-xs shrink-0">
-            <Inbox size={22} />
+          <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <Inbox size={18} />
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">COMPLETED</p>
-            <p className="text-2xl sm:text-3xl font-black text-emerald-600 font-display mt-1">
+            <p className="text-xs font-medium text-slate-500 font-sans">Completed</p>
+            <p className="text-2xl font-bold text-emerald-600 font-sans mt-0.5">
               {technician?.completedJobs || completedJobsList.length}
             </p>
-            <p className="text-[11px] text-emerald-700/80 font-medium mt-0.5">Successfully finished</p>
+            <p className="text-[11px] text-emerald-700/80 font-medium">Successfully finished</p>
           </div>
-          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shadow-xs shrink-0">
-            <CheckCircle2 size={22} />
+          <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 size={18} />
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">RATING</p>
-            <p className="text-2xl sm:text-3xl font-black text-amber-500 font-display mt-1 flex items-center gap-1.5">
-              <Star size={22} className="fill-amber-400 text-amber-400" />
+            <p className="text-xs font-medium text-slate-500 font-sans">Rating</p>
+            <p className="text-2xl font-bold text-amber-500 font-sans mt-0.5 flex items-center gap-1">
+              <Star size={18} className="fill-amber-400 text-amber-400" />
               {technician?.averageRating || "5.0"}
             </p>
-            <p className="text-[11px] text-amber-700/80 font-medium mt-0.5">Customer verified</p>
+            <p className="text-[11px] text-slate-400 font-medium">Customer verified</p>
           </div>
-          <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl bg-amber-50 text-amber-500 border border-amber-100 flex items-center justify-center shadow-xs shrink-0">
-            <Sparkles size={22} />
+          <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+            <Sparkles size={18} />
           </div>
         </div>
       </div>
@@ -599,26 +599,26 @@ export default function TechnicianDashboard() {
                           </div>
                         )}
 
-                        {/* 4-Step Progressive Workflow Controller */}
-                        <div className="flex flex-wrap gap-3 pt-2">
+                        {/* Progressive Workflow Controller */}
+                        <div className="flex flex-wrap gap-2.5 pt-1 font-sans">
                           {job.status === "assigned" && (
-                            <div className="flex flex-wrap items-center gap-3 w-full">
+                            <div className="flex flex-wrap items-center gap-2.5 w-full">
                               <button
                                 type="button"
                                 onClick={() => handleJobAction(job._id, "accept")}
                                 disabled={actionJobId === job._id}
-                                className="flex-1 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-blue-500/25 transition flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
+                                className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                               >
-                                <Check size={16} /> Accept Emergency Dispatch
+                                <Check size={15} /> <span>Accept Emergency Dispatch</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleJobAction(job._id, "decline")}
                                 disabled={actionJobId === job._id}
-                                className="px-5 py-3.5 rounded-full bg-white hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-200 hover:border-red-300 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 active:scale-95 shadow-2xs"
-                                title="Pass or decline dispatch to auto-reassign to next technician"
+                                className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs transition flex items-center justify-center gap-1.5 active:scale-95 shadow-2xs cursor-pointer font-sans"
+                                title="Pass or decline dispatch"
                               >
-                                <X size={15} /> Decline / Pass
+                                <X size={14} /> <span>Decline</span>
                               </button>
                             </div>
                           )}
@@ -628,9 +628,9 @@ export default function TechnicianDashboard() {
                               type="button"
                               onClick={() => handleJobAction(job._id, "start-trip")}
                               disabled={actionJobId === job._id}
-                              className="flex-1 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-blue-500/25 transition flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
+                              className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                             >
-                              <Navigation size={16} /> Start Trip / En Route
+                              <Navigation size={14} /> <span>Start Trip / En Route</span>
                             </button>
                           )}
 
@@ -639,9 +639,9 @@ export default function TechnicianDashboard() {
                               type="button"
                               onClick={() => handleJobAction(job._id, "start")}
                               disabled={actionJobId === job._id}
-                              className="flex-1 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-blue-500/25 transition flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
+                              className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                             >
-                              <Play size={16} /> Arrived On-Site & Begin Work
+                              <Play size={14} /> <span>Arrived On-Site & Begin Work</span>
                             </button>
                           )}
 
@@ -650,17 +650,17 @@ export default function TechnicianDashboard() {
                               type="button"
                               onClick={() => handleJobAction(job._id, "complete")}
                               disabled={actionJobId === job._id}
-                              className="flex-1 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-emerald-500/25 transition flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95"
+                              className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                             >
-                              <CheckCircle2 size={16} /> Confirm Issue Resolved
+                              <CheckCircle2 size={15} /> <span>Confirm Issue Resolved</span>
                             </button>
                           )}
 
                           <Link
                             to={`/request/${job._id}`}
-                            className="px-5 py-3.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center gap-2 shadow-xs hover:scale-105 active:scale-95"
+                            className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-900 text-slate-800 hover:text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 cursor-pointer font-sans"
                           >
-                            <Radio size={14} className="text-blue-600" />
+                            <Radio size={13} className="text-blue-600 group-hover:text-white" />
                             <span>Live Map</span>
                           </Link>
                         </div>
@@ -775,27 +775,27 @@ export default function TechnicianDashboard() {
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-2.5 pt-1 font-sans">
                         <button
                           type="button"
                           onClick={() => handleClaimPending(req._id)}
                           disabled={actionJobId === req._id}
-                          className="flex-1 py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black text-xs uppercase tracking-wider shadow-md shadow-emerald-500/25 transition flex items-center justify-center gap-2 cursor-pointer"
+                          className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer font-sans"
                         >
-                          <Check size={16} /> Accept Call Now
+                          <Check size={14} /> <span>Accept Call Now</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDismissPending(req._id)}
                           disabled={actionJobId === req._id}
-                          className="py-3.5 px-5 rounded-full bg-red-50 hover:bg-red-100 active:scale-95 text-red-700 hover:text-red-800 border border-red-200/80 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                          className="py-2.5 px-3.5 rounded-xl bg-white hover:bg-rose-50 active:scale-95 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer font-sans"
                           title="Delete / ignore this call from your list"
                         >
-                          <Trash2 size={15} className="text-red-600" /> Delete from List
+                          <Trash2 size={13} className="text-slate-400" /> <span>Delete from List</span>
                         </button>
                         <Link
                           to={`/request/${req._id}`}
-                          className="py-3.5 px-5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 font-bold text-xs uppercase tracking-wider transition shadow-2xs"
+                          className="py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-900 text-slate-800 hover:text-white font-semibold text-xs transition shadow-2xs font-sans"
                         >
                           Details
                         </Link>
