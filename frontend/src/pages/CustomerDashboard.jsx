@@ -42,6 +42,13 @@ const STATUS_STYLES = {
   unassigned: "bg-orange-50 text-orange-800 border-orange-200",
 };
 
+const SERVICE_LABELS = {
+  plumbing: "Emergency Plumbing",
+  electrical: "Electrical Repair",
+  ac_repair: "AC & HVAC Repair",
+  appliance_repair: "Appliance Repair",
+};
+
 // Exact services array and styling from Public Site (HomePage.jsx)
 const services = [
   {
@@ -106,6 +113,7 @@ export default function CustomerDashboard() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [filterView, setFilterView] = useState("all"); // "all" | "active" | "trades" | "completed"
+  const [selectedActiveId, setSelectedActiveId] = useState(null);
 
   const scrollToSection = (id, tabName) => {
     if (tabName) setFilterView(tabName);
@@ -263,7 +271,10 @@ export default function CustomerDashboard() {
   );
 
   const completedRequests = requests.filter((r) => r.status === "completed");
-  const primaryActive = activeRequests[0] || null;
+  const primaryActive =
+    (selectedActiveId ? activeRequests.find((r) => r._id === selectedActiveId) : null) ||
+    activeRequests[0] ||
+    null;
 
   return (
     <div className="relative space-y-12 pb-16">
@@ -385,7 +396,7 @@ export default function CustomerDashboard() {
       {/* ========================================================================= */}
       {/* 2. INTERACTIVE METRIC RIBBON & LIVE TELEMETRY TILES                      */}
       {/* ========================================================================= */}
-      <div className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-2 sm:p-3">
+      <div className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-2 sm:p-2.5">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
           {/* Card 1: Active Requests / Faster Response */}
           <button
@@ -393,17 +404,17 @@ export default function CustomerDashboard() {
             onClick={() => scrollToSection("active-mission", "active")}
             className={`text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border ${
               filterView === "active"
-                ? "bg-emerald-50/70 border-emerald-300 ring-2 ring-emerald-500/15 shadow-xs"
-                : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+                ? "bg-blue-50/80 border-blue-200 ring-2 ring-blue-500/10 shadow-2xs"
+                : "bg-transparent border-transparent hover:bg-slate-50/80 hover:border-slate-200/70"
             }`}
             title="Click to view active requests"
           >
             <div className="flex items-center justify-center gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold text-emerald-600 font-sans tracking-tight">
+              <span className="text-2xl sm:text-3xl font-bold text-blue-600 font-sans tracking-tight">
                 {activeRequests.length > 0 ? `${activeRequests.length} Live` : "82%"}
               </span>
               {filterView === "active" && (
-                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-emerald-600 text-white font-sans">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-600 text-white font-sans shadow-2xs">
                   Filtered
                 </span>
               )}
@@ -422,15 +433,15 @@ export default function CustomerDashboard() {
             onClick={() => scrollToSection("services-grid", "trades")}
             className={`text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border ${
               filterView === "trades"
-                ? "bg-blue-50/70 border-blue-300 ring-2 ring-blue-500/15 shadow-xs"
-                : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+                ? "bg-blue-50/80 border-blue-200 ring-2 ring-blue-500/10 shadow-2xs"
+                : "bg-transparent border-transparent hover:bg-slate-50/80 hover:border-slate-200/70"
             }`}
             title="Click to browse emergency trades"
           >
             <div className="flex items-center justify-center gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold text-blue-600 font-sans tracking-tight">&lt; 45s</span>
+              <span className="text-2xl sm:text-3xl font-bold text-indigo-600 font-sans tracking-tight">&lt; 45s</span>
               {filterView === "trades" && (
-                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-blue-600 text-white font-sans">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-600 text-white font-sans shadow-2xs">
                   Filtered
                 </span>
               )}
@@ -445,8 +456,8 @@ export default function CustomerDashboard() {
             onClick={() => scrollToSection("recent-history", "completed")}
             className={`text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border ${
               filterView === "completed"
-                ? "bg-violet-50/70 border-violet-300 ring-2 ring-violet-500/15 shadow-xs"
-                : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+                ? "bg-violet-50/80 border-violet-200 ring-2 ring-violet-500/10 shadow-2xs"
+                : "bg-transparent border-transparent hover:bg-slate-50/80 hover:border-slate-200/70"
             }`}
             title="Click to view resolved repairs"
           >
@@ -455,7 +466,7 @@ export default function CustomerDashboard() {
                 {completedRequests.length > 0 ? `${completedRequests.length} Done` : "99%"}
               </span>
               {filterView === "completed" && (
-                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-violet-600 text-white font-sans">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-600 text-white font-sans shadow-2xs">
                   Filtered
                 </span>
               )}
@@ -468,7 +479,7 @@ export default function CustomerDashboard() {
           <button
             type="button"
             onClick={() => scrollToSection("recent-history", "all")}
-            className="text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+            className="text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border border-transparent hover:bg-slate-50/80 hover:border-slate-200/70"
             title="Click to view reviews and history"
           >
             <p className="text-2xl sm:text-3xl font-bold text-amber-500 font-sans tracking-tight flex items-center justify-center gap-1.5">
@@ -483,7 +494,7 @@ export default function CustomerDashboard() {
       {/* Quick Segment Filter Pill Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-2xl p-2.5 sm:p-3 shadow-2xs font-sans">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-slate-500 px-1 font-sans">View Filter:</span>
+          <span className="text-xs font-semibold text-slate-400 px-1 font-sans">View Filter:</span>
           {[
             { id: "all", label: "All Data", count: requests.length },
             { id: "active", label: "Active Requests", count: activeRequests.length },
@@ -502,7 +513,7 @@ export default function CustomerDashboard() {
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer font-sans ${
                 filterView === tab.id
                   ? "bg-slate-900 text-white shadow-xs"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                  : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
               }`}
             >
               <span>{tab.label}</span>
@@ -536,80 +547,115 @@ export default function CustomerDashboard() {
 
           {/* Status Banner */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-50/70 border border-blue-200/70 text-xs text-blue-900 font-sans">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-semibold">Technician On The Way</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-sans shadow-2xs">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                Live Dispatch
+              </span>
               <span className="text-slate-300">·</span>
-              <span className="font-mono text-slate-600">Request #{primaryActive._id.slice(-6)}</span>
+              <span className="font-mono text-xs font-semibold text-slate-700 font-sans">
+                Request #{primaryActive._id.slice(-6)}
+              </span>
+
+              {/* Multiple active requests selector switcher */}
               {activeRequests.length > 1 && (
-                <span className="ml-1 px-1.5 py-0.2 rounded-md bg-blue-600 text-[10px] font-bold text-white">
-                  +{activeRequests.length - 1} more
-                </span>
+                <div className="flex items-center gap-1.5 ml-1">
+                  <span className="text-[11px] font-medium text-slate-400">Switch:</span>
+                  {activeRequests.slice(0, 4).map((req) => (
+                    <button
+                      key={req._id}
+                      type="button"
+                      onClick={() => setSelectedActiveId(req._id)}
+                      className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition cursor-pointer font-sans ${
+                        primaryActive._id === req._id
+                          ? "bg-blue-600 text-white shadow-2xs"
+                          : "bg-slate-100 hover:bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      #{req._id.slice(-6)}
+                    </button>
+                  ))}
+                  {activeRequests.length > 4 && (
+                    <span className="text-[10px] font-semibold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded-md border border-blue-200/60 font-sans">
+                      +{activeRequests.length - 4} more
+                    </span>
+                  )}
+                </div>
               )}
             </div>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold shadow-xs font-sans">
-              <Clock size={13} />
-              <span>Arriving in ~{primaryActive.estimatedArrivalMinutes || 16} mins</span>
-            </span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold shadow-xs font-sans">
+              <Clock size={13.5} className="text-blue-100" />
+              <span>Arriving in ~{primaryActive.estimatedArrivalMinutes || 15} mins</span>
+            </div>
           </div>
 
           {/* Title & Actions */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2.5 mb-1">
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-sans tracking-tight">
-                  {primaryActive.serviceType?.replaceAll("_", " ")} Service
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-950 font-sans tracking-tight">
+                  {SERVICE_LABELS[primaryActive.serviceType] || `${primaryActive.serviceType?.charAt(0).toUpperCase()}${primaryActive.serviceType?.slice(1)} Service`}
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-lg text-xs font-semibold capitalize bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-sans">
-                  {primaryActive.status === "assigned" || primaryActive.status === "accepted" ? "Accepted" : primaryActive.status?.replaceAll("_", " ")}
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold capitalize bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-sans shadow-2xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  {primaryActive.status === "on_the_way"
+                    ? "On The Way"
+                    : primaryActive.status === "in_progress"
+                    ? "In Progress"
+                    : primaryActive.status === "assigned" || primaryActive.status === "accepted"
+                    ? "Assigned"
+                    : primaryActive.status?.replaceAll("_", " ")}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-normal italic font-sans">
-                "{primaryActive.description || "Technician has been assigned to your request."}"
-              </p>
+              <div className="flex items-center gap-2 text-xs text-slate-500 font-sans">
+                <span className="font-semibold text-slate-400">Issue:</span>
+                <span className="font-medium text-slate-700 bg-slate-100/90 px-2.5 py-0.5 rounded-lg border border-slate-200/60 max-w-lg truncate">
+                  {primaryActive.description || "Emergency repair service"}
+                </span>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto font-sans">
               <button
                 type="button"
                 onClick={() => openCancelModal(primaryActive)}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs transition cursor-pointer font-sans"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-rose-200 bg-white hover:bg-rose-50/80 text-slate-600 hover:text-rose-700 font-semibold text-xs transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer font-sans"
                 title="Cancel Request"
               >
-                <X size={14} />
+                <X size={14} className="text-slate-400 group-hover:text-rose-600" />
                 <span>Cancel Request</span>
               </button>
 
               <Link
                 to={`/request/${primaryActive._id}`}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition active:scale-95 cursor-pointer font-sans"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 hover:shadow-lg transition-all duration-200 active:scale-95 cursor-pointer font-sans"
               >
-                <Radio size={13} className="animate-pulse" />
+                <Radio size={13.5} className="animate-pulse" />
                 <span>Track Technician</span>
-                <ArrowRight size={13} />
+                <ArrowRight size={13.5} />
               </Link>
             </div>
           </div>
 
           {/* Address & Assigned Technician Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <MapPin size={17} />
+            <div className="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3.5 flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100/80">
+                <MapPin size={18} />
               </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-slate-400 font-sans">Service Address</p>
-                <p className="font-semibold text-slate-900 truncate mt-0.5 text-xs font-sans">{primaryActive.address}</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-medium text-slate-400 font-sans">Service Address</p>
+                <p className="font-semibold text-slate-900 truncate mt-0.5 text-xs font-sans">{primaryActive.address || "Detected GPS Location Pin"}</p>
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                <Wrench size={17} />
+            <div className="rounded-xl bg-slate-50/70 border border-slate-200/80 p-3.5 flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 border border-amber-100/80">
+                <Wrench size={18} />
               </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-slate-400 font-sans">Assigned Specialist</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-medium text-slate-400 font-sans">Assigned Specialist</p>
                 <p className="font-semibold text-slate-900 truncate mt-0.5 text-xs font-sans">
                   {primaryActive.assignedTechnician?.user?.name
                     ? (() => {
@@ -625,10 +671,12 @@ export default function CustomerDashboard() {
             </div>
           </div>
 
-          {/* Stepper with Visual Track */}
-          <div className="pt-2 border-t border-slate-100">
-            <div className="relative">
-              <div className="absolute top-3.5 left-8 right-8 h-1 bg-slate-200 rounded-full" />
+          {/* Modern Progress Stepper */}
+          <div className="pt-3 border-t border-slate-100 font-sans">
+            <div className="relative pt-2 pb-1">
+              {/* Background Track Line */}
+              <div className="absolute top-6 left-8 right-8 h-1 bg-slate-100 rounded-full -translate-y-1/2" />
+              {/* Active Progress Gradient Track */}
               {(() => {
                 const status = primaryActive.status;
                 const progressWidth =
@@ -643,7 +691,7 @@ export default function CustomerDashboard() {
                     : "0%";
                 return (
                   <div
-                    className="absolute top-3.5 left-8 h-1 bg-blue-600 rounded-full transition-all duration-500"
+                    className="absolute top-6 left-8 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 rounded-full -translate-y-1/2 transition-all duration-500 shadow-2xs"
                     style={{ width: `calc(${progressWidth} * (100% - 4rem) / 100)` }}
                   />
                 );
@@ -651,30 +699,51 @@ export default function CustomerDashboard() {
 
               <div className="grid grid-cols-5 relative z-10 text-center font-sans">
                 {[
-                  { label: "Requested", active: true },
-                  { label: "Assigned", active: ["assigned", "accepted", "on_the_way", "in_progress", "completed"].includes(primaryActive.status) },
-                  { label: "On the Way", active: ["on_the_way", "in_progress", "completed"].includes(primaryActive.status) },
-                  { label: "Working", active: ["in_progress", "completed"].includes(primaryActive.status) },
-                  { label: "Completed", active: primaryActive.status === "completed" },
-                ].map((step, idx) => (
-                  <div key={idx} className="flex flex-col items-center">
-                    <div
-                      className={`h-6 w-6 rounded-full flex items-center justify-center transition-all ${
-                        step.active
-                          ? "bg-white border-2 border-blue-600 ring-3 ring-blue-100 shadow-2xs"
-                          : "bg-white border-2 border-slate-200 text-slate-300"
-                      }`}
-                    >
-                      <span className={`h-2 w-2 rounded-full ${step.active ? "bg-blue-600" : "bg-transparent"}`} />
-                    </div>
-                    <span
-                      className={`text-xs mt-2 font-sans ${step.active ? "text-slate-900 font-semibold" : "text-slate-400 font-normal"
+                  { label: "Requested", statusKey: "pending" },
+                  { label: "Assigned", statusKey: "assigned" },
+                  { label: "On the Way", statusKey: "on_the_way" },
+                  { label: "Working", statusKey: "in_progress" },
+                  { label: "Completed", statusKey: "completed" },
+                ].map((step, idx) => {
+                  const statusOrder = ["pending", "assigned", "on_the_way", "in_progress", "completed"];
+                  const currentStatus = primaryActive.status === "accepted" ? "assigned" : primaryActive.status;
+                  const currentIdx = statusOrder.indexOf(currentStatus);
+                  const isCompleted = currentIdx > idx || currentStatus === "completed";
+                  const isCurrent = currentIdx === idx && currentStatus !== "completed";
+
+                  return (
+                    <div key={idx} className="flex flex-col items-center">
+                      <div
+                        className={`h-8 w-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                          isCompleted
+                            ? "bg-blue-600 text-white shadow-2xs"
+                            : isCurrent
+                            ? "bg-white border-2 border-blue-600 text-blue-600 ring-4 ring-blue-100 shadow-xs"
+                            : "bg-white border-2 border-slate-200 text-slate-300"
                         }`}
-                    >
-                      {step.label}
-                    </span>
-                  </div>
-                ))}
+                      >
+                        {isCompleted ? (
+                          <Check size={14} className="stroke-[2.8]" />
+                        ) : isCurrent ? (
+                          <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+                        ) : (
+                          <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+                        )}
+                      </div>
+                      <span
+                        className={`text-xs mt-2 font-sans transition-colors ${
+                          isCurrent
+                            ? "text-blue-700 font-bold"
+                            : isCompleted
+                            ? "text-slate-900 font-semibold"
+                            : "text-slate-400 font-normal"
+                        }`}
+                      >
+                        {step.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
