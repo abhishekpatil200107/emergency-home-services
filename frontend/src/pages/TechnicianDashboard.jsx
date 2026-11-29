@@ -32,6 +32,8 @@ import {
   Sparkles,
   Inbox,
   EyeOff,
+  Trash2,
+  RotateCcw,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import api from "../api/axios";
@@ -112,6 +114,20 @@ export default function TechnicianDashboard() {
     socket.on("job:assigned", (newJob) => {
       console.log("[Technician Console] Incoming emergency job dispatched!", newJob);
       setIncomingAlert(newJob);
+      loadDashboard();
+    });
+
+    socket.on("job:new_pool_request", (newReq) => {
+      console.log("[Technician Console] New pool request in your role:", newReq);
+      setNotice(`New ${newReq.serviceType?.replaceAll("_", " ")} emergency request booked nearby.`);
+      loadDashboard();
+    });
+
+    socket.on("request:new_pending", () => {
+      loadDashboard();
+    });
+
+    socket.on("request:pool:updated", () => {
       loadDashboard();
     });
 
@@ -241,7 +257,8 @@ export default function TechnicianDashboard() {
     }
   };
 
-  const handleIgnorePending = (jobId) => {
+  const handleDismissPending = async (jobId) => {
+    // Instantly remove from UI and local storage
     setIgnoredIds((prev) => {
       const next = [...new Set([...prev, jobId])];
       try {
@@ -249,7 +266,33 @@ export default function TechnicianDashboard() {
       } catch {}
       return next;
     });
-    setNotice("Request dismissed from your pending list.");
+    setPendingRequests((prev) => prev.filter((r) => r._id !== jobId));
+    setNotice("Request deleted from your pending list.");
+
+    // Sync to backend technician profile
+    try {
+      await api.patch(`/technicians/jobs/${jobId}/ignore`);
+    } catch (err) {
+      console.warn("Could not sync dismiss to backend:", err.message);
+    }
+  };
+
+  const handleIgnorePending = handleDismissPending;
+
+  const handleRestoreDismissed = async () => {
+    setIgnoredIds([]);
+    try {
+      localStorage.removeItem("technician_ignored_jobs");
+    } catch {}
+
+    try {
+      await api.post("/technicians/jobs/restore-dismissed");
+    } catch (err) {
+      console.warn("Could not restore on backend:", err.message);
+    }
+
+    setNotice("Dismissed requests restored to pending list.");
+    await loadDashboard();
   };
 
   const isOnline = technician?.availability === "available" || technician?.availability === "busy";
@@ -655,20 +698,17 @@ export default function TechnicianDashboard() {
                 {ignoredIds.length > 0 && (
                   <button
                     type="button"
-                    onClick={() => {
-                      setIgnoredIds([]);
-                      localStorage.removeItem("technician_ignored_jobs");
-                      setNotice("Dismissed requests restored to pending list.");
-                    }}
-                    className="text-xs text-blue-600 hover:text-blue-700 font-bold hover:underline py-1 px-2.5 rounded-xl bg-blue-50/70 border border-blue-200/60"
+                    onClick={handleRestoreDismissed}
+                    className="text-xs text-blue-600 hover:text-blue-700 font-bold hover:underline py-1.5 px-3 rounded-xl bg-blue-50/70 border border-blue-200/60 transition flex items-center gap-1.5"
                   >
-                    Restore Ignored ({ignoredIds.length})
+                    <RotateCcw size={13} />
+                    Restore Deleted ({ignoredIds.length})
                   </button>
                 )}
               </div>
 
               <p className="text-xs text-slate-500 leading-relaxed">
-                Emergency calls in your trade that timed out after the initial 45-second window or are awaiting assignment. You can accept them into your queue or ignore to remove them from view.
+                Incoming emergency calls in your trade role ({technician?.skills ? technician.skills.map((s) => s.replaceAll("_", " ")).join(", ") : "your specialty"}). You can accept to claim the call immediately or delete it from your list if you don't wish to take it.
               </p>
 
               {visiblePendingRequests.length === 0 ? (
@@ -676,9 +716,9 @@ export default function TechnicianDashboard() {
                   <div className="h-10 w-10 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                     <Inbox size={20} />
                   </div>
-                  <p className="text-xs font-bold text-slate-800">No pending requests right now</p>
+                  <p className="text-xs font-bold text-slate-800">No open requests right now</p>
                   <p className="text-[11px] text-slate-500 max-w-sm mx-auto leading-relaxed">
-                    When an emergency call isn't answered within 45 seconds or requires a specialist, it will appear here so you can accept it when ready or ignore it.
+                    When a customer books a request matching your trade role, it will appear here in real-time for you to accept or delete from your list.
                   </p>
                 </div>
               ) : (
@@ -746,12 +786,12 @@ export default function TechnicianDashboard() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleIgnorePending(req._id)}
+                          onClick={() => handleDismissPending(req._id)}
                           disabled={actionJobId === req._id}
-                          className="py-3.5 px-6 rounded-full bg-white hover:bg-slate-100 active:scale-95 text-slate-600 hover:text-slate-800 border border-slate-200 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
-                          title="Dismiss this call from your pending list"
+                          className="py-3.5 px-5 rounded-full bg-red-50 hover:bg-red-100 active:scale-95 text-red-700 hover:text-red-800 border border-red-200/80 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                          title="Delete / ignore this call from your list"
                         >
-                          <EyeOff size={15} /> Ignore
+                          <Trash2 size={15} className="text-red-600" /> Delete from List
                         </button>
                         <Link
                           to={`/request/${req._id}`}

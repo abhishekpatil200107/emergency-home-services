@@ -17,6 +17,8 @@ import {
   getMyAssignedJobs,
   getPendingRequests,
   claimPendingJob,
+  dismissPendingJob,
+  restoreDismissedJobs,
   acceptJob,
   declineJob,
   startTripJob,
@@ -81,6 +83,27 @@ router.patch(
   authorize("technician"),
   requireApprovedTechnician,
   claimPendingJob
+);
+
+router.patch(
+  "/jobs/:id/ignore",
+  authorize("technician"),
+  requireApprovedTechnician,
+  dismissPendingJob
+);
+
+router.delete(
+  "/jobs/:id/dismiss",
+  authorize("technician"),
+  requireApprovedTechnician,
+  dismissPendingJob
+);
+
+router.post(
+  "/jobs/restore-dismissed",
+  authorize("technician"),
+  requireApprovedTechnician,
+  restoreDismissedJobs
 );
 
 router.patch(

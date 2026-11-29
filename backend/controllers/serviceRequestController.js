@@ -195,7 +195,12 @@ export const createServiceRequest = async (req, res) => {
         );
       }
 
-      // 3. Notify admin live monitoring panel
+      // 3. Notify ALL technicians with matching trade role immediately
+      io.to(`role:${serviceType}`).emit("job:new_pool_request", responseRequest);
+      io.to("technicians_room").emit("request:new_pending", responseRequest);
+      io.emit("request:pool:updated", responseRequest);
+
+      // 4. Notify admin live monitoring panel
       io.to("admin_room").emit("admin:request:new", responseRequest);
     }
 

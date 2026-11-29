@@ -234,13 +234,19 @@ io.on("connection", async (socket) => {
   // Join personal user room
   socket.join(`user:${userId}`);
 
-  // If technician, join technician room
+  // If technician, join technician room and trade role rooms
   if (socket.user.role === "technician") {
     try {
       const technician = await Technician.findOne({ user: socket.user._id });
       if (technician) {
         socket.join(`technician:${technician._id.toString()}`);
-        console.log(`[Socket] Technician joined room: technician:${technician._id}`);
+        socket.join("technicians_room");
+        if (Array.isArray(technician.skills)) {
+          technician.skills.forEach((skill) => {
+            socket.join(`role:${skill}`);
+          });
+        }
+        console.log(`[Socket] Technician joined rooms: technician:${technician._id}, role:[${(technician.skills || []).join(", ")}]`);
       }
     } catch (err) {
       console.error("[Socket] Error finding technician:", err.message);

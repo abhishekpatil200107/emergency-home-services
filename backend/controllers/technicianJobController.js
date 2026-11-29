@@ -551,15 +551,19 @@ export const getPendingRequests = async (req, res) => {
       });
     }
 
+    const ignored = Array.isArray(technician.ignoredRequests)
+      ? technician.ignoredRequests
+      : [];
+
+    // Query all requests matching the technician's trade skills
+    // that are open, pending, or assigned (waiting for response)
+    // but not currently assigned to this technician (which appear in their active jobs)
+    // and not in their ignored/deleted list
     const pendingRequests = await ServiceRequest.find({
       serviceType: { $in: technician.skills },
-      $or: [
-        { status: { $in: ["pending", "unassigned", "reassigning"] } },
-        {
-          status: "assigned",
-          acceptanceDeadline: { $lte: new Date() },
-        },
-      ],
+      status: { $in: ["pending", "unassigned", "reassigning", "assigned"] },
+      assignedTechnician: { $ne: technician._id },
+      _id: { $nin: ignored },
     })
       .populate("customer", "name email phone address")
       .sort({ createdAt: -1 })
@@ -569,12 +573,78 @@ export const getPendingRequests = async (req, res) => {
       success: true,
       count: pendingRequests.length,
       data: pendingRequests,
+      ignoredCount: ignored.length,
     });
   } catch (error) {
     console.error("Get pending requests error:", error);
     return res.status(500).json({
       success: false,
       message: "Unable to fetch pending requests.",
+    });
+  }
+};
+
+// Dismiss / Delete a request from this technician's list
+export const dismissPendingJob = async (req, res) => {
+  try {
+    const technician = await Technician.findOne({
+      user: req.user._id,
+    });
+
+    if (!technician) {
+      return res.status(404).json({
+        success: false,
+        message: "Technician profile not found.",
+      });
+    }
+
+    const jobId = req.params.id;
+
+    await Technician.findByIdAndUpdate(technician._id, {
+      $addToSet: { ignoredRequests: jobId },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Request deleted from your list.",
+      jobId,
+    });
+  } catch (error) {
+    console.error("Dismiss pending job error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to delete request from list.",
+    });
+  }
+};
+
+// Restore all dismissed requests for this technician
+export const restoreDismissedJobs = async (req, res) => {
+  try {
+    const technician = await Technician.findOne({
+      user: req.user._id,
+    });
+
+    if (!technician) {
+      return res.status(404).json({
+        success: false,
+        message: "Technician profile not found.",
+      });
+    }
+
+    await Technician.findByIdAndUpdate(technician._id, {
+      $set: { ignoredRequests: [] },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Dismissed requests restored to pending list.",
+    });
+  } catch (error) {
+    console.error("Restore dismissed jobs error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to restore dismissed requests.",
     });
   }
 };
@@ -672,6 +742,7 @@ export const claimPendingJob = async (req, res) => {
       activeJob: job._id,
       availability: "busy",
       $inc: { totalJobs: 1 },
+      $pull: { ignoredRequests: job._id },
     });
 
     await logSystemEvent({

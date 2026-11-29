@@ -173,6 +173,8 @@ async function processOneExpiredAssignment(candidate, io) {
             { requestId: unassignedRequest._id }
           );
         }
+        io.to(`role:${unassignedRequest.serviceType}`).emit("job:new_pool_request", unassignedRequest);
+        io.to("technicians_room").emit("request:pool:updated", unassignedRequest);
         io.to("admin_room").emit("admin:request:updated", unassignedRequest);
       }
 

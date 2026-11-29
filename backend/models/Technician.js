@@ -107,6 +107,13 @@ const technicianSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    ignoredRequests: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "ServiceRequest",
+      },
+    ],
   },
   {
     timestamps: true,
