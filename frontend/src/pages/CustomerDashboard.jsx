@@ -387,7 +387,7 @@ export default function CustomerDashboard() {
       {/* ========================================================================= */}
       <div className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-2 sm:p-3">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-          {/* Card 1: Active In-Flight SOS / Faster Response */}
+          {/* Card 1: Active Requests / Faster Response */}
           <button
             type="button"
             onClick={() => scrollToSection("active-mission", "active")}
@@ -396,7 +396,7 @@ export default function CustomerDashboard() {
                 ? "bg-emerald-50/70 border-emerald-300 ring-2 ring-emerald-500/15 shadow-xs"
                 : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200/80"
             }`}
-            title="Click to view live dispatches"
+            title="Click to view active requests"
           >
             <div className="flex items-center justify-center gap-1.5">
               <span className="text-2xl sm:text-3xl font-bold text-emerald-600 font-sans tracking-tight">
@@ -409,7 +409,7 @@ export default function CustomerDashboard() {
               )}
             </div>
             <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">
-              {activeRequests.length > 0 ? "Active In-Flight" : "Faster Response"}
+              {activeRequests.length > 0 ? "Active Requests" : "Faster Response"}
             </p>
             <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">
               {activeRequests.length > 0 ? "Live technician tracking" : "Quick arrival at your door"}
@@ -486,7 +486,7 @@ export default function CustomerDashboard() {
           <span className="text-xs font-semibold text-slate-500 px-1 font-sans">View Filter:</span>
           {[
             { id: "all", label: "All Data", count: requests.length },
-            { id: "active", label: "Active In-Flight", count: activeRequests.length },
+            { id: "active", label: "Active Requests", count: activeRequests.length },
             { id: "trades", label: "Emergency Trades", count: services.length },
             { id: "completed", label: "Resolved Archive", count: completedRequests.length },
           ].map((tab) => (
@@ -527,7 +527,7 @@ export default function CustomerDashboard() {
       </div>
 
       {/* ========================================================================= */}
-      {/* 3. ACTIVE IN-FLIGHT MISSION STATUS (STREAMLINED CONSOLE)                  */}
+      {/* 3. ACTIVE SERVICE REQUEST TRACKER (STREAMLINED CONSOLE)                   */}
       {/* ========================================================================= */}
       {primaryActive ? (
         <div id="active-mission" className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-5 relative overflow-hidden font-sans">
