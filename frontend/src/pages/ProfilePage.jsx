@@ -173,24 +173,22 @@ export default function ProfilePage() {
       {/* ========================================================================= */}
       <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-2xs relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-5 font-sans">
         <div
-          className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${
-            isAdmin
+          className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${isAdmin
               ? "from-violet-600 via-purple-600 to-indigo-600"
               : isTechnician
-              ? "from-emerald-500 via-teal-600 to-blue-600"
-              : "from-blue-600 via-indigo-600 to-sky-500"
-          }`}
+                ? "from-emerald-500 via-teal-600 to-blue-600"
+                : "from-blue-600 via-indigo-600 to-sky-500"
+            }`}
         />
 
         <div className="flex items-center gap-4">
           <div
-            className={`h-14 w-14 rounded-xl text-white font-bold text-xl flex items-center justify-center shadow-xs shrink-0 ${
-              isAdmin
+            className={`h-14 w-14 rounded-xl text-white font-bold text-xl flex items-center justify-center shadow-xs shrink-0 ${isAdmin
                 ? "bg-purple-600 shadow-purple-500/25"
                 : isTechnician
-                ? "bg-emerald-600 shadow-teal-500/25"
-                : "bg-blue-600 shadow-blue-500/25"
-            }`}
+                  ? "bg-emerald-600 shadow-teal-500/25"
+                  : "bg-blue-600 shadow-blue-500/25"
+              }`}
           >
             {profile?.name?.charAt(0) || "U"}
           </div>
@@ -255,13 +253,12 @@ export default function ProfilePage() {
             <div className="h-7 w-px bg-slate-200" />
             <div className="text-center">
               <p className="text-[11px] text-slate-500 font-semibold font-sans">Availability</p>
-              <span className={`inline-block mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-md font-sans ${
-                profile.availability === "available"
+              <span className={`inline-block mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-md font-sans ${profile.availability === "available"
                   ? "bg-emerald-100 text-emerald-800"
                   : profile.availability === "busy"
-                  ? "bg-amber-100 text-amber-800"
-                  : "bg-slate-100 text-slate-700"
-              }`}>
+                    ? "bg-amber-100 text-amber-800"
+                    : "bg-slate-100 text-slate-700"
+                }`}>
                 {profile.availability === "available" ? "Online" : profile.availability === "busy" ? "On Job" : "Offline"}
               </span>
             </div>
@@ -289,11 +286,10 @@ export default function ProfilePage() {
         <button
           type="button"
           onClick={() => setActiveTab("details")}
-          className={`px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
-            activeTab === "details"
+          className={`px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === "details"
               ? "bg-white text-slate-900 shadow-2xs font-bold"
               : "text-slate-600 hover:text-slate-950 font-medium"
-          }`}
+            }`}
         >
           <User size={14} className={activeTab === "details" ? "text-blue-600" : "text-slate-400"} />
           <span>{isAdmin ? "Root Identity" : isTechnician ? "Specialist Profile" : "Personal Details"}</span>
@@ -302,11 +298,10 @@ export default function ProfilePage() {
         <button
           type="button"
           onClick={() => setActiveTab("security")}
-          className={`px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
-            activeTab === "security"
+          className={`px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === "security"
               ? "bg-white text-slate-900 shadow-2xs font-bold"
               : "text-slate-600 hover:text-slate-950 font-medium"
-          }`}
+            }`}
         >
           <Lock size={14} className={activeTab === "security" ? "text-amber-600" : "text-slate-400"} />
           <span>{isAdmin ? "Security Matrix" : "Password & Security"}</span>
@@ -315,11 +310,10 @@ export default function ProfilePage() {
         <button
           type="button"
           onClick={() => setActiveTab("clearance")}
-          className={`px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
-            activeTab === "clearance"
+          className={`px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${activeTab === "clearance"
               ? "bg-white text-slate-900 shadow-2xs font-bold"
               : "text-slate-600 hover:text-slate-950 font-medium"
-          }`}
+            }`}
         >
           <ShieldCheck size={14} className={activeTab === "clearance" ? "text-emerald-600" : "text-slate-400"} />
           <span>Platform Clearance & Policies</span>
@@ -342,16 +336,16 @@ export default function ProfilePage() {
                   {isAdmin
                     ? "Root Administrative Credentials Dossier"
                     : isTechnician
-                    ? "Field Technician Profile & Contact"
-                    : "Homeowner Personal Details & Location"}
+                      ? "Field Technician Profile & Contact"
+                      : "Homeowner Personal Details & Location"}
                 </span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">
                 {isAdmin
                   ? "System administrator identity attributes and platform clearance."
                   : isTechnician
-                  ? "Managed field identity used for emergency dispatches and customer communications."
-                  : "Used to automatically pin and dispatch emergency specialists to your home address."}
+                    ? "Managed field identity used for emergency dispatches and customer communications."
+                    : "Used to automatically pin and dispatch emergency specialists to your home address."}
               </p>
             </div>
 
@@ -503,11 +497,10 @@ export default function ProfilePage() {
                             type="button"
                             key={skill.value}
                             onClick={() => toggleSkill(skill.value)}
-                            className={`p-3 rounded-xl border text-xs font-semibold text-left transition flex items-center justify-between cursor-pointer ${
-                              isSelected
+                            className={`p-3 rounded-xl border text-xs font-semibold text-left transition flex items-center justify-between cursor-pointer ${isSelected
                                 ? "bg-emerald-50 border-emerald-500 text-emerald-950 shadow-xs"
                                 : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                            }`}
+                              }`}
                           >
                             <div className="flex items-center gap-2">
                               <SkillIcon size={15} className={isSelected ? "text-emerald-600" : "text-slate-400"} />
@@ -525,11 +518,10 @@ export default function ProfilePage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className={`py-2.5 px-6 rounded-xl text-white font-semibold text-xs sm:text-sm shadow-xs transition active:scale-95 disabled:opacity-50 cursor-pointer flex items-center gap-2 font-sans ${
-                      isTechnician
+                    className={`py-2.5 px-6 rounded-xl text-white font-semibold text-xs sm:text-sm shadow-xs transition active:scale-95 disabled:opacity-50 cursor-pointer flex items-center gap-2 font-sans ${isTechnician
                         ? "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-500/15"
                         : "bg-blue-600 hover:bg-blue-700 shadow-blue-500/15"
-                    }`}
+                      }`}
                   >
                     <Save size={15} />
                     <span>{saving ? "Saving Changes..." : isTechnician ? "Save Profile" : "Save Details"}</span>
@@ -701,8 +693,8 @@ export default function ProfilePage() {
                   {isAdmin
                     ? "Administrator Security Protocols & Governance"
                     : isTechnician
-                    ? "Technician Field Clearance & Performance SLA"
-                    : "Homeowner Protection & Emergency SLAs"}
+                      ? "Technician Field Clearance & Performance SLA"
+                      : "Homeowner Protection & Emergency SLAs"}
                 </span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">
