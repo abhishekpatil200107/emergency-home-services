@@ -435,56 +435,51 @@ export default function TechnicianDashboard() {
         </div>
       </div>
 
-      {/* 2. Four Metric Quick-Tiles */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 font-sans">
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-slate-500 font-sans">Active Jobs</p>
-            <p className="text-2xl font-bold text-slate-900 font-sans mt-0.5">{activeJobs.length}</p>
-            <p className="text-[11px] text-slate-400 font-medium">In progress & assigned</p>
+      {/* 2. Unified Metric Operations Ribbon (Single Connected Bar replacing separate cards) */}
+      <div className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-4 sm:p-5 font-sans">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+          <div className="flex items-center gap-3.5 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
+            <div className="h-11 w-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-2xs">
+              <BriefcaseBusiness size={20} />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-slate-900 font-sans leading-none">{activeJobs.length}</p>
+              <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Active Dispatches</p>
+              <p className="text-[10px] text-slate-400 font-medium">In progress & assigned</p>
+            </div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <BriefcaseBusiness size={18} />
-          </div>
-        </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-slate-500 font-sans">Pending Calls</p>
-            <p className="text-2xl font-bold text-amber-600 font-sans mt-0.5">
-              {visiblePendingRequests.length}
-            </p>
-            <p className="text-[11px] text-amber-700/80 font-medium">Open & pool requests</p>
+          <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+            <div className="h-11 w-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 shadow-2xs">
+              <Inbox size={20} />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-amber-600 font-sans leading-none">{visiblePendingRequests.length}</p>
+              <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Pending Calls</p>
+              <p className="text-[10px] text-amber-700/80 font-medium">Open & pool requests</p>
+            </div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-            <Inbox size={18} />
-          </div>
-        </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-slate-500 font-sans">Completed</p>
-            <p className="text-2xl font-bold text-emerald-600 font-sans mt-0.5">
-              {technician?.completedJobs || completedJobsList.length}
-            </p>
-            <p className="text-[11px] text-emerald-700/80 font-medium">Successfully finished</p>
+          <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+            <div className="h-11 w-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 shadow-2xs">
+              <CheckCircle2 size={20} />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-emerald-600 font-sans leading-none">{technician?.completedJobs || completedJobsList.length}</p>
+              <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Completed Services</p>
+              <p className="text-[10px] text-emerald-700/80 font-medium">Successfully resolved</p>
+            </div>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <CheckCircle2 size={18} />
-          </div>
-        </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium text-slate-500 font-sans">Rating</p>
-            <p className="text-2xl font-bold text-amber-500 font-sans mt-0.5 flex items-center gap-1">
-              <Star size={18} className="fill-amber-400 text-amber-400" />
-              {technician?.averageRating || "5.0"}
-            </p>
-            <p className="text-[11px] text-slate-400 font-medium">Customer verified</p>
-          </div>
-          <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
-            <Sparkles size={18} />
+          <div className="flex items-center gap-3.5 sm:px-3 pt-3 sm:pt-0 hover:-translate-y-0.5 transition-transform duration-200">
+            <div className="h-11 w-11 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0 shadow-2xs">
+              <Star size={20} className="fill-amber-400 text-amber-400" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-amber-500 font-sans leading-none">{technician?.averageRating || "5.0"}</p>
+              <p className="text-xs font-semibold text-slate-700 font-sans mt-1">Verified CSAT</p>
+              <p className="text-[10px] text-slate-400 font-medium">Customer rating</p>
+            </div>
           </div>
         </div>
       </div>
@@ -493,29 +488,37 @@ export default function TechnicianDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Active Jobs & Assignments (Left 2 cols) */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs font-sans">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 font-sans">
-                  <BriefcaseBusiness size={17} className="text-blue-600" />
-                  <span>Active Jobs ({activeJobs.length})</span>
-                </h2>
+            {/* Unified Operations Dispatch Ledger (replaces separate cards) */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden font-sans">
+              <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <BriefcaseBusiness size={16} />
+                  </div>
+                  <div>
+                    <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 font-sans">
+                      <span>Active Dispatches</span>
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">
+                        {activeJobs.length} Live
+                      </span>
+                    </h2>
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={loadDashboard}
-                  className="text-xs text-blue-600 font-semibold hover:underline flex items-center gap-1 font-sans cursor-pointer"
+                  className="text-xs text-blue-600 font-semibold hover:underline flex items-center gap-1 font-sans cursor-pointer p-1.5 rounded-lg hover:bg-white transition"
                 >
                   <RefreshCw size={12} /> <span>Refresh</span>
                 </button>
               </div>
 
               {activeJobs.length === 0 ? (
-                <div className="py-12 text-center space-y-2">
-                  <div className="h-12 w-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                <div className="py-12 text-center space-y-2 p-6">
+                  <div className="h-12 w-12 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                     <Clock size={24} />
                   </div>
-                  <p className="text-sm font-bold text-slate-800">
-                    No active jobs assigned
-                  </p>
+                  <p className="text-sm font-bold text-slate-800">No active jobs assigned</p>
                   <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
                     {isOnline
                       ? "You are Online. Nearby customer requests will appear here automatically."
@@ -523,102 +526,97 @@ export default function TechnicianDashboard() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="divide-y divide-slate-100">
                   {activeJobs.map((job) => {
                     const remaining = secondsRemaining[job._id];
 
                     return (
                       <div
                         key={job._id}
-                        className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 space-y-4 relative overflow-hidden"
+                        className="p-5 sm:p-6 hover:bg-slate-50/50 transition-colors space-y-3.5 relative"
                       >
-                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                          <div className="flex items-center gap-2">
-                            <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase bg-blue-600 text-white shadow-xs tracking-wider">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase bg-blue-50 text-blue-800 border border-blue-200">
                               {job.serviceType?.replaceAll("_", " ")}
                             </span>
-                            <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-50 text-blue-800 border border-blue-200">
+                            <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold uppercase bg-slate-100 text-slate-700">
                               Status: {job.status?.replaceAll("_", " ")}
                             </span>
                           </div>
 
                           {job.status === "assigned" && (
-                            <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
-                              <Clock size={14} className="text-amber-600" /> Accept within:{" "}
-                              <span className="text-sm font-black text-amber-700">
+                            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
+                              <Clock size={13} className="text-amber-600" /> Accept within:{" "}
+                              <span className="font-extrabold text-amber-700">
                                 {remaining !== undefined ? `${remaining}s` : "45s"}
                               </span>
                             </div>
                           )}
                         </div>
 
-                        {/* Customer & Issue Details */}
-                        <div className="space-y-1">
-                          <h3 className="font-black text-slate-900 text-base font-display">
+                        {/* Description */}
+                        <div>
+                          <h3 className="font-bold text-slate-900 text-base font-sans">
                             {job.description}
                           </h3>
-                          <p className="text-xs text-slate-600 flex items-center gap-1.5 font-medium">
-                            <MapPin size={14} className="text-blue-600 shrink-0" />
-                            {job.address}
-                          </p>
                         </div>
 
-                        {job.customer && (
-                          <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                              <p className="text-xs font-bold text-slate-800">
-                                Customer: {job.customer.name}
-                              </p>
-                              <p className="text-[11px] text-slate-500">
-                                Contact: {job.customer.phone || job.customer.email || "No phone provided"}
-                              </p>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              {job.address && (
-                                <a
-                                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(job.address)}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold shadow-2xs hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
-                                  title="Open in Google Maps"
-                                >
-                                  <Navigation size={13} className="text-blue-600" />
-                                  <span>Open Map</span>
-                                </a>
-                              )}
-                              {job.customer.phone && (
-                                <a
-                                  href={`tel:${job.customer.phone}`}
-                                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-black shadow-md shadow-blue-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5"
-                                >
-                                  <Phone size={13} /> Call
-                                </a>
-                              )}
-                            </div>
+                        {/* Connected Inline Location & Customer Bar */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 text-xs py-2.5 px-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                          <div className="flex items-center gap-1.5 text-slate-700 font-medium min-w-0">
+                            <MapPin size={14} className="text-blue-600 shrink-0" />
+                            <span className="truncate">{job.address}</span>
                           </div>
-                        )}
 
-                        {/* Progressive Workflow Controller */}
-                        <div className="flex flex-wrap gap-2.5 pt-1 font-sans">
+                          <div className="flex items-center gap-3 shrink-0">
+                            {job.customer && (
+                              <span className="text-slate-600 font-medium">
+                                Customer: <span className="text-slate-900 font-bold">{job.customer.name}</span>
+                              </span>
+                            )}
+                            {job.address && (
+                              <a
+                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(job.address)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold transition flex items-center gap-1 shadow-2xs"
+                              >
+                                <Navigation size={12} className="text-blue-600" />
+                                <span>Directions</span>
+                              </a>
+                            )}
+                            {job.customer?.phone && (
+                              <a
+                                href={`tel:${job.customer.phone}`}
+                                className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition flex items-center gap-1 shadow-2xs"
+                              >
+                                <Phone size={12} />
+                                <span>Call</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Progressive Workflow Actions Toolbar */}
+                        <div className="flex flex-wrap gap-2 pt-1 font-sans">
                           {job.status === "assigned" && (
-                            <div className="flex flex-wrap items-center gap-2.5 w-full">
+                            <div className="flex flex-wrap items-center gap-2 w-full">
                               <button
                                 type="button"
                                 onClick={() => handleJobAction(job._id, "accept")}
                                 disabled={actionJobId === job._id}
-                                className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
+                                className="flex-1 py-2 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                               >
-                                <Check size={15} /> <span>Accept Emergency Dispatch</span>
+                                <Check size={14} /> <span>Accept Emergency Dispatch</span>
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleJobAction(job._id, "decline")}
                                 disabled={actionJobId === job._id}
-                                className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs transition flex items-center justify-center gap-1.5 active:scale-95 shadow-2xs cursor-pointer font-sans"
-                                title="Pass or decline dispatch"
+                                className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs transition flex items-center justify-center gap-1.5 active:scale-95 shadow-2xs cursor-pointer font-sans"
                               >
-                                <X size={14} /> <span>Decline</span>
+                                <X size={13} /> <span>Decline</span>
                               </button>
                             </div>
                           )}
@@ -628,7 +626,7 @@ export default function TechnicianDashboard() {
                               type="button"
                               onClick={() => handleJobAction(job._id, "start-trip")}
                               disabled={actionJobId === job._id}
-                              className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
+                              className="flex-1 py-2 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                             >
                               <Navigation size={14} /> <span>Start Trip / En Route</span>
                             </button>
@@ -639,7 +637,7 @@ export default function TechnicianDashboard() {
                               type="button"
                               onClick={() => handleJobAction(job._id, "start")}
                               disabled={actionJobId === job._id}
-                              className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
+                              className="flex-1 py-2 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                             >
                               <Play size={14} /> <span>Arrived On-Site & Begin Work</span>
                             </button>
@@ -650,15 +648,15 @@ export default function TechnicianDashboard() {
                               type="button"
                               onClick={() => handleJobAction(job._id, "complete")}
                               disabled={actionJobId === job._id}
-                              className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
+                              className="flex-1 py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer font-sans"
                             >
-                              <CheckCircle2 size={15} /> <span>Confirm Issue Resolved</span>
+                              <CheckCircle2 size={14} /> <span>Confirm Issue Resolved</span>
                             </button>
                           )}
 
                           <Link
                             to={`/request/${job._id}`}
-                            className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-900 text-slate-800 hover:text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 cursor-pointer font-sans"
+                            className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-900 text-slate-800 hover:text-white font-semibold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 cursor-pointer font-sans"
                           >
                             <Radio size={13} className="text-blue-600 group-hover:text-white" />
                             <span>Live Map</span>
@@ -671,24 +669,22 @@ export default function TechnicianDashboard() {
               )}
             </div>
 
-            {/* Pending Requests & Open Dispatches (Calls not accepted within 45s or queued) */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4 font-sans">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                    <Inbox size={18} />
+            {/* Pending Requests & Open Dispatches Pool (replaces separate cards) */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden font-sans">
+              <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-8 w-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <Inbox size={16} />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-900 font-sans">
-                        Pending Requests Pool
-                      </span>
+                    <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 font-sans">
+                      <span>Pending Requests Pool</span>
                       {visiblePendingRequests.length > 0 && (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500 text-white shadow-2xs font-sans">
-                          {visiblePendingRequests.length} available
+                        <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500 text-white shadow-2xs">
+                          {visiblePendingRequests.length} Available
                         </span>
                       )}
-                    </div>
+                    </h2>
                   </div>
                 </div>
 
@@ -696,103 +692,89 @@ export default function TechnicianDashboard() {
                   <button
                     type="button"
                     onClick={handleRestoreDismissed}
-                    className="text-xs text-blue-600 hover:text-blue-700 font-semibold hover:underline py-1 px-2.5 rounded-lg bg-blue-50/70 border border-blue-200/60 transition flex items-center gap-1 cursor-pointer font-sans"
+                    className="text-xs text-blue-600 hover:text-blue-700 font-semibold hover:underline py-1 px-2.5 rounded-lg bg-white border border-slate-200 shadow-2xs transition flex items-center gap-1 cursor-pointer font-sans"
                   >
                     <RotateCcw size={12} />
-                    <span>Restore Deleted ({ignoredIds.length})</span>
+                    <span>Restore Dismissed ({ignoredIds.length})</span>
                   </button>
                 )}
               </div>
 
-              <p className="text-xs text-slate-500 leading-relaxed font-sans">
-                Incoming emergency calls in your trade role ({technician?.skills ? technician.skills.map((s) => s.replaceAll("_", " ")).join(", ") : "your specialty"}). You can accept to claim the call immediately or delete it from your list if you don't wish to take it.
-              </p>
-
               {visiblePendingRequests.length === 0 ? (
-                <div className="py-10 text-center space-y-2 border border-dashed border-slate-200 rounded-2xl bg-slate-50/60">
+                <div className="py-10 text-center space-y-2 p-6">
                   <div className="h-10 w-10 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                     <Inbox size={20} />
                   </div>
                   <p className="text-xs font-bold text-slate-800">No open requests right now</p>
                   <p className="text-[11px] text-slate-500 max-w-sm mx-auto leading-relaxed">
-                    When a customer books a request matching your trade role, it will appear here in real-time for you to accept or delete from your list.
+                    When a customer books a request matching your trade role, it will appear here in real-time for you to accept or dismiss.
                   </p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="divide-y divide-slate-100">
                   {visiblePendingRequests.map((req) => (
                     <div
                       key={req._id}
-                      className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg transition-all duration-300 space-y-4 relative overflow-hidden"
+                      className="p-4 sm:p-5 hover:bg-slate-50/50 transition-colors flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                     >
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400" />
-                      
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="space-y-1.5 flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase bg-amber-500 text-white shadow-xs tracking-wider">
+                          <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-bold uppercase bg-amber-50 text-amber-900 border border-amber-200">
                             {req.serviceType?.replaceAll("_", " ")}
                           </span>
-                          <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-amber-50 text-amber-900 border border-amber-200">
-                            PENDING CALL
-                          </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-slate-100 text-slate-700">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-slate-100 text-slate-700">
                             {req.urgency || "Emergency"}
                           </span>
+                          <span className="text-[11px] text-slate-400 font-medium">
+                            Received {new Date(req.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                          </span>
                         </div>
-                        <span className="text-[11px] text-slate-400 font-medium">
-                          Received {new Date(req.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                        </span>
-                      </div>
 
-                      <div className="space-y-1">
-                        <h4 className="font-bold text-slate-900 text-base font-display">
+                        <h4 className="font-bold text-slate-900 text-sm font-sans truncate">
                           {req.description}
                         </h4>
-                        <p className="text-xs text-slate-600 flex items-center gap-1.5 font-medium">
-                          <MapPin size={14} className="text-amber-600 shrink-0" />
-                          {req.address}
-                        </p>
-                      </div>
 
-                      {req.customer && (
-                        <div className="p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200/90 flex flex-wrap items-center justify-between gap-3 text-xs">
-                          <div>
-                            <p className="font-bold text-slate-800">
-                              Customer: {req.customer.name}
-                            </p>
-                            <p className="text-[11px] text-slate-500">
-                              Contact: {req.customer.phone || req.customer.email || "No phone provided"}
-                            </p>
-                          </div>
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                          <span className="flex items-center gap-1 font-medium">
+                            <MapPin size={13} className="text-amber-600 shrink-0" />
+                            {req.address}
+                          </span>
+                          {req.customer && (
+                            <span className="text-slate-600">
+                              Customer: <span className="text-slate-800 font-semibold">{req.customer.name}</span>
+                            </span>
+                          )}
                           {req.distanceKm && (
-                            <span className="px-3 py-1 rounded-xl bg-white border border-slate-200 text-[11px] font-bold text-slate-700">
-                              ~{req.distanceKm} km away (ETA ~{req.estimatedArrivalMinutes || 15} mins)
+                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-bold text-slate-700">
+                              ~{req.distanceKm} km (ETA ~{req.estimatedArrivalMinutes || 15}m)
                             </span>
                           )}
                         </div>
-                      )}
+                      </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5 pt-1 font-sans">
+                      <div className="flex items-center gap-2 shrink-0 w-full md:w-auto pt-1 md:pt-0">
                         <button
                           type="button"
                           onClick={() => handleClaimPending(req._id)}
                           disabled={actionJobId === req._id}
-                          className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer font-sans"
+                          className="flex-1 md:flex-none py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer font-sans active:scale-95"
                         >
-                          <Check size={14} /> <span>Accept Call Now</span>
+                          <Check size={14} />
+                          <span>Accept Call</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDismissPending(req._id)}
                           disabled={actionJobId === req._id}
-                          className="py-2.5 px-3.5 rounded-xl bg-white hover:bg-rose-50 active:scale-95 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer font-sans"
-                          title="Delete / ignore this call from your list"
+                          className="py-2 px-3 rounded-xl border border-slate-200 hover:border-red-200 bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 text-xs font-semibold transition flex items-center justify-center gap-1 shadow-2xs cursor-pointer font-sans active:scale-95"
+                          title="Dismiss from list"
                         >
-                          <Trash2 size={13} className="text-slate-400" /> <span>Delete from List</span>
+                          <Trash2 size={13} />
+                          <span className="hidden sm:inline">Dismiss</span>
                         </button>
                         <Link
                           to={`/request/${req._id}`}
-                          className="py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-900 text-slate-800 hover:text-white font-semibold text-xs transition shadow-2xs font-sans"
+                          className="py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-900 text-slate-800 hover:text-white font-semibold text-xs transition shadow-2xs font-sans"
                         >
                           Details
                         </Link>
