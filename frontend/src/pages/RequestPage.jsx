@@ -271,31 +271,29 @@ export default function RequestPage() {
         </div>
       )}
 
-      {/* 2. DUAL-COLUMN EMERGENCY COCKPIT */}
+      {/* 2. DUAL-COLUMN UNIFIED BOOKING CONSOLE */}
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ========================================================= */}
-        {/* LEFT COLUMN (7 COLS): Trade Selection, Priority & Dossier */}
+        {/* LEFT COLUMN (8 COLS): Unified Step-by-Step Console        */}
         {/* ========================================================= */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Step 1: Emergency Trade Cards */}
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
-
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-3">
-                <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+        <div className="lg:col-span-8 rounded-2xl bg-white border border-slate-200/90 shadow-2xs divide-y divide-slate-100 overflow-hidden font-sans">
+          {/* Section 1: Emergency Trade */}
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="h-6 w-6 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center border border-blue-200/60 font-sans">
                   1
                 </span>
-                <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
-                  Select Emergency Trade
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 font-sans tracking-tight">
+                  Select Emergency Service Category
                 </h2>
               </div>
-              <span className="text-[11px] font-mono font-black uppercase text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200/80 shadow-2xs">
-                ACTIVE: {activeService.label.toUpperCase()}
+              <span className="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200/60 font-sans">
+                {activeService.label}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {SERVICES.map((srv) => {
                 const Icon = srv.icon;
                 const isSelected = form.serviceType === srv.value;
@@ -304,49 +302,44 @@ export default function RequestPage() {
                   <div
                     key={srv.value}
                     onClick={() => setForm({ ...form, serviceType: srv.value })}
-                    className={`p-5 rounded-2xl border-2 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden group ${
+                    className={`p-3.5 rounded-xl border transition-all duration-200 cursor-pointer flex flex-col justify-between group ${
                       isSelected
-                        ? "bg-gradient-to-b from-blue-50/60 to-white border-blue-600 ring-4 ring-blue-500/15 shadow-lg shadow-blue-500/10 scale-[1.01]"
-                        : "bg-white hover:bg-slate-50/80 border-slate-200/90 hover:border-slate-300 hover:shadow-md"
+                        ? "bg-blue-50/70 border-blue-600 ring-2 ring-blue-500/15 shadow-xs"
+                        : "bg-white hover:bg-slate-50/80 border-slate-200 hover:border-slate-300"
                     }`}
                   >
-                    {isSelected && (
-                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
-                    )}
-
                     <div>
-                      <div className="flex items-center justify-between mb-3.5">
+                      <div className="flex items-center justify-between mb-2">
                         <div
-                          className={`h-11 w-11 rounded-2xl flex items-center justify-center transition-all duration-300 ${
+                          className={`h-9 w-9 rounded-xl flex items-center justify-center transition-all ${
                             isSelected
-                              ? "bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30 scale-105"
+                              ? "bg-blue-600 text-white shadow-xs"
                               : "bg-slate-100 text-slate-700 group-hover:bg-blue-50 group-hover:text-blue-600"
                           }`}
                         >
-                          <Icon size={20} className={isSelected ? "stroke-[2.5]" : ""} />
+                          <Icon size={18} />
                         </div>
-
-                        <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                        <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-md ${
                           isSelected
-                            ? "bg-blue-600 text-white border-blue-600 shadow-2xs font-mono"
-                            : "bg-slate-100 text-slate-600 border-slate-200 font-mono"
+                            ? "bg-blue-600 text-white font-sans"
+                            : "bg-slate-100 text-slate-600 font-sans"
                         }`}>
                           {srv.badge}
                         </span>
                       </div>
 
-                      <h3 className="font-black text-slate-950 text-base font-display mb-1.5 tracking-tight group-hover:text-blue-600 transition-colors">
+                      <h3 className="font-bold text-slate-900 text-sm font-sans mb-0.5 group-hover:text-blue-600 transition-colors">
                         {srv.label}
                       </h3>
-                      <p className="text-xs text-slate-500 leading-relaxed font-medium">{srv.desc}</p>
+                      <p className="text-xs text-slate-500 leading-relaxed font-normal">{srv.desc}</p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono">
-                      <span className="text-slate-600 font-bold flex items-center gap-1.5">
-                        <Clock size={13} className="text-blue-600" /> ETA {srv.eta}
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-sans">
+                      <span className="text-slate-500 font-medium flex items-center gap-1.5">
+                        <Clock size={12} className="text-blue-600" /> ETA {srv.eta}
                       </span>
-                      <span className={isSelected ? "text-blue-600 font-black flex items-center gap-1" : "text-slate-400 font-bold"}>
-                        {isSelected ? "✓ SELECTED" : "SELECT"}
+                      <span className={isSelected ? "text-blue-600 font-bold" : "text-slate-400 font-medium"}>
+                        {isSelected ? "Selected" : "Select"}
                       </span>
                     </div>
                   </div>
@@ -355,38 +348,38 @@ export default function RequestPage() {
             </div>
           </div>
 
-          {/* Step 2: Urgency Level */}
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
-            <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-              <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+          {/* Section 2: Priority Level */}
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <span className="h-6 w-6 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center border border-blue-200/60 font-sans">
                 2
               </span>
-              <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
-                Emergency Priority Level
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 font-sans tracking-tight">
+                Response Priority Level
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
                 { 
                   value: "emergency", 
                   label: "Critical Danger", 
                   badge: "Auto-deploy <10m", 
-                  selectedClass: "border-red-600 bg-gradient-to-b from-red-50 to-white text-red-950 ring-4 ring-red-500/15 shadow-md shadow-red-500/10",
+                  selectedClass: "border-red-600 bg-red-50/70 text-red-950 ring-2 ring-red-500/15 shadow-xs",
                   badgeClass: "bg-red-600 text-white"
                 },
                 { 
                   value: "high", 
                   label: "High Urgency", 
                   badge: "Within 30 mins", 
-                  selectedClass: "border-amber-500 bg-gradient-to-b from-amber-50 to-white text-amber-950 ring-4 ring-amber-500/15 shadow-md shadow-amber-500/10",
+                  selectedClass: "border-amber-500 bg-amber-50/70 text-amber-950 ring-2 ring-amber-500/15 shadow-xs",
                   badgeClass: "bg-amber-600 text-white"
                 },
                 { 
                   value: "normal", 
                   label: "Standard Repair", 
                   badge: "Same-day window", 
-                  selectedClass: "border-blue-600 bg-gradient-to-b from-blue-50 to-white text-blue-950 ring-4 ring-blue-500/15 shadow-md shadow-blue-500/10",
+                  selectedClass: "border-blue-600 bg-blue-50/70 text-blue-950 ring-2 ring-blue-500/15 shadow-xs",
                   badgeClass: "bg-blue-600 text-white"
                 },
               ].map((urg) => {
@@ -396,14 +389,14 @@ export default function RequestPage() {
                     type="button"
                     key={urg.value}
                     onClick={() => setForm({ ...form, urgency: urg.value })}
-                    className={`p-4 rounded-2xl border-2 text-center transition-all duration-200 cursor-pointer flex flex-col items-center justify-center ${
+                    className={`p-3 rounded-xl border text-center transition-all duration-200 cursor-pointer flex flex-col items-center justify-center ${
                       isSelected
-                        ? `${urg.selectedClass} font-black scale-[1.02]`
-                        : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 font-bold"
+                        ? `${urg.selectedClass} font-bold`
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 font-medium"
                     }`}
                   >
-                    <p className="text-xs sm:text-sm font-black font-display tracking-tight">{urg.label}</p>
-                    <span className={`inline-block text-[10px] font-mono font-bold mt-1.5 px-2.5 py-0.5 rounded-full ${
+                    <p className="text-xs sm:text-sm font-bold font-sans">{urg.label}</p>
+                    <span className={`inline-block text-[11px] font-semibold mt-1 px-2 py-0.5 rounded-md font-sans ${
                       isSelected ? urg.badgeClass : "bg-slate-100 text-slate-500"
                     }`}>
                       {urg.badge}
@@ -414,20 +407,20 @@ export default function RequestPage() {
             </div>
           </div>
 
-          {/* Step 3: Issue Description & Media */}
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
-            <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-              <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+          {/* Section 3: Describe Incident & Symptoms */}
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <span className="h-6 w-6 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center border border-blue-200/60 font-sans">
                 3
               </span>
-              <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
-                Describe Incident & Symptoms
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 font-sans tracking-tight">
+                Incident Description & Evidence
               </h2>
             </div>
 
             <div>
-              <label className="block text-[11px] font-black uppercase text-slate-700 mb-2">
-                Detailed Emergency Description
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5 font-sans">
+                Emergency Situation Description
               </label>
               <textarea
                 rows={3}
@@ -435,44 +428,44 @@ export default function RequestPage() {
                 value={form.description}
                 onChange={handleChange}
                 placeholder="e.g. Major water pipe burst under bathroom sink, water flowing rapidly into hallway..."
-                className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/70 border border-slate-300 text-slate-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition shadow-inner leading-relaxed"
+                className="w-full px-4 py-3 rounded-xl bg-slate-50/60 border border-slate-200 text-slate-900 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-3 focus:ring-blue-500/10 transition leading-relaxed font-sans placeholder:text-slate-400"
               />
             </div>
 
             {/* Image / Evidence Upload */}
             <div>
-              <label className="block text-[11px] font-black uppercase text-slate-700 mb-2 flex items-center gap-1.5">
-                <Camera size={15} className="text-blue-600" />
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5 font-sans">
+                <Camera size={14} className="text-blue-600" />
                 <span>Damage Photo / Visual Evidence (Optional)</span>
               </label>
 
               {imagePreview ? (
-                <div className="relative inline-block border-2 border-slate-200 rounded-2xl overflow-hidden p-1.5 bg-slate-50 shadow-md">
+                <div className="relative inline-block border border-slate-200 rounded-xl overflow-hidden p-1.5 bg-slate-50 shadow-xs">
                   <img
                     src={imagePreview}
                     alt="Damage Preview"
-                    className="h-36 w-56 object-cover rounded-xl"
+                    className="h-32 w-52 object-cover rounded-lg"
                   />
                   <button
                     type="button"
                     onClick={handleRemoveImage}
-                    className="absolute top-3.5 right-3.5 p-1.5 bg-slate-950/80 hover:bg-slate-950 text-white rounded-full shadow-lg transition hover:scale-110 active:scale-95 cursor-pointer"
+                    className="absolute top-3 right-3 p-1.5 bg-slate-950/80 hover:bg-slate-950 text-white rounded-full shadow-md transition hover:scale-105 active:scale-95 cursor-pointer"
                   >
-                    <X size={15} />
+                    <X size={14} />
                   </button>
                 </div>
               ) : (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50/30 transition-all duration-200 flex flex-col items-center justify-center group"
+                  className="border border-dashed border-slate-300 rounded-xl p-4 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50/20 transition-all duration-200 flex flex-col items-center justify-center group"
                 >
-                  <div className="h-12 w-12 rounded-2xl bg-slate-100 group-hover:bg-blue-50 text-slate-400 group-hover:text-blue-600 flex items-center justify-center mb-2 transition-all duration-200 group-hover:scale-110">
-                    <Upload size={22} className="stroke-[2.5]" />
+                  <div className="h-10 w-10 rounded-xl bg-slate-100 group-hover:bg-blue-50 text-slate-400 group-hover:text-blue-600 flex items-center justify-center mb-1.5 transition-all">
+                    <Upload size={18} />
                   </div>
-                  <p className="text-xs sm:text-sm font-black text-slate-800 font-display">
+                  <p className="text-xs font-semibold text-slate-800 font-sans">
                     {uploadingImage ? "Uploading damage proof..." : "Upload photo of damage / issue"}
                   </p>
-                  <p className="text-[11px] text-slate-400 font-mono mt-0.5">PNG, JPG, WEBP up to 5 MB</p>
+                  <p className="text-[11px] text-slate-400 font-sans mt-0.5">PNG, JPG, WEBP up to 5 MB</p>
                 </div>
               )}
 
@@ -485,30 +478,21 @@ export default function RequestPage() {
               />
             </div>
           </div>
-        </div>
 
-        {/* ========================================================= */}
-        {/* RIGHT COLUMN (5 COLS): Live GPS Pin & Instant Deploy Card */}
-        {/* ========================================================= */}
-        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
-
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-3">
-                <span className="h-7 w-7 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-black flex items-center justify-center shadow-md shadow-blue-500/25">
+          {/* Section 4: Service Address & Location */}
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="h-6 w-6 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center border border-blue-200/60 font-sans">
                   4
                 </span>
-                <h2 className="text-base sm:text-lg font-black text-slate-950 font-display tracking-tight">
-                  Location & GPS Pin
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 font-sans tracking-tight">
+                  Service Address & GPS Location
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-black uppercase text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 shadow-2xs">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                LIVE GPS
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/60 font-sans">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                Live GPS
               </span>
             </div>
 
@@ -517,16 +501,16 @@ export default function RequestPage() {
               type="button"
               onClick={getLocation}
               disabled={locating}
-              className="w-full py-3 px-4 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer font-sans"
+              className="w-full py-2.5 px-4 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100 text-blue-700 text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer font-sans"
             >
-              <Navigation size={15} className={locating ? "animate-spin text-blue-600" : "text-blue-600 stroke-[2.2]"} />
+              <Navigation size={14} className={locating ? "animate-spin text-blue-600" : "text-blue-600"} />
               <span>{locating ? "Detecting GPS location..." : "Use Current GPS Location"}</span>
             </button>
 
             {/* Address Input */}
-            <div className="space-y-1.5">
-              <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600">
-                STREET ADDRESS / FLAT / LANDMARK
+            <div className="space-y-1">
+              <label className="block text-xs font-semibold text-slate-700 font-sans">
+                Street Address / Flat / Landmark
               </label>
               <input
                 type="text"
@@ -535,15 +519,15 @@ export default function RequestPage() {
                 onChange={handleChange}
                 required
                 placeholder="e.g. Flat 302, Green Avenue, Main Boulevard, Pune"
-                className="w-full px-4 py-3.5 rounded-2xl bg-slate-50/70 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition shadow-inner"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50/60 border border-slate-200 text-xs sm:text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-3 focus:ring-blue-500/10 transition font-sans placeholder:text-slate-400"
               />
             </div>
 
             {/* Coordinates Lat / Lng */}
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <label className="block text-[10px] font-mono font-black uppercase tracking-wider text-slate-500 mb-1">
-                  LATITUDE
+                <label className="block text-[11px] font-medium text-slate-500 mb-1 font-sans">
+                  Latitude
                 </label>
                 <input
                   type="number"
@@ -552,12 +536,12 @@ export default function RequestPage() {
                   value={form.latitude}
                   onChange={handleChange}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 font-mono font-bold text-slate-800"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-slate-50 font-mono font-medium text-slate-800"
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-mono font-black uppercase tracking-wider text-slate-500 mb-1">
-                  LONGITUDE
+                <label className="block text-[11px] font-medium text-slate-500 mb-1 font-sans">
+                  Longitude
                 </label>
                 <input
                   type="number"
@@ -566,52 +550,76 @@ export default function RequestPage() {
                   value={form.longitude}
                   onChange={handleChange}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 font-mono font-bold text-slate-800"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs bg-slate-50 font-mono font-medium text-slate-800"
                 />
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* SLA Ticket Guarantee */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/30 border border-slate-200/90 space-y-2.5 text-xs">
-              <div className="flex items-center justify-between text-slate-600">
-                <span className="font-medium">Dispatch Match SLA</span>
-                <span className="font-mono font-black text-blue-700">&lt; 45 Seconds</span>
+        {/* ========================================================= */}
+        {/* RIGHT COLUMN (4 COLS): Sticky Live Dispatch Summary Dock  */}
+        {/* ========================================================= */}
+        <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-2xs space-y-4 font-sans">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 className="text-sm font-bold text-slate-900 font-sans">
+                Dispatch Summary Docket
+              </h3>
+              <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
+                Ready to Dispatch
+              </span>
+            </div>
+
+            {/* Live Service Breakdown */}
+            <div className="space-y-3 text-xs">
+              <div className="flex items-center justify-between py-1 border-b border-slate-50">
+                <span className="text-slate-500">Service Trade</span>
+                <span className="font-semibold text-slate-900">{activeService.label}</span>
               </div>
-              <div className="flex items-center justify-between text-slate-600">
-                <span className="font-medium">Specialist Proximity Arrival</span>
-                <span className="font-mono font-black text-emerald-700">{activeService.eta ? `${activeService.eta} Guaranteed` : "~8–10m Guaranteed"}</span>
+              <div className="flex items-center justify-between py-1 border-b border-slate-50">
+                <span className="text-slate-500">Priority Level</span>
+                <span className={`font-semibold capitalize ${
+                  form.urgency === "emergency" ? "text-red-600" : form.urgency === "high" ? "text-amber-600" : "text-blue-600"
+                }`}>
+                  {form.urgency}
+                </span>
               </div>
-              <div className="flex items-center justify-between text-slate-600">
-                <span className="font-medium">Quality & Safety Protocol</span>
-                <span className="font-bold text-slate-950">100% Certified Specialist</span>
+              <div className="flex items-center justify-between py-1 border-b border-slate-50">
+                <span className="text-slate-500">Dispatch Match SLA</span>
+                <span className="font-semibold text-blue-700">&lt; 45 Seconds</span>
+              </div>
+              <div className="flex items-center justify-between py-1 border-b border-slate-50">
+                <span className="text-slate-500">Arrival Guarantee</span>
+                <span className="font-semibold text-emerald-700">{activeService.eta ? `${activeService.eta} Guaranteed` : "~8–10m Guaranteed"}</span>
+              </div>
+              <div className="flex items-center justify-between py-1">
+                <span className="text-slate-500">Specialist Clearance</span>
+                <span className="font-semibold text-slate-900">100% Certified Fleet</span>
               </div>
             </div>
 
-            {/* Giant Submit Button */}
+            {/* Primary Action Button */}
             <button
               type="submit"
               disabled={loading || uploadingImage}
-              className="relative w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 hover:shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2.5 overflow-hidden group cursor-pointer disabled:opacity-50 font-sans"
+              className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-500/20 hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 font-sans"
             >
-              {/* Gloss sweep */}
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-
               {loading ? (
                 <>
-                  <LoaderCircle size={18} className="animate-spin text-white" />
+                  <LoaderCircle size={16} className="animate-spin text-white" />
                   <span>Matching Proximity Specialist...</span>
                 </>
               ) : (
                 <>
-                  <span className="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center text-white shrink-0">
-                    <Send size={13} className="stroke-[2.2]" />
-                  </span>
+                  <Send size={14} />
                   <span>Request Emergency Service Now</span>
                 </>
               )}
             </button>
-            <p className="text-[11px] text-slate-400 text-center font-medium">
-              Live map tracking starts as soon as a technician accepts your request.
+
+            <p className="text-[11px] text-slate-400 text-center font-medium leading-relaxed font-sans">
+              Live GPS radar tracking activates immediately upon technician dispatch acceptance.
             </p>
           </div>
         </div>

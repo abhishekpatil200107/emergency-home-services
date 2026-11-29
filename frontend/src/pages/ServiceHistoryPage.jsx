@@ -311,207 +311,336 @@ export default function ServiceHistoryPage() {
         </div>
       )}
 
-      {/* 2. Three Metric Quick-Tiles */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-cyan-500" />
-          <p className="text-xs font-semibold text-slate-500 font-sans">Total Lifetime Calls</p>
-          <p className="text-3xl sm:text-4xl font-bold text-slate-950 font-display mt-1.5 tracking-tight">{requests.length}</p>
+      {/* 2. Unified Metric Ribbon */}
+      <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs divide-y sm:divide-y-0 sm:divide-x divide-slate-100 grid grid-cols-1 sm:grid-cols-3 overflow-hidden">
+        <div className="p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500 font-sans">Total Lifetime Calls</p>
+            <p className="text-2xl sm:text-3xl font-bold text-slate-900 font-sans mt-0.5 tracking-tight">{requests.length}</p>
+          </div>
+          <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <History size={18} />
+          </div>
         </div>
 
-        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
-          <p className="text-xs font-semibold text-slate-500 font-sans">Resolved Repairs</p>
-          <p className="text-3xl sm:text-4xl font-bold text-emerald-600 font-display mt-1.5 tracking-tight">{completedCount}</p>
+        <div className="p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500 font-sans">Resolved Repairs</p>
+            <p className="text-2xl sm:text-3xl font-bold text-emerald-600 font-sans mt-0.5 tracking-tight">{completedCount}</p>
+          </div>
+          <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <CheckCircle2 size={18} />
+          </div>
         </div>
 
-        <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-600 to-purple-600" />
-          <p className="text-xs font-semibold text-slate-500 font-sans">Active Dispatches</p>
-          <p className="text-3xl sm:text-4xl font-bold text-indigo-600 font-display mt-1.5 tracking-tight">{activeCount}</p>
+        <div className="p-4 sm:p-5 flex items-center justify-between">
+          <div>
+            <p className="text-xs font-medium text-slate-500 font-sans">Active Dispatches</p>
+            <p className="text-2xl sm:text-3xl font-bold text-indigo-600 font-sans mt-0.5 tracking-tight">{activeCount}</p>
+          </div>
+          <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <Clock size={18} />
+          </div>
         </div>
       </div>
 
-      {/* 3. Filters & Search Control Desk */}
-      <div className="rounded-3xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
-        {/* Search Input */}
-        <div className="relative w-full md:w-80">
-          <Search
-            size={16}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-          <input
-            type="text"
-            placeholder="Search address, specialist, trade..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50/70 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition font-sans"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
-          {/* Status Filter Tabs */}
-          <div className="flex rounded-xl bg-slate-100 p-1 text-xs font-medium border border-slate-200/80 font-sans">
-            {["all", "active", "completed", "cancelled"].map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-lg transition capitalize text-xs font-sans ${
-                  statusFilter === st
-                    ? "bg-white text-slate-900 shadow-2xs font-semibold"
-                    : "text-slate-600 hover:text-slate-950 font-medium"
-                }`}
-              >
-                {st}
-              </button>
-            ))}
+      {/* 3. Master Service History Ledger (Unified Table & List Structure) */}
+      <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden">
+        {/* Ledger Control Bar: Search & Filters */}
+        <div className="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row gap-3.5 items-center justify-between">
+          {/* Search Input */}
+          <div className="relative w-full md:w-80">
+            <Search
+              size={15}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+            />
+            <input
+              type="text"
+              placeholder="Search address, specialist, trade..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:border-blue-600 focus:ring-3 focus:ring-blue-500/10 transition font-sans placeholder:text-slate-400"
+            />
           </div>
 
-          {/* Trade Filter */}
-          <select
-            value={serviceFilter}
-            onChange={(e) => setServiceFilter(e.target.value)}
-            className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:border-blue-600 shadow-2xs font-sans"
-          >
-            <option value="all">All Emergency Trades</option>
-            <option value="plumbing">Plumbing</option>
-            <option value="electrical">Electrical</option>
-            <option value="ac_repair">AC Repair</option>
-            <option value="appliance_repair">Appliance Repair</option>
-          </select>
+          <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+            {/* Status Filter Tabs */}
+            <div className="flex rounded-xl bg-slate-200/70 p-1 text-xs font-medium font-sans">
+              {["all", "active", "completed", "cancelled"].map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setStatusFilter(st)}
+                  className={`px-3 py-1.5 rounded-lg transition capitalize text-xs font-sans ${
+                    statusFilter === st
+                      ? "bg-white text-slate-900 shadow-2xs font-semibold"
+                      : "text-slate-600 hover:text-slate-900 font-medium"
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+
+            {/* Trade Filter */}
+            <select
+              value={serviceFilter}
+              onChange={(e) => setServiceFilter(e.target.value)}
+              className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:border-blue-600 shadow-2xs font-sans cursor-pointer"
+            >
+              <option value="all">All Emergency Trades</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="electrical">Electrical</option>
+              <option value="ac_repair">AC Repair</option>
+              <option value="appliance_repair">Appliance Repair</option>
+            </select>
+          </div>
         </div>
+
+        {/* Ledger Content: Desktop Data Table & Mobile List Rows */}
+        {loading ? (
+          <div className="p-16 text-center text-slate-400 text-xs font-medium">
+            Loading service history records...
+          </div>
+        ) : error ? (
+          <div className="p-4 m-4 bg-red-50 border border-red-200 text-red-800 rounded-xl text-xs font-semibold">
+            {error}
+          </div>
+        ) : filteredRequests.length === 0 ? (
+          <div className="p-12 text-center space-y-2.5">
+            <History size={36} className="mx-auto text-slate-300" />
+            <h3 className="text-sm font-bold text-slate-900 font-sans">No matching service records found</h3>
+            <p className="text-xs text-slate-500 max-w-sm mx-auto font-sans">
+              Try adjusting your search terms or filter selections.
+            </p>
+          </div>
+        ) : (
+          <div>
+            {/* Desktop Table View */}
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-semibold text-slate-500 tracking-wider font-sans uppercase">
+                    <th className="py-3 px-5">Service & Issue</th>
+                    <th className="py-3 px-5">Assigned Specialist</th>
+                    <th className="py-3 px-5">Status & Priority</th>
+                    <th className="py-3 px-5">Date</th>
+                    <th className="py-3 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs font-sans">
+                  {filteredRequests.map((req) => {
+                    const SrvIcon = SERVICE_ICONS[req.serviceType] || Wrench;
+                    const isCompleted = req.status === "completed";
+                    const canDelete = !["in_progress", "on_the_way"].includes(req.status);
+
+                    return (
+                      <tr key={req._id} className="hover:bg-slate-50/60 transition-colors group">
+                        {/* 1. Service & Issue */}
+                        <td className="py-4 px-5">
+                          <div className="flex items-start gap-3">
+                            <span className="p-2 rounded-xl bg-blue-50 text-blue-700 shrink-0 mt-0.5">
+                              <SrvIcon size={16} />
+                            </span>
+                            <div className="space-y-0.5">
+                              <p className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 max-w-md">
+                                {req.description}
+                              </p>
+                              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                                <MapPin size={11} className="shrink-0" />
+                                <span className="truncate max-w-xs">{req.address}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+
+                        {/* 2. Assigned Specialist */}
+                        <td className="py-4 px-5">
+                          {req.assignedTechnician?.user ? (
+                            <div className="space-y-0.5">
+                              <div className="font-semibold text-slate-800 flex items-center gap-1.5">
+                                <Wrench size={12} className="text-blue-600 shrink-0" />
+                                <span>{req.assignedTechnician.user.name?.replace(/(\s*\([^)]*\))+$/gi, "").trim()}</span>
+                              </div>
+                              <p className="text-[11px] text-slate-500">
+                                {SERVICE_LABELS[req.serviceType] || "Field Specialist"}
+                              </p>
+                            </div>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 italic font-sans">
+                              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+                              Auto-matching GPS...
+                            </span>
+                          )}
+                        </td>
+
+                        {/* 3. Status & Urgency */}
+                        <td className="py-4 px-5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold capitalize ${
+                              isCompleted
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                                : req.status === "cancelled"
+                                ? "bg-rose-50 text-rose-700 border border-rose-200/60"
+                                : "bg-blue-50 text-blue-700 border border-blue-200/60"
+                            }`}>
+                              {req.status === "assigned" || req.status === "accepted" ? "Accepted" : req.status?.replaceAll("_", " ")}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-lg text-[11px] font-medium capitalize bg-slate-100 text-slate-600 border border-slate-200/60">
+                              {req.urgency}
+                            </span>
+                          </div>
+                        </td>
+
+                        {/* 4. Date & Rating */}
+                        <td className="py-4 px-5 text-slate-500 whitespace-nowrap">
+                          <div className="space-y-0.5">
+                            <p className="font-medium text-slate-700">
+                              {new Date(req.createdAt).toLocaleDateString([], {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                              })}
+                            </p>
+                            {req.rating && (
+                              <p className="flex items-center gap-1 text-[11px] text-amber-600 font-semibold">
+                                <Star size={11} className="fill-amber-400" />
+                                <span>{req.rating} / 5</span>
+                              </p>
+                            )}
+                          </div>
+                        </td>
+
+                        {/* 5. Actions */}
+                        <td className="py-4 px-5 text-right">
+                          <div className="inline-flex items-center justify-end gap-1.5">
+                            {isCompleted && !req.rating && (
+                              <button
+                                type="button"
+                                onClick={() => openFeedbackModal(req)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold transition cursor-pointer font-sans"
+                                title="Rate Specialist"
+                              >
+                                <Star size={12} className="text-amber-500 fill-amber-400" />
+                                <span>Rate</span>
+                              </button>
+                            )}
+
+                            {canDelete && (
+                              <button
+                                type="button"
+                                onClick={() => openDeleteModal(req)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-200 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-semibold transition cursor-pointer font-sans"
+                                title="Delete record"
+                              >
+                                <Trash2 size={12} />
+                                <span>Delete</span>
+                              </button>
+                            )}
+
+                            <Link
+                              to={`/request/${req._id}`}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition font-sans"
+                            >
+                              <span>Details</span>
+                              <ArrowRight size={12} />
+                            </Link>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile / Tablet Connected Row View (Inside the same container, not separate cards) */}
+            <div className="lg:hidden divide-y divide-slate-100">
+              {filteredRequests.map((req) => {
+                const SrvIcon = SERVICE_ICONS[req.serviceType] || Wrench;
+                const isCompleted = req.status === "completed";
+                const canDelete = !["in_progress", "on_the_way"].includes(req.status);
+
+                return (
+                  <div key={req._id} className="p-4 space-y-3 hover:bg-slate-50/50 transition-colors">
+                    {/* Header: Service, Status, Urgency, Date */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="p-1.5 rounded-lg bg-blue-50 text-blue-700">
+                          <SrvIcon size={14} />
+                        </span>
+                        <span className="text-xs font-semibold text-slate-900">
+                          {SERVICE_LABELS[req.serviceType] || req.serviceType}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold capitalize ${
+                          isCompleted
+                            ? "bg-emerald-50 text-emerald-700"
+                            : req.status === "cancelled"
+                            ? "bg-rose-50 text-rose-700"
+                            : "bg-blue-50 text-blue-700"
+                        }`}>
+                          {req.status === "assigned" || req.status === "accepted" ? "Accepted" : req.status?.replaceAll("_", " ")}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-slate-400 font-sans">
+                        {new Date(req.createdAt).toLocaleDateString([], { month: "short", day: "numeric" })}
+                      </span>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-xs font-medium text-slate-800 line-clamp-2">
+                      {req.description}
+                    </p>
+
+                    {/* Details row: Address & Specialist */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1">
+                      <span className="flex items-center gap-1 truncate max-w-xs">
+                        <MapPin size={11} className="text-slate-400 shrink-0" />
+                        {req.address}
+                      </span>
+                      {req.assignedTechnician?.user && (
+                        <span className="font-semibold text-slate-700 flex items-center gap-1">
+                          <Wrench size={11} className="text-blue-600" />
+                          {req.assignedTechnician.user.name?.replace(/(\s*\([^)]*\))+$/gi, "").trim()}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                      {isCompleted && !req.rating && (
+                        <button
+                          type="button"
+                          onClick={() => openFeedbackModal(req)}
+                          className="px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 text-xs font-semibold"
+                        >
+                          Rate
+                        </button>
+                      )}
+                      {canDelete && (
+                        <button
+                          type="button"
+                          onClick={() => openDeleteModal(req)}
+                          className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 text-xs font-semibold"
+                        >
+                          Delete
+                        </button>
+                      )}
+                      <Link
+                        to={`/request/${req._id}`}
+                        className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold inline-flex items-center gap-1"
+                      >
+                        <span>Details</span>
+                        <ArrowRight size={12} />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
-
-      {/* 4. Requests Ledger Cards */}
-      {loading ? (
-        <div className="p-16 text-center text-slate-400 text-xs font-bold">
-          Loading historical service records...
-        </div>
-      ) : error ? (
-        <div className="p-4 bg-red-50 border border-red-200 text-red-800 rounded-2xl text-xs font-bold">
-          {error}
-        </div>
-      ) : filteredRequests.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-slate-200 p-12 text-center shadow-sm space-y-3">
-          <History size={40} className="mx-auto text-slate-300" />
-          <h3 className="text-base font-black text-slate-900 font-display">No matching service records</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Try adjusting your search terms or filter selections.
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {filteredRequests.map((req) => {
-            const statusClass =
-              STATUS_BADGES[req.status] || "bg-slate-100 text-slate-800 border-slate-300";
-            const SrvIcon = SERVICE_ICONS[req.serviceType] || Wrench;
-
-            return (
-              <div
-                key={req._id}
-                className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group space-y-4 relative overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 opacity-60 group-hover:opacity-100 transition-opacity" />
-
-                {/* Top Row: Category, Status, Urgency & Date */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200/70 shadow-2xs font-sans">
-                      <SrvIcon size={12} className="stroke-[2.2]" />
-                      {SERVICE_LABELS[req.serviceType] || req.serviceType}
-                    </span>
-                    <span className="text-[11px] font-semibold capitalize px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/70 shadow-2xs font-sans">
-                      {req.status === "assigned" || req.status === "accepted" ? "Accepted" : req.status?.replaceAll("_", " ")}
-                    </span>
-                    <span className="text-[11px] font-semibold capitalize px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200/70 shadow-2xs font-sans">
-                      {req.urgency}
-                    </span>
-                  </div>
-
-                  <span className="text-xs text-slate-400 font-sans font-medium flex items-center gap-1.5">
-                    <Calendar size={13} className="text-slate-400" />
-                    {new Date(req.createdAt).toLocaleDateString([], {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </span>
-                </div>
-
-                {/* Middle Row: Title & Action Buttons */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <h3 className="text-base font-bold text-slate-900 font-sans tracking-tight group-hover:text-blue-600 transition-colors">
-                    {req.description}
-                  </h3>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    {req.status === "completed" && !req.rating && (
-                      <button
-                        type="button"
-                        onClick={() => openFeedbackModal(req)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-200/90 bg-amber-50 hover:bg-amber-100/90 text-amber-800 text-xs font-semibold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer font-sans"
-                      >
-                        <Star size={13.5} className="text-amber-500 fill-amber-400" />
-                        <span>Rate Specialist</span>
-                      </button>
-                    )}
-
-                    {!["in_progress", "on_the_way"].includes(req.status) && (
-                      <button
-                        type="button"
-                        onClick={() => openDeleteModal(req)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-semibold shadow-2xs hover:shadow-xs transition-all duration-200 active:scale-95 cursor-pointer group font-sans"
-                        title="Permanently delete service record"
-                      >
-                        <Trash2 size={13.5} className="text-slate-400 group-hover:text-rose-600 transition-colors" />
-                        <span>Delete Record</span>
-                      </button>
-                    )}
-
-                    <Link
-                      to={`/request/${req._id}`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-200 hover:border-slate-900 font-semibold text-xs transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-95 font-sans"
-                    >
-                      <span>View Details</span>
-                      <ArrowRight size={13.5} className="text-slate-400 group-hover:text-white transition-colors" />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Bottom Row: Destination & Specialist Info */}
-                <div className="flex flex-wrap items-center gap-y-1 gap-x-5 text-xs text-slate-500 pt-1 border-t border-slate-100">
-                  <span className="flex items-center gap-1.5 font-medium truncate max-w-sm">
-                    <MapPin size={13} className="text-slate-400 shrink-0" />
-                    {req.address}
-                  </span>
-
-                  {req.assignedTechnician?.user ? (
-                    <span className="flex items-center gap-1.5 font-bold text-slate-800">
-                      <Wrench size={13} className="text-blue-600 shrink-0" />
-                      {(() => {
-                        const raw = req.assignedTechnician.user.name || "";
-                        const clean = raw.replace(/(\s*\([^)]*\))+$/gi, "").trim();
-                        const trade = SERVICE_LABELS[req.serviceType] || "Specialist";
-                        return `${clean} (${trade} Specialist)`;
-                      })()}
-                    </span>
-                  ) : (
-                    <span className="text-slate-400 italic">Matching GPS...</span>
-                  )}
-
-                  {req.rating && (
-                    <span className="flex items-center gap-1 text-amber-500 font-bold ml-auto">
-                      <Star size={13} className="fill-amber-400" />
-                      {req.rating} / 5
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
 
       {/* 5. Rating & Feedback Modal */}
       {feedbackModal.isOpen && (
