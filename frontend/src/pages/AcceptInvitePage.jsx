@@ -140,11 +140,11 @@ export default function AcceptInvitePage() {
 
         {/* Verification Loader */}
         {verifying && (
-          <div className="rounded-3xl bg-white border border-slate-200 p-10 text-center shadow-lg space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto animate-spin">
+          <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center shadow-lg space-y-3">
+            <div className="h-12 w-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto animate-spin">
               <Wrench size={24} />
             </div>
-            <h2 className="text-lg font-black text-slate-900 font-display">
+            <h2 className="text-lg font-bold text-slate-900 font-sans">
               Verifying Security Invitation Token...
             </h2>
             <p className="text-xs text-slate-500 max-w-xs mx-auto">
@@ -155,12 +155,12 @@ export default function AcceptInvitePage() {
 
         {/* Verification Failure Card */}
         {!verifying && verifyError && (
-          <div className="rounded-3xl bg-white border border-red-200 p-8 sm:p-10 text-center shadow-xl space-y-5">
-            <div className="h-14 w-14 rounded-2xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center mx-auto shadow-xs">
+          <div className="rounded-2xl bg-white border border-red-200 p-8 sm:p-10 text-center shadow-xl space-y-5">
+            <div className="h-14 w-14 rounded-xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center mx-auto shadow-xs">
               <AlertCircle size={28} />
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-950 font-display">
+              <h2 className="text-xl font-bold text-slate-950 font-sans">
                 Invitation Invalid or Expired
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
@@ -170,13 +170,13 @@ export default function AcceptInvitePage() {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to="/login"
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-black transition"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold font-sans transition"
               >
                 Go to Sign In
               </Link>
               <Link
                 to="/"
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black shadow-md shadow-blue-500/20 transition"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold font-sans shadow-md shadow-blue-500/20 transition"
               >
                 Return to Homepage
               </Link>
@@ -186,15 +186,15 @@ export default function AcceptInvitePage() {
 
         {/* Successful Setup Message */}
         {successMsg && (
-          <div className="rounded-3xl bg-white border border-emerald-300 p-10 text-center shadow-2xl space-y-4">
-            <div className="h-16 w-16 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto shadow-sm">
+          <div className="rounded-2xl bg-white border border-emerald-300 p-8 text-center shadow-2xl space-y-4">
+            <div className="h-16 w-16 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 size={36} />
             </div>
             <div>
-              <h2 className="text-2xl font-black text-slate-950 font-display">
+              <h2 className="text-2xl font-bold text-slate-950 font-sans">
                 Password Configured Successfully!
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium font-sans">
                 {successMsg} Launching your live field console...
               </p>
             </div>
@@ -206,11 +206,11 @@ export default function AcceptInvitePage() {
 
         {/* Main Password Setup Form Card */}
         {!verifying && !verifyError && !successMsg && inviteData && (
-          <div className="rounded-3xl bg-white border border-slate-200/90 shadow-2xl overflow-hidden">
+          <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xl overflow-hidden">
             {/* Top Luminous Header Strip */}
-            <div className="p-7 sm:p-8 bg-gradient-to-br from-blue-50/90 via-indigo-50/70 to-slate-50 border-b border-blue-100 space-y-3">
+            <div className="p-6 sm:p-7 bg-gradient-to-br from-blue-50/90 via-indigo-50/70 to-slate-50 border-b border-blue-100 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase bg-blue-100 text-blue-900 border border-blue-300">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-100 text-blue-900 border border-blue-300">
                   <ShieldCheck size={13} className="text-blue-700" /> Certified Field Specialist Enrollment
                 </span>
                 <span className="text-[11px] font-bold text-slate-500 font-mono">
@@ -259,7 +259,7 @@ export default function AcceptInvitePage() {
 
               {/* Password */}
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5 font-display">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5 font-sans">
                   Set Your Secure Password
                 </label>
                 <div className="relative">
@@ -273,7 +273,7 @@ export default function AcceptInvitePage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 8 characters"
-                    className="w-full pl-10 pr-11 py-3.5 rounded-2xl bg-slate-50/70 border border-slate-300 text-slate-900 text-xs font-semibold placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/70 border border-slate-300 text-slate-900 text-xs font-semibold placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/15 transition font-sans"
                   />
                   <button
                     type="button"
@@ -288,7 +288,7 @@ export default function AcceptInvitePage() {
 
               {/* Confirm Password */}
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5 font-display">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5 font-sans">
                   Confirm Password
                 </label>
                 <div className="relative">
@@ -302,7 +302,7 @@ export default function AcceptInvitePage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter your password"
-                    className="w-full pl-10 pr-11 py-3.5 rounded-2xl bg-slate-50/70 border border-slate-300 text-slate-900 text-xs font-semibold placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-500/10 transition"
+                    className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/70 border border-slate-300 text-slate-900 text-xs font-semibold placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/15 transition font-sans"
                   />
                   <button
                     type="button"
@@ -316,7 +316,7 @@ export default function AcceptInvitePage() {
               </div>
 
               {/* Password Requirements Checklist */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-[11px]">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-[11px]">
                 <div className={`flex items-center gap-2 font-medium ${isPasswordValid ? "text-emerald-700 font-bold" : "text-slate-500"}`}>
                   <Check size={13} className={isPasswordValid ? "text-emerald-600" : "text-slate-400"} />
                   <span>At least 8 characters in length</span>
@@ -331,7 +331,7 @@ export default function AcceptInvitePage() {
               <button
                 type="submit"
                 disabled={submitting || !isPasswordValid || !doPasswordsMatch}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 text-white font-black text-xs sm:text-sm tracking-wider uppercase font-display shadow-xl shadow-indigo-500/30 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm font-sans shadow-md shadow-blue-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {submitting ? (
                   <>
@@ -341,7 +341,7 @@ export default function AcceptInvitePage() {
                 ) : (
                   <>
                     <span>Activate Account & Launch Console</span>
-                    <ArrowRight size={16} />
+                    <ArrowRight size={15} />
                   </>
                 )}
               </button>

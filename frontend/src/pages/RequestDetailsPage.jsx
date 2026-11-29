@@ -190,7 +190,7 @@ export default function RequestDetailsPage() {
 
   if (error || !request) {
     return (
-      <div className="py-16 flex flex-col items-center justify-center p-6 text-center rounded-3xl bg-white border border-slate-200">
+      <div className="py-16 flex flex-col items-center justify-center p-6 text-center rounded-2xl bg-white border border-slate-200">
         <AlertTriangle size={48} className="text-red-500 mb-3" />
         <h2 className="text-lg font-black text-slate-900 mb-1 font-display">
           Service Request Not Found
@@ -225,8 +225,8 @@ export default function RequestDetailsPage() {
   return (
     <div className="space-y-6">
       {/* 1. Luminous Mission Telemetry Header */}
-      <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+      <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
         
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -272,7 +272,7 @@ export default function RequestDetailsPage() {
       </div>
 
       {/* 2. 5-Stage Live Stepper Progress Ribbon */}
-      <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+      <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -329,7 +329,7 @@ export default function RequestDetailsPage() {
         {/* Left Column (7 cols): Live Map Radar & Incident Proof */}
         <div className="lg:col-span-7 space-y-6">
           {/* Live Map Card */}
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -375,13 +375,13 @@ export default function RequestDetailsPage() {
           </div>
 
           {/* Incident Description & Photo */}
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-4">
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-4">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
             <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono">
               Problem Description
             </h3>
-            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80">
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium bg-slate-50/80 p-4 rounded-xl border border-slate-200/80">
               {request.description || "Emergency service request."}
             </p>
 
@@ -390,11 +390,11 @@ export default function RequestDetailsPage() {
                 <p className="text-[11px] font-black uppercase text-slate-500 mb-2 font-mono">
                   Uploaded Photo
                 </p>
-                <div className="border border-slate-200 rounded-2xl p-1.5 inline-block bg-slate-50 shadow-sm">
+                <div className="border border-slate-200 rounded-xl p-1.5 inline-block bg-slate-50 shadow-sm">
                   <img
                     src={request.image}
                     alt="Emergency Evidence"
-                    className="max-h-56 w-auto rounded-xl object-cover"
+                    className="max-h-56 w-auto rounded-lg object-cover"
                   />
                 </div>
               </div>
@@ -406,7 +406,7 @@ export default function RequestDetailsPage() {
         <div className="lg:col-span-5 space-y-6">
           {/* ETA Live Banner */}
           {["assigned", "accepted", "on_the_way", "in_progress"].includes(request.status) && (
-            <div className="rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white p-7 shadow-xl shadow-blue-500/25 relative overflow-hidden text-center space-y-1.5">
+            <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white p-6 shadow-xl shadow-blue-500/25 relative overflow-hidden text-center space-y-1.5">
               <div className="absolute top-0 right-0 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
               <p className="text-[11px] uppercase font-black tracking-widest text-blue-200 font-mono">
                 Estimated Arrival
@@ -424,7 +424,7 @@ export default function RequestDetailsPage() {
           )}
 
           {/* Assigned Technician Card */}
-          <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -461,7 +461,7 @@ export default function RequestDetailsPage() {
                 {request.assignedTechnician.user?.phone && (
                   <a
                     href={`tel:${request.assignedTechnician.user.phone}`}
-                    className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer font-sans"
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer font-sans"
                   >
                     <PhoneCall size={15} className="stroke-[2.2]" />
                     <span>Call Technician Directly</span>
@@ -469,7 +469,7 @@ export default function RequestDetailsPage() {
                 )}
               </div>
             ) : (
-              <div className="p-6 text-center space-y-2.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+              <div className="p-6 text-center space-y-2.5 bg-slate-50 rounded-xl border border-slate-200/80">
                 <Radio size={24} className="text-blue-600 mx-auto animate-pulse" />
                 <p className="text-xs sm:text-sm font-bold text-slate-800 font-sans">Finding Nearby Technician...</p>
                 <p className="text-[11px] text-slate-500 font-medium font-sans">
@@ -480,7 +480,7 @@ export default function RequestDetailsPage() {
           </div>
 
           {/* Safety Instructions */}
-          <div className="rounded-3xl bg-amber-50/70 border border-amber-200/90 p-5 sm:p-6 shadow-2xs space-y-3 text-xs text-amber-950 font-sans">
+          <div className="rounded-2xl bg-amber-50/70 border border-amber-200/90 p-5 sm:p-6 shadow-2xs space-y-3 text-xs text-amber-950 font-sans">
             <h4 className="font-bold text-amber-900 flex items-center gap-1.5 font-sans">
               <ShieldAlert size={15} className="text-amber-600" />
               Safety Instructions

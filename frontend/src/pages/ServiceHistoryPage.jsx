@@ -255,8 +255,8 @@ export default function ServiceHistoryPage() {
   return (
     <div className="space-y-6">
       {/* 1. Luminous Executive Archive Header */}
-      <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+      <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -645,7 +645,7 @@ export default function ServiceHistoryPage() {
       {/* 5. Rating & Feedback Modal */}
       {feedbackModal.isOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-2xl max-w-md w-full space-y-5 animate-scaleIn">
+          <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-2xl max-w-md w-full space-y-5 animate-scaleIn">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-black text-slate-950 font-display">
                 Rate Field Specialist & Service

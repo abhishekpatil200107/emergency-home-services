@@ -376,7 +376,7 @@ export default function CustomerDashboard() {
       {/* ========================================================================= */}
       {/* 2. SIMPLE STATS RIBBON (STYLISH METRIC TILES)                            */}
       {/* ========================================================================= */}
-      <div className="w-full rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+      <div className="w-full rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-100">
           <div className="text-center px-3 hover:-translate-y-0.5 transition-transform duration-200">
             <p className="text-3xl sm:text-4xl font-black text-emerald-600 font-display">82%</p>
@@ -642,7 +642,7 @@ export default function CustomerDashboard() {
             return (
               <div
                 key={item.id}
-                className="rounded-3xl bg-white border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative"
+                className="rounded-2xl bg-white border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative"
               >
                 {/* Top Color Accent Line */}
                 <div className={`h-1.5 w-full ${item.topAccent}`} />

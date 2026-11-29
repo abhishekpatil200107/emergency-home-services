@@ -240,7 +240,7 @@ export default function TechnicianLocationSharing({
   }, []);
 
   return (
-    <section className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm space-y-4">
+    <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm space-y-4">
       {/* Header */}
       <div className="flex items-start gap-3.5">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 border border-blue-200/80 shadow-2xs">

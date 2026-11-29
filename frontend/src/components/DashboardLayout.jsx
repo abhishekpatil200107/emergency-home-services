@@ -465,7 +465,7 @@ export default function DashboardLayout({ children }) {
                     className="fixed inset-0 z-40"
                     onClick={() => setNotificationsOpen(false)}
                   />
-                  <div className="absolute right-0 top-12 z-50 w-80 sm:w-96 rounded-3xl bg-white border border-slate-200 shadow-2xl p-5 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="absolute right-0 top-12 z-50 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-2xl p-5 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                       <div>
                         <h4 className="font-black text-sm text-slate-950 font-display flex items-center gap-1.5">

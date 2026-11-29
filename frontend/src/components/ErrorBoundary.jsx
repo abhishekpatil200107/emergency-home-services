@@ -27,7 +27,7 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6 font-sans">
-          <div className="max-w-md w-full bg-slate-800/90 border border-slate-700/80 rounded-3xl p-7 shadow-2xl backdrop-blur-xl text-center space-y-5">
+          <div className="max-w-md w-full bg-slate-800/90 border border-slate-700/80 rounded-2xl p-7 shadow-2xl backdrop-blur-xl text-center space-y-5">
             <div className="h-16 w-16 mx-auto rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center shadow-md">
               <AlertCircle size={32} />
             </div>

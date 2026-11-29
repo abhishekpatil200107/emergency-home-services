@@ -542,7 +542,7 @@ export default function AdminDashboard() {
               type="button"
               onClick={() => loadData(true)}
               disabled={refreshing}
-              className="p-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-2xs hover:scale-105 active:scale-95"
+              className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-2xs hover:scale-105 active:scale-95"
               title="Refresh Data"
             >
               <RefreshCw
@@ -621,7 +621,7 @@ export default function AdminDashboard() {
         )}
 
         {/* Operations Live Metrics Ribbon */}
-        <div className="rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-4 sm:p-6 mb-8">
+        <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-4 sm:p-6 mb-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
             {/* Stream 1 */}
             <div className="flex items-center gap-3.5 sm:px-3 hover:-translate-y-0.5 transition-transform duration-200">
@@ -706,7 +706,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Executive Module Navigation Grid (Replaces sliding horizontal bar with clean responsive grid) */}
-        <div className="relative mb-8 p-2 sm:p-2.5 rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-sm">
+        <div className="relative mb-8 p-2 sm:p-2.5 rounded-2xl bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-sm">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5">
             {[
               { id: "operations", label: "Operations & Map", icon: Radio, count: activeJobs.length, desc: "Live GPS radar" },
@@ -771,7 +771,7 @@ export default function AdminDashboard() {
         {activeTab === "operations" && (
           <div className="space-y-6">
             {/* Live Interactive Map */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
                 <div>
                   <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
@@ -872,7 +872,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Active Jobs Live Management Table */}
-            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
               <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
                   <Activity size={18} className="text-blue-600" />
@@ -971,7 +971,7 @@ export default function AdminDashboard() {
         {/* TAB 2: WORKFORCE MANAGEMENT */}
         {/* ==================================================== */}
         {activeTab === "workforce" && (
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-slate-900 text-base">
@@ -1138,22 +1138,22 @@ export default function AdminDashboard() {
           <div className="space-y-6">
             {/* User Breakdown KPI Banner */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-sm">
+              <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
                 <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Total Registered</span>
                 <p className="text-2xl sm:text-3xl font-black text-slate-900 mt-1 font-display">{userSummary.total || users.length}</p>
                 <span className="text-[11px] font-bold text-blue-600">Active Platform Accounts</span>
               </div>
-              <div className="bg-white rounded-3xl border border-blue-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-blue-50/40">
+              <div className="bg-white rounded-2xl border border-blue-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-blue-50/40">
                 <span className="text-[10px] font-black uppercase text-blue-600 tracking-wider">Customers</span>
                 <p className="text-2xl sm:text-3xl font-black text-blue-700 mt-1 font-display">{userSummary.customers || 0}</p>
                 <span className="text-[11px] font-bold text-slate-500">Service Callers</span>
               </div>
-              <div className="bg-white rounded-3xl border border-emerald-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-emerald-50/40">
+              <div className="bg-white rounded-2xl border border-emerald-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-emerald-50/40">
                 <span className="text-[10px] font-black uppercase text-emerald-600 tracking-wider">Technicians</span>
                 <p className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1 font-display">{userSummary.technicians || technicians.length}</p>
                 <span className="text-[11px] font-bold text-slate-500">Field Specialists</span>
               </div>
-              <div className="bg-white rounded-3xl border border-indigo-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-indigo-50/40">
+              <div className="bg-white rounded-2xl border border-indigo-200/80 p-5 shadow-sm bg-gradient-to-br from-white to-indigo-50/40">
                 <span className="text-[10px] font-black uppercase text-indigo-600 tracking-wider">Administrators</span>
                 <p className="text-2xl sm:text-3xl font-black text-indigo-700 mt-1 font-display">{userSummary.admins || 1}</p>
                 <span className="text-[11px] font-bold text-slate-500">System Command</span>
@@ -1161,7 +1161,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Filter toolbar */}
-            <div className="bg-white rounded-3xl border border-slate-200/90 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="relative w-full sm:w-80">
                 <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
@@ -1198,7 +1198,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Users Table */}
-            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-bold">
@@ -1347,7 +1347,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-bold">
@@ -1467,7 +1467,7 @@ export default function AdminDashboard() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 {/* KPI 1: Response Time Reduction */}
-                <div className="bg-gradient-to-br from-white via-emerald-50/40 to-emerald-100/30 rounded-3xl border border-emerald-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                <div className="bg-gradient-to-br from-white via-emerald-50/40 to-emerald-100/30 rounded-2xl border border-emerald-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Response Reduction</span>
                     <span className="p-2 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-500/25 group-hover:scale-110 transition-transform">
@@ -1483,7 +1483,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* KPI 2: Technician Utilization Rate */}
-                <div className="bg-gradient-to-br from-white via-blue-50/40 to-blue-100/30 rounded-3xl border border-blue-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                <div className="bg-gradient-to-br from-white via-blue-50/40 to-blue-100/30 rounded-2xl border border-blue-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Tech Utilization</span>
                     <span className="p-2 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 group-hover:scale-110 transition-transform">
@@ -1499,7 +1499,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* KPI 3: Job Completion Rate */}
-                <div className="bg-gradient-to-br from-white via-indigo-50/40 to-indigo-100/30 rounded-3xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                <div className="bg-gradient-to-br from-white via-indigo-50/40 to-indigo-100/30 rounded-2xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Completion Rate</span>
                     <span className="p-2 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-700 text-white shadow-md shadow-indigo-500/25 group-hover:scale-110 transition-transform">
@@ -1515,7 +1515,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* KPI 4: Customer Satisfaction Score */}
-                <div className="bg-gradient-to-br from-white via-amber-50/40 to-amber-100/30 rounded-3xl border border-amber-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                <div className="bg-gradient-to-br from-white via-amber-50/40 to-amber-100/30 rounded-2xl border border-amber-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Customer CSAT</span>
                     <span className="p-2 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/25 group-hover:scale-110 transition-transform">
@@ -1533,7 +1533,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* KPI 5: Dispatch Accuracy */}
-                <div className="bg-gradient-to-br from-white via-indigo-50/40 to-blue-100/30 rounded-3xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                <div className="bg-gradient-to-br from-white via-indigo-50/40 to-blue-100/30 rounded-2xl border border-indigo-200/80 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">Dispatch Accuracy</span>
                     <span className="p-2 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-500/25 group-hover:scale-110 transition-transform">
@@ -1553,7 +1553,7 @@ export default function AdminDashboard() {
             {/* 2. Demand & Status Distribution */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Category Breakdown Card */}
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
                 <h3 className="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
                   <Flame size={18} className="text-red-500" />
                   Service Category Demand Distribution
@@ -1587,7 +1587,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Status Breakdown Card */}
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
                 <h3 className="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
                   <Activity size={18} className="text-blue-500" />
                   Dispatch Lifecycle Status Distribution
@@ -1617,7 +1617,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* 3. Performance Impact Comparison */}
-            <div className="bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-700 text-white rounded-3xl p-8 shadow-xl shadow-blue-500/15">
+            <div className="bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-700 text-white rounded-2xl p-8 shadow-xl shadow-blue-500/15">
               <h3 className="text-xl font-black mb-2 flex items-center gap-2">
                 <TrendingUp size={24} className="text-emerald-300" />
                 Operational Impact & Response Time Optimization
@@ -1654,7 +1654,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* 4. Expected Impact Matrix */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <h3 className="text-base font-black text-slate-900 mb-4 flex items-center gap-2">
                 <Zap size={18} className="text-amber-500" />
                 Expected Business & Operational Impact
@@ -1701,7 +1701,7 @@ export default function AdminDashboard() {
             {/* 5. Assumptions & Constraints Reference Panel */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Assumptions */}
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
                   <CheckCircle size={15} className="text-emerald-600" />
                   System Operational Assumptions
@@ -1723,7 +1723,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Constraints */}
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
                   <AlertTriangle size={15} className="text-amber-500" />
                   Technical & Operational Constraints
@@ -1760,7 +1760,7 @@ export default function AdminDashboard() {
         {/* ==================================================== */}
         {activeTab === "system_logs" && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
                 <div>
                   <h3 className="font-bold text-slate-900 text-lg flex items-center gap-2">
@@ -1956,7 +1956,7 @@ export default function AdminDashboard() {
         {/* ==================================================== */}
         {showCreateModal && (
           <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <div className="relative z-[100000] bg-white rounded-3xl border border-slate-200/90 max-w-lg w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative z-[100000] bg-white rounded-2xl border border-slate-200/90 max-w-lg w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
               {/* Modal Header */}
               <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 relative">
                 <button
@@ -2188,7 +2188,7 @@ export default function AdminDashboard() {
         {/* ==================================================== */}
         {manualAssignModal.isOpen && (
           <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <div className="relative z-[100000] bg-white rounded-3xl border border-slate-200/90 max-w-md w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative z-[100000] bg-white rounded-2xl border border-slate-200/90 max-w-md w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
               <div className="bg-gradient-to-r from-slate-900 via-amber-950/70 to-slate-900 text-white p-6 relative">
                 <button
                   type="button"
@@ -2280,7 +2280,7 @@ export default function AdminDashboard() {
         {/* ==================================================== */}
         {editTechModal.isOpen && (
           <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <div className="relative z-[100000] bg-white rounded-3xl border border-slate-200/90 max-w-lg w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative z-[100000] bg-white rounded-2xl border border-slate-200/90 max-w-lg w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
               <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 relative">
                 <button
                   type="button"
@@ -2459,7 +2459,7 @@ export default function AdminDashboard() {
         {/* ==================================================== */}
         {editUserModal.isOpen && (
           <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <div className="relative z-[100000] bg-white rounded-3xl border border-slate-200/90 max-w-md w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative z-[100000] bg-white rounded-2xl border border-slate-200/90 max-w-md w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
               <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 relative">
                 <button
                   type="button"
@@ -2593,7 +2593,7 @@ export default function AdminDashboard() {
         {/* ==================================================== */}
         {deleteConfirmModal.isOpen && (
           <div className="fixed inset-0 z-[99999] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            <div className="relative z-[100000] bg-white rounded-3xl border border-slate-200/90 max-w-md w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="relative z-[100000] bg-white rounded-2xl border border-slate-200/90 max-w-md w-full shadow-2xl my-auto overflow-hidden animate-in fade-in zoom-in-95 duration-200">
               <div className="bg-gradient-to-r from-slate-950 via-rose-950/80 to-slate-950 text-white p-6 relative">
                 <button
                   type="button"

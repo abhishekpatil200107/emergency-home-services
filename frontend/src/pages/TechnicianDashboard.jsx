@@ -325,7 +325,7 @@ export default function TechnicianDashboard() {
     <div className="space-y-6">
         {/* Real-time Emergency Dispatch Alert Toast */}
         {incomingAlert && (
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-950 border-2 border-indigo-400/50 text-white p-7 sm:p-8 shadow-2xl shadow-indigo-950/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-950 border-2 border-indigo-400/50 text-white p-6 sm:p-7 shadow-2xl shadow-indigo-950/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-300" />
             <div className="absolute -top-24 -right-24 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -493,18 +493,18 @@ export default function TechnicianDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Active Jobs & Assignments (Left 2 cols) */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-              <div className="flex items-center justify-between mb-5">
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <BriefcaseBusiness size={18} className="text-blue-600" />
-                  Active Jobs ({activeJobs.length})
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs font-sans">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 font-sans">
+                  <BriefcaseBusiness size={17} className="text-blue-600" />
+                  <span>Active Jobs ({activeJobs.length})</span>
                 </h2>
                 <button
                   type="button"
                   onClick={loadDashboard}
-                  className="text-xs text-blue-600 font-bold hover:underline flex items-center gap-1"
+                  className="text-xs text-blue-600 font-semibold hover:underline flex items-center gap-1 font-sans cursor-pointer"
                 >
-                  <RefreshCw size={13} /> Refresh
+                  <RefreshCw size={12} /> <span>Refresh</span>
                 </button>
               </div>
 
@@ -530,9 +530,9 @@ export default function TechnicianDashboard() {
                     return (
                       <div
                         key={job._id}
-                        className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all duration-300 space-y-4 relative overflow-hidden"
+                        className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 space-y-4 relative overflow-hidden"
                       >
-                        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
+                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                           <div className="flex items-center gap-2">
                             <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase bg-blue-600 text-white shadow-xs tracking-wider">
@@ -672,26 +672,23 @@ export default function TechnicianDashboard() {
             </div>
 
             {/* Pending Requests & Open Dispatches (Calls not accepted within 45s or queued) */}
-            <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4 font-sans">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center shrink-0 shadow-xs">
-                    <Inbox size={20} />
+                  <div className="h-9 w-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <Inbox size={18} />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 font-mono">
-                        OPEN CALL POOL
+                      <span className="text-xs font-bold text-slate-900 font-sans">
+                        Pending Requests Pool
                       </span>
                       {visiblePendingRequests.length > 0 && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-white shadow-xs">
-                          {visiblePendingRequests.length} Available
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500 text-white shadow-2xs font-sans">
+                          {visiblePendingRequests.length} available
                         </span>
                       )}
                     </div>
-                    <h3 className="text-lg font-black text-slate-950 font-display">
-                      Pending Requests
-                    </h3>
                   </div>
                 </div>
 
@@ -699,15 +696,15 @@ export default function TechnicianDashboard() {
                   <button
                     type="button"
                     onClick={handleRestoreDismissed}
-                    className="text-xs text-blue-600 hover:text-blue-700 font-bold hover:underline py-1.5 px-3 rounded-xl bg-blue-50/70 border border-blue-200/60 transition flex items-center gap-1.5"
+                    className="text-xs text-blue-600 hover:text-blue-700 font-semibold hover:underline py-1 px-2.5 rounded-lg bg-blue-50/70 border border-blue-200/60 transition flex items-center gap-1 cursor-pointer font-sans"
                   >
-                    <RotateCcw size={13} />
-                    Restore Deleted ({ignoredIds.length})
+                    <RotateCcw size={12} />
+                    <span>Restore Deleted ({ignoredIds.length})</span>
                   </button>
                 )}
               </div>
 
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-500 leading-relaxed font-sans">
                 Incoming emergency calls in your trade role ({technician?.skills ? technician.skills.map((s) => s.replaceAll("_", " ")).join(", ") : "your specialty"}). You can accept to claim the call immediately or delete it from your list if you don't wish to take it.
               </p>
 
@@ -726,9 +723,9 @@ export default function TechnicianDashboard() {
                   {visiblePendingRequests.map((req) => (
                     <div
                       key={req._id}
-                      className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg transition-all duration-300 space-y-4 relative overflow-hidden"
+                      className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-lg transition-all duration-300 space-y-4 relative overflow-hidden"
                     >
-                      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400" />
+                      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400" />
                       
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <div className="flex flex-wrap items-center gap-2">
@@ -806,42 +803,42 @@ export default function TechnicianDashboard() {
               )}
             </div>
 
-            {/* Completed Jobs History Section (Matching PDF Page 5 Format) */}
-            <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-sm space-y-4">
+            {/* Completed Jobs History Section */}
+            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4 font-sans">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                    SERVICE RECORDS ARCHIVE
-                  </span>
-                  <h3 className="text-lg font-black text-slate-950 font-display">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 font-sans">
                     Completed Field Services ({completedJobsList.length})
                   </h3>
+                  <p className="text-xs text-slate-500 font-sans mt-0.5">
+                    Historical resolved dispatches and customer service records.
+                  </p>
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
-                  {completedJobsList.length} total resolved
+                <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200/80 font-sans">
+                  {completedJobsList.length} resolved
                 </span>
               </div>
 
               {completedJobsList.length === 0 ? (
-                <p className="text-xs text-slate-400 py-8 text-center italic">
+                <p className="text-xs text-slate-400 py-8 text-center italic font-sans">
                   No completed service jobs recorded yet.
                 </p>
               ) : (
-                <div className="space-y-3">
+                <div className="divide-y divide-slate-100">
                   {completedJobsList.slice(0, 5).map((cj) => (
                     <div
                       key={cj._id}
-                      className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                      className="py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:bg-slate-50/50 transition-colors"
                     >
-                      <div className="space-y-1.5 min-w-0 flex-1">
+                      <div className="space-y-1 min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200">
-                            {cj.serviceType?.replaceAll("_", " ")} service
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-blue-50 text-blue-700 border border-blue-200/60 font-sans">
+                            {cj.serviceType?.replaceAll("_", " ")}
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            RESOLVED
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200/60 font-sans">
+                            Resolved
                           </span>
-                          <span className="text-[11px] text-slate-400 font-medium ml-auto sm:ml-0">
+                          <span className="text-[11px] text-slate-400 font-medium ml-auto sm:ml-0 font-sans">
                             {new Date(cj.createdAt).toLocaleDateString([], {
                               month: "short",
                               day: "numeric",
@@ -850,21 +847,21 @@ export default function TechnicianDashboard() {
                           </span>
                         </div>
 
-                        <h4 className="font-bold text-slate-900 text-sm truncate font-display">
+                        <h4 className="font-semibold text-slate-900 text-xs sm:text-sm truncate font-sans">
                           {cj.description || `${cj.serviceType?.replaceAll("_", " ")} Repair`}
                         </h4>
 
-                        <p className="text-xs text-slate-500 flex items-center gap-1.5 truncate">
-                          <MapPin size={13} className="text-slate-400 shrink-0" />
+                        <p className="text-xs text-slate-500 flex items-center gap-1.5 truncate font-sans">
+                          <MapPin size={12} className="text-slate-400 shrink-0" />
                           <span className="truncate">{cj.address}</span>
                         </p>
                       </div>
 
                       <Link
                         to={`/request/${cj._id}`}
-                        className="px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 font-bold text-xs uppercase tracking-wider transition shrink-0 self-end sm:self-center shadow-2xs"
+                        className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-900 text-slate-700 hover:text-white font-semibold text-xs transition shrink-0 self-end sm:self-center shadow-2xs font-sans"
                       >
-                        View Details →
+                        Details →
                       </Link>
                     </div>
                   ))}

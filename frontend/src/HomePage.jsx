@@ -288,57 +288,57 @@ export default function HomePage() {
             </p>
 
             {/* Primary Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto font-sans">
               <Link
                 to="/request"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-blue-500/25 hover:scale-[1.02] active:scale-95 transition-all duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer font-sans"
               >
-                <Zap size={16} className="fill-white text-white" />
+                <Zap size={15} className="fill-white text-white" />
                 <span>Book Emergency Service</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={15} />
               </Link>
 
               <Link
                 to="/login"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 font-extrabold text-xs tracking-wider uppercase shadow-xs transition hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm shadow-2xs transition active:scale-95 cursor-pointer font-sans"
               >
-                <Sparkles size={16} className="text-slate-700" />
+                <Sparkles size={15} className="text-slate-600" />
                 <span>Sign In / Demo</span>
               </Link>
             </div>
 
             {/* Executive Platform Benchmarks Ribbon */}
-            <div className="mt-16 w-full max-w-4xl rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-md p-6">
+            <div className="mt-14 w-full max-w-4xl rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 font-sans">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
                 <div className="text-center px-3">
-                  <p className="text-3xl sm:text-4xl font-black text-emerald-600 font-display">82%</p>
-                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
+                  <p className="text-2xl sm:text-3xl font-bold text-emerald-600 font-sans">82%</p>
+                  <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">
                     Faster Response
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">vs Traditional Call Centers</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">vs Traditional Call Centers</p>
                 </div>
                 <div className="text-center pt-3 md:pt-0 px-3">
-                  <p className="text-3xl sm:text-4xl font-black text-blue-600 font-display">&lt; 45s</p>
-                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
+                  <p className="text-2xl sm:text-3xl font-bold text-blue-600 font-sans">&lt; 45s</p>
+                  <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">
                     Auto-Dispatch
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">Instant Proximity Match</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Instant Proximity Match</p>
                 </div>
                 <div className="text-center pt-3 md:pt-0 px-3">
-                  <p className="text-3xl sm:text-4xl font-black text-purple-600 font-display">99.2%</p>
-                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
-                    First-Visit Resolution
+                  <p className="text-2xl sm:text-3xl font-bold text-purple-600 font-sans">99.2%</p>
+                  <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">
+                    First-Visit Fix
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">Verified OEM Specialists</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Verified OEM Specialists</p>
                 </div>
                 <div className="text-center pt-3 md:pt-0 px-3">
-                  <p className="text-3xl sm:text-4xl font-black text-amber-500 font-display flex items-center justify-center gap-1">
-                    <Star size={24} className="fill-amber-400 text-amber-400" /> 4.9
+                  <p className="text-2xl sm:text-3xl font-bold text-amber-500 font-sans flex items-center justify-center gap-1">
+                    <Star size={20} className="fill-amber-400 text-amber-400" /> 4.9
                   </p>
-                  <p className="text-[11px] font-black text-slate-700 mt-1 uppercase tracking-wider">
+                  <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">
                     Customer CSAT
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5 font-medium">Verified Customer Reviews</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Verified Customer Reviews</p>
                 </div>
               </div>
             </div>
@@ -367,55 +367,57 @@ export default function HomePage() {
             {services.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.id}
-                  className="rounded-3xl bg-white border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative"
-                >
-                  {/* Top Color Accent Line */}
-                  <div className={`h-1.5 w-full ${item.topAccent}`} />
+                  <div
+                    key={item.id}
+                    className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden relative font-sans"
+                  >
+                    {/* Top Color Accent Line */}
+                    <div className={`h-1 w-full ${item.topAccent}`} />
 
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-5">
-                      <div className={`h-12 w-12 rounded-2xl ${item.iconBg} flex items-center justify-center shadow-xs`}>
-                        <Icon size={22} />
-                      </div>
-                      <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full border ${item.badgeColor}`}>
-                        {item.badge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-black text-slate-950 mb-1.5 font-display">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed mb-6 font-medium">
-                      {item.description}
-                    </p>
-
-                    <div className="space-y-2.5 mb-6 pt-3 border-t border-slate-100">
-                      {item.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-700 font-medium">
-                          <Check size={14} className="text-emerald-600 shrink-0 stroke-[2.5]" />
-                          <span>{feat}</span>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <div className={`h-10 w-10 rounded-xl ${item.iconBg} flex items-center justify-center shadow-2xs`}>
+                            <Icon size={20} />
+                          </div>
+                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border font-sans ${item.badgeColor}`}>
+                            {item.badge}
+                          </span>
                         </div>
-                      ))}
-                    </div>
 
-                    <div className="pt-2 border-t border-slate-100">
-                      <div className="flex items-center justify-between text-xs text-slate-500 mb-4 px-0.5">
-                        <span className="font-medium">Avg arrival SLA</span>
-                        <strong className="text-slate-900 font-black font-mono">{item.eta}</strong>
+                        <h3 className="text-base font-bold text-slate-900 mb-1 font-sans">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-slate-500 leading-relaxed mb-5 font-normal font-sans">
+                          {item.description}
+                        </p>
+
+                        <div className="space-y-2 mb-5 pt-3 border-t border-slate-100">
+                          {item.features.map((feat, idx) => (
+                            <div key={idx} className="flex items-center gap-2 text-xs text-slate-700 font-medium font-sans">
+                              <Check size={13} className="text-emerald-600 shrink-0" />
+                              <span>{feat}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
 
-                      <Link
-                        to={`/request?service=${item.id}`}
-                        className={`w-full py-3.5 rounded-full ${item.btnColor} text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-95`}
-                      >
-                        <span>DEPLOY SPECIALIST</span>
-                        <ArrowRight size={14} />
-                      </Link>
+                      <div className="pt-2 border-t border-slate-100">
+                        <div className="flex items-center justify-between text-xs text-slate-500 mb-3 px-0.5 font-sans">
+                          <span className="font-normal">Avg arrival SLA</span>
+                          <strong className="text-slate-900 font-semibold">{item.eta}</strong>
+                        </div>
+
+                        <Link
+                          to={`/request?service=${item.id}`}
+                          className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-2xs transition active:scale-95 font-sans"
+                        >
+                          <span>Book Service</span>
+                          <ArrowRight size={13} />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
               );
             })}
           </div>
