@@ -105,6 +105,15 @@ export default function CustomerDashboard() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [filterView, setFilterView] = useState("all"); // "all" | "active" | "trades" | "completed"
+
+  const scrollToSection = (id, tabName) => {
+    if (tabName) setFilterView(tabName);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   // Cancel SOS Modal State
   const [cancelModalOpen, setCancelModalOpen] = useState(false);
@@ -268,11 +277,11 @@ export default function CustomerDashboard() {
         <div className="max-w-3xl">
           {/* Live Service Status Pill */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-blue-200/80 text-xs text-slate-700 shadow-xs mb-4">
-            <span className="font-extrabold text-blue-900 uppercase tracking-wide">Emergency Service Online</span>
+            <span className="font-semibold text-blue-900">Emergency Service Online</span>
             <span className="text-slate-400 font-bold">·</span>
             <span className="text-slate-800 font-medium">{dashboardSummary?.activeUnitsCount || 13} Technicians Available</span>
             <span className="text-slate-400 font-bold">·</span>
-            <span className="text-blue-600 font-mono font-bold">Fast Response</span>
+            <span className="text-blue-600 font-medium">Fast Response</span>
           </div>
 
           {/* Main Headline */}
@@ -374,53 +383,154 @@ export default function CustomerDashboard() {
       )}
 
       {/* ========================================================================= */}
-      {/* 2. SIMPLE STATS RIBBON (STYLISH METRIC TILES)                            */}
+      {/* 2. INTERACTIVE METRIC RIBBON & LIVE TELEMETRY TILES                      */}
       {/* ========================================================================= */}
-      <div className="w-full rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-          <div className="text-center px-3 hover:-translate-y-0.5 transition-transform duration-200">
-            <p className="text-3xl sm:text-4xl font-black text-emerald-600 font-display">82%</p>
-            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
-              Faster Response
+      <div className="w-full rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-2 sm:p-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+          {/* Card 1: Active In-Flight SOS / Faster Response */}
+          <button
+            type="button"
+            onClick={() => scrollToSection("active-mission", "active")}
+            className={`text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border ${
+              filterView === "active"
+                ? "bg-emerald-50/70 border-emerald-300 ring-2 ring-emerald-500/15 shadow-xs"
+                : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+            }`}
+            title="Click to view live dispatches"
+          >
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="text-2xl sm:text-3xl font-bold text-emerald-600 font-sans tracking-tight">
+                {activeRequests.length > 0 ? `${activeRequests.length} Live` : "82%"}
+              </span>
+              {filterView === "active" && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-emerald-600 text-white font-sans">
+                  Filtered
+                </span>
+              )}
+            </div>
+            <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">
+              {activeRequests.length > 0 ? "Active In-Flight" : "Faster Response"}
             </p>
-            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Quick arrival at your door</p>
-          </div>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">
+              {activeRequests.length > 0 ? "Live technician tracking" : "Quick arrival at your door"}
+            </p>
+          </button>
 
-          <div className="text-center pt-4 md:pt-0 px-3 hover:-translate-y-0.5 transition-transform duration-200">
-            <p className="text-3xl sm:text-4xl font-black text-blue-600 font-display">&lt; 45s</p>
-            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
-              Fast Matching
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Technician assigned in seconds</p>
-          </div>
+          {/* Card 2: Fast Matching / Available Trades */}
+          <button
+            type="button"
+            onClick={() => scrollToSection("services-grid", "trades")}
+            className={`text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border ${
+              filterView === "trades"
+                ? "bg-blue-50/70 border-blue-300 ring-2 ring-blue-500/15 shadow-xs"
+                : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+            }`}
+            title="Click to browse emergency trades"
+          >
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="text-2xl sm:text-3xl font-bold text-blue-600 font-sans tracking-tight">&lt; 45s</span>
+              {filterView === "trades" && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-blue-600 text-white font-sans">
+                  Filtered
+                </span>
+              )}
+            </div>
+            <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">Fast Matching</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">4 certified emergency trades</p>
+          </button>
 
-          <div className="text-center pt-4 md:pt-0 px-3 hover:-translate-y-0.5 transition-transform duration-200">
-            <p className="text-3xl sm:text-4xl font-black text-violet-600 font-display">
-              {completedRequests.length > 0 ? `${completedRequests.length} Done` : "99%"}
-            </p>
-            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
-              Completed Repairs
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Fixed on the first visit</p>
-          </div>
+          {/* Card 3: Completed Repairs */}
+          <button
+            type="button"
+            onClick={() => scrollToSection("recent-history", "completed")}
+            className={`text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border ${
+              filterView === "completed"
+                ? "bg-violet-50/70 border-violet-300 ring-2 ring-violet-500/15 shadow-xs"
+                : "bg-transparent border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+            }`}
+            title="Click to view resolved repairs"
+          >
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="text-2xl sm:text-3xl font-bold text-violet-600 font-sans tracking-tight">
+                {completedRequests.length > 0 ? `${completedRequests.length} Done` : "99%"}
+              </span>
+              {filterView === "completed" && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-violet-600 text-white font-sans">
+                  Filtered
+                </span>
+              )}
+            </div>
+            <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">Completed Repairs</p>
+            <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">Fixed on first visit</p>
+          </button>
 
-          <div className="text-center pt-4 md:pt-0 px-3 hover:-translate-y-0.5 transition-transform duration-200">
-            <p className="text-3xl sm:text-4xl font-black text-amber-500 font-display flex items-center justify-center gap-1.5">
-              <Star size={24} className="fill-amber-400 text-amber-400" /> 4.9
+          {/* Card 4: Customer Rating */}
+          <button
+            type="button"
+            onClick={() => scrollToSection("recent-history", "all")}
+            className="text-center p-3.5 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer border border-transparent hover:bg-slate-50 hover:border-slate-200/80"
+            title="Click to view reviews and history"
+          >
+            <p className="text-2xl sm:text-3xl font-bold text-amber-500 font-sans tracking-tight flex items-center justify-center gap-1.5">
+              <Star size={22} className="fill-amber-400 text-amber-400" /> 4.9
             </p>
-            <p className="text-xs font-black text-slate-800 mt-1 uppercase tracking-wider font-display">
-              Customer Rating
-            </p>
+            <p className="text-xs font-semibold text-slate-800 mt-1 font-sans">Customer CSAT</p>
             <p className="text-[11px] text-slate-400 mt-0.5 font-medium font-sans">From verified homeowners</p>
-          </div>
+          </button>
         </div>
+      </div>
+
+      {/* Quick Segment Filter Pill Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-2xl p-2.5 sm:p-3 shadow-2xs font-sans">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-slate-500 px-1 font-sans">View Filter:</span>
+          {[
+            { id: "all", label: "All Data", count: requests.length },
+            { id: "active", label: "Active In-Flight", count: activeRequests.length },
+            { id: "trades", label: "Emergency Trades", count: services.length },
+            { id: "completed", label: "Resolved Archive", count: completedRequests.length },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setFilterView(tab.id);
+                if (tab.id === "active") scrollToSection("active-mission");
+                else if (tab.id === "trades") scrollToSection("services-grid");
+                else if (tab.id === "completed") scrollToSection("recent-history");
+              }}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer font-sans ${
+                filterView === tab.id
+                  ? "bg-slate-900 text-white shadow-xs"
+                  : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-bold ${
+                filterView === tab.id ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
+              }`}>
+                {tab.count}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {filterView !== "all" && (
+          <button
+            type="button"
+            onClick={() => setFilterView("all")}
+            className="text-xs font-semibold text-blue-600 hover:text-blue-800 px-2 py-1 transition cursor-pointer font-sans"
+          >
+            Show All Sections
+          </button>
+        )}
       </div>
 
       {/* ========================================================================= */}
       {/* 3. ACTIVE IN-FLIGHT MISSION STATUS (STREAMLINED CONSOLE)                  */}
       {/* ========================================================================= */}
       {primaryActive ? (
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-5 relative overflow-hidden font-sans">
+        <div id="active-mission" className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-5 relative overflow-hidden font-sans">
           {/* Top Color Accent Line */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
@@ -489,7 +599,7 @@ export default function CustomerDashboard() {
                 <MapPin size={17} />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] uppercase font-semibold text-slate-400 font-sans">Service Address</p>
+                <p className="text-[11px] font-semibold text-slate-400 font-sans">Service Address</p>
                 <p className="font-semibold text-slate-900 truncate mt-0.5 text-xs font-sans">{primaryActive.address}</p>
               </div>
             </div>
@@ -499,7 +609,7 @@ export default function CustomerDashboard() {
                 <Wrench size={17} />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] uppercase font-semibold text-slate-400 font-sans">Assigned Specialist</p>
+                <p className="text-[11px] font-semibold text-slate-400 font-sans">Assigned Specialist</p>
                 <p className="font-semibold text-slate-900 truncate mt-0.5 text-xs font-sans">
                   {primaryActive.assignedTechnician?.user?.name
                     ? (() => {
@@ -570,7 +680,7 @@ export default function CustomerDashboard() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4 relative overflow-hidden font-sans">
+        <div id="active-mission" className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs p-5 sm:p-6 space-y-4 relative overflow-hidden font-sans">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500" />
 
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -593,7 +703,7 @@ export default function CustomerDashboard() {
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-sans tracking-tight">
                   No Active Requests
                 </h3>
-                <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold uppercase bg-blue-50 text-blue-700 border border-blue-200 font-sans">
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 font-sans">
                   Ready
                 </span>
               </div>
@@ -617,23 +727,23 @@ export default function CustomerDashboard() {
       {/* ========================================================================= */}
       {/* 4. EMERGENCY TRADES CARDS SECTION                                         */}
       {/* ========================================================================= */}
-      <div>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div id="services-grid">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <span className="text-xs font-black uppercase tracking-wider text-indigo-600 flex items-center gap-1.5 mb-2 font-display">
-              <Sparkles size={14} className="text-indigo-600" /> AVAILABLE SERVICES
+            <span className="text-xs font-semibold text-blue-700 flex items-center gap-1.5 mb-1.5 font-sans">
+              <Sparkles size={14} className="text-blue-600" /> Available Emergency Services
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight font-display">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight font-sans">
               Emergency Repair Services
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-md font-medium">
+          <p className="text-xs sm:text-sm text-slate-500 max-w-md font-medium font-sans">
             Trained and certified technicians ready to help with your home emergencies.
           </p>
         </div>
 
         {/* Exact 4 Cards Grid from Public Site */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((item) => {
             const Icon = item.icon;
             const tradeData = dashboardSummary?.byTrade?.[item.id];
@@ -642,33 +752,33 @@ export default function CustomerDashboard() {
             return (
               <div
                 key={item.id}
-                className="rounded-2xl bg-white border border-slate-200 shadow-sm hover:-translate-y-1 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative"
+                className="rounded-2xl bg-white border border-slate-200 shadow-2xs hover:-translate-y-1 hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden relative font-sans"
               >
                 {/* Top Color Accent Line */}
                 <div className={`h-1.5 w-full ${item.topAccent}`} />
 
-                <div className="p-6 flex-1 flex flex-col justify-between">
+                <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className={`h-12 w-12 rounded-2xl ${item.iconBg} flex items-center justify-center shadow-xs`}>
-                        <Icon size={22} />
+                    <div className="flex items-center justify-between mb-4">
+                      <div className={`h-11 w-11 rounded-xl ${item.iconBg} flex items-center justify-center shadow-2xs`}>
+                        <Icon size={20} />
                       </div>
-                      <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full border ${item.badgeColor}`}>
+                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-lg border ${item.badgeColor} font-sans`}>
                         {item.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-black text-slate-950 mb-1.5 font-display">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-950 mb-1 font-sans tracking-tight">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed mb-6 font-medium">
+                    <p className="text-xs text-slate-500 leading-relaxed mb-5 font-normal">
                       {item.description}
                     </p>
 
-                    <div className="space-y-2.5 mb-6 pt-3 border-t border-slate-100">
+                    <div className="space-y-2 mb-5 pt-3 border-t border-slate-100">
                       {item.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-700 font-medium">
-                          <Check size={14} className="text-emerald-600 shrink-0 stroke-[2.5]" />
+                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-700 font-medium font-sans">
+                          <Check size={13} className="text-emerald-600 shrink-0 stroke-[2.5]" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -676,17 +786,17 @@ export default function CustomerDashboard() {
                   </div>
 
                   <div className="pt-2 border-t border-slate-100">
-                    <div className="flex items-center justify-between text-xs text-slate-500 mb-4 px-0.5">
+                    <div className="flex items-center justify-between text-xs text-slate-500 mb-3 px-0.5 font-sans">
                       <span className="font-medium">Estimated arrival</span>
-                      <strong className="text-slate-900 font-black font-mono">{displayEta}</strong>
+                      <strong className="text-slate-900 font-bold font-mono">{displayEta}</strong>
                     </div>
 
                     <Link
                       to={`/request?service=${item.id}`}
-                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer font-sans"
+                      className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer font-sans"
                     >
                       <span>Book Service</span>
-                      <ArrowRight size={14} className="stroke-[2.2]" />
+                      <ArrowRight size={13} className="stroke-[2.2]" />
                     </Link>
                   </div>
                 </div>
@@ -699,7 +809,7 @@ export default function CustomerDashboard() {
       {/* ========================================================================= */}
       {/* 5. RECENT SERVICE HISTORY (DATA LEDGER TABLE VIEW)                        */}
       {/* ========================================================================= */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden font-sans">
+      <div id="recent-history" className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs overflow-hidden font-sans">
         <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans tracking-tight">
@@ -738,7 +848,7 @@ export default function CustomerDashboard() {
             <div className="hidden lg:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-semibold text-slate-500 tracking-wider font-sans uppercase">
+                  <tr className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-semibold text-slate-500 font-sans">
                     <th className="py-3 px-5">Service & Issue</th>
                     <th className="py-3 px-5">Assigned Specialist</th>
                     <th className="py-3 px-5">Status & Priority</th>
@@ -747,7 +857,14 @@ export default function CustomerDashboard() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs font-sans">
-                  {requests.slice(0, 5).map((r) => {
+                  {requests
+                    .filter((r) => {
+                      if (filterView === "completed") return r.status === "completed";
+                      if (filterView === "active") return !["completed", "cancelled"].includes(r.status);
+                      return true;
+                    })
+                    .slice(0, 5)
+                    .map((r) => {
                     const isResolved = r.status === "completed";
                     const ServiceIcon =
                       r.serviceType === "electrical"
@@ -859,7 +976,14 @@ export default function CustomerDashboard() {
 
             {/* Mobile Connected Rows (inside the single container) */}
             <div className="lg:hidden divide-y divide-slate-100">
-              {requests.slice(0, 5).map((r) => {
+              {requests
+                .filter((r) => {
+                  if (filterView === "completed") return r.status === "completed";
+                  if (filterView === "active") return !["completed", "cancelled"].includes(r.status);
+                  return true;
+                })
+                .slice(0, 5)
+                .map((r) => {
                 const isResolved = r.status === "completed";
                 const ServiceIcon =
                   r.serviceType === "electrical"
@@ -976,8 +1100,8 @@ export default function CustomerDashboard() {
             </div>
 
             {/* Reason Selection */}
-            <div className="space-y-3">
-              <label className="block text-xs font-black uppercase tracking-wider text-slate-700">
+            <div className="space-y-3 font-sans">
+              <label className="block text-xs font-bold text-slate-700 font-sans">
                 Reason for Cancellation:
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

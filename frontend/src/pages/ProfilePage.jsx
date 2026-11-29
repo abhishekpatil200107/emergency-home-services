@@ -152,9 +152,9 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="py-24 flex flex-col items-center justify-center space-y-3">
+      <div className="py-24 flex flex-col items-center justify-center space-y-3 font-sans">
         <div className="h-8 w-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
-        <p className="text-slate-600 text-xs font-black uppercase tracking-wider font-mono">
+        <p className="text-slate-600 text-xs font-semibold font-sans">
           Loading Security & Credentials Profile...
         </p>
       </div>
@@ -239,23 +239,23 @@ export default function ProfilePage() {
 
         {/* Technician Specific Quality Strip */}
         {isTechnician && (
-          <div className="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+          <div className="flex items-center gap-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-sans">
             <div className="text-center">
-              <p className="text-[10px] text-slate-400 font-semibold uppercase">Rating</p>
-              <p className="text-sm font-bold text-amber-500 flex items-center gap-1 justify-center mt-0.5">
+              <p className="text-[11px] text-slate-500 font-semibold font-sans">Rating</p>
+              <p className="text-sm font-bold text-amber-500 flex items-center gap-1 justify-center mt-0.5 font-sans">
                 <Star size={13} className="fill-amber-400" />
                 {profile.averageRating || 5.0}
               </p>
             </div>
             <div className="h-7 w-px bg-slate-200" />
             <div className="text-center">
-              <p className="text-[10px] text-slate-400 font-semibold uppercase">Completed Jobs</p>
-              <p className="text-sm font-bold text-slate-900 mt-0.5">{profile.completedJobs || 0}</p>
+              <p className="text-[11px] text-slate-500 font-semibold font-sans">Completed Jobs</p>
+              <p className="text-sm font-bold text-slate-900 mt-0.5 font-sans">{profile.completedJobs || 0}</p>
             </div>
             <div className="h-7 w-px bg-slate-200" />
             <div className="text-center">
-              <p className="text-[10px] text-slate-400 font-semibold uppercase">Availability</p>
-              <span className={`inline-block mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-md ${
+              <p className="text-[11px] text-slate-500 font-semibold font-sans">Availability</p>
+              <span className={`inline-block mt-0.5 text-[11px] font-semibold px-2 py-0.5 rounded-md font-sans ${
                 profile.availability === "available"
                   ? "bg-emerald-100 text-emerald-800"
                   : profile.availability === "busy"
@@ -270,13 +270,13 @@ export default function ProfilePage() {
 
         {/* Admin Specific Clearance Badge Strip */}
         {isAdmin && (
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-purple-50/80 border border-purple-200/90 text-xs">
+          <div className="flex items-center gap-3 p-3 rounded-xl bg-purple-50/80 border border-purple-200/90 text-xs font-sans">
             <div className="h-8 w-8 rounded-lg bg-purple-600 text-white flex items-center justify-center shrink-0">
               <Lock size={15} />
             </div>
             <div>
-              <p className="text-[10px] uppercase font-bold text-purple-900">Security Status</p>
-              <p className="font-semibold text-purple-950 mt-0.5">Admin Profile Immutable</p>
+              <p className="text-[11px] font-semibold text-purple-900 font-sans">Security Status</p>
+              <p className="font-semibold text-purple-950 mt-0.5 font-sans">Admin Profile Immutable</p>
             </div>
           </div>
         )}

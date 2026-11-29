@@ -259,20 +259,20 @@ export default function ServiceHistoryPage() {
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2 mb-2 font-sans">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-sans">
               <History size={13} className="text-blue-600" />
               Service Records Archive
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs font-sans">
               {requests.length} Total Requests Logged
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display leading-[1.08]">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-950 tracking-tight font-sans leading-[1.08]">
             Service History & Invoices
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl font-medium">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl font-normal font-sans">
             A clear record of your past requests, technician details, and ratings.
           </p>
         </div>
@@ -311,37 +311,85 @@ export default function ServiceHistoryPage() {
         </div>
       )}
 
-      {/* 2. Unified Metric Ribbon */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs divide-y sm:divide-y-0 sm:divide-x divide-slate-100 grid grid-cols-1 sm:grid-cols-3 overflow-hidden">
-        <div className="p-4 sm:p-5 flex items-center justify-between">
+      {/* 2. Unified Clickable Metric Ribbon */}
+      <div className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs divide-y sm:divide-y-0 sm:divide-x divide-slate-100 grid grid-cols-1 sm:grid-cols-3 overflow-hidden font-sans">
+        <button
+          type="button"
+          onClick={() => setStatusFilter("all")}
+          className={`p-4 sm:p-5 flex items-center justify-between text-left transition-all duration-200 cursor-pointer ${
+            statusFilter === "all"
+              ? "bg-blue-50/60 ring-2 ring-blue-500/20"
+              : "hover:bg-slate-50/70"
+          }`}
+          title="Click to view all records"
+        >
           <div>
-            <p className="text-xs font-medium text-slate-500 font-sans">Total Lifetime Calls</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-slate-500 font-sans">Total Lifetime Calls</p>
+              {statusFilter === "all" && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-blue-600 text-white font-sans">
+                  Filtered
+                </span>
+              )}
+            </div>
             <p className="text-2xl sm:text-3xl font-bold text-slate-900 font-sans mt-0.5 tracking-tight">{requests.length}</p>
           </div>
           <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
             <History size={18} />
           </div>
-        </div>
+        </button>
 
-        <div className="p-4 sm:p-5 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setStatusFilter("completed")}
+          className={`p-4 sm:p-5 flex items-center justify-between text-left transition-all duration-200 cursor-pointer ${
+            statusFilter === "completed"
+              ? "bg-emerald-50/60 ring-2 ring-emerald-500/20"
+              : "hover:bg-slate-50/70"
+          }`}
+          title="Click to filter completed records"
+        >
           <div>
-            <p className="text-xs font-medium text-slate-500 font-sans">Resolved Repairs</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-slate-500 font-sans">Resolved Repairs</p>
+              {statusFilter === "completed" && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-emerald-600 text-white font-sans">
+                  Filtered
+                </span>
+              )}
+            </div>
             <p className="text-2xl sm:text-3xl font-bold text-emerald-600 font-sans mt-0.5 tracking-tight">{completedCount}</p>
           </div>
           <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <CheckCircle2 size={18} />
           </div>
-        </div>
+        </button>
 
-        <div className="p-4 sm:p-5 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setStatusFilter("active")}
+          className={`p-4 sm:p-5 flex items-center justify-between text-left transition-all duration-200 cursor-pointer ${
+            statusFilter === "active"
+              ? "bg-indigo-50/60 ring-2 ring-indigo-500/20"
+              : "hover:bg-slate-50/70"
+          }`}
+          title="Click to filter active dispatches"
+        >
           <div>
-            <p className="text-xs font-medium text-slate-500 font-sans">Active Dispatches</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-slate-500 font-sans">Active Dispatches</p>
+              {statusFilter === "active" && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-md bg-indigo-600 text-white font-sans">
+                  Filtered
+                </span>
+              )}
+            </div>
             <p className="text-2xl sm:text-3xl font-bold text-indigo-600 font-sans mt-0.5 tracking-tight">{activeCount}</p>
           </div>
           <div className="h-10 w-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
             <Clock size={18} />
           </div>
-        </div>
+        </button>
       </div>
 
       {/* 3. Master Service History Ledger (Unified Table & List Structure) */}
@@ -420,7 +468,7 @@ export default function ServiceHistoryPage() {
             <div className="hidden lg:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-semibold text-slate-500 tracking-wider font-sans uppercase">
+                  <tr className="border-b border-slate-100 bg-slate-50/75 text-[11px] font-semibold text-slate-500 font-sans">
                     <th className="py-3 px-5">Service & Issue</th>
                     <th className="py-3 px-5">Assigned Specialist</th>
                     <th className="py-3 px-5">Status & Priority</th>
@@ -646,8 +694,8 @@ export default function ServiceHistoryPage() {
       {feedbackModal.isOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-2xl max-w-md w-full space-y-5 animate-scaleIn">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-base font-black text-slate-950 font-display">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 font-sans">
+              <h3 className="text-base font-bold text-slate-900 font-sans">
                 Rate Field Specialist & Service
               </h3>
               <button
@@ -660,16 +708,16 @@ export default function ServiceHistoryPage() {
             </div>
 
             {feedbackModal.error && (
-              <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-semibold">
+              <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-semibold font-sans">
                 {feedbackModal.error}
               </div>
             )}
 
-            <form onSubmit={handleFeedbackSubmit} className="space-y-4">
+            <form onSubmit={handleFeedbackSubmit} className="space-y-4 font-sans">
               {/* Star Rating Selector */}
               <div>
-                <label className="block text-[11px] font-black uppercase text-slate-500 mb-2">
-                  Quality & SLA Rating
+                <label className="block text-xs font-bold text-slate-700 mb-2 font-sans">
+                  Quality & Service Rating
                 </label>
                 <div className="flex items-center gap-2">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -696,7 +744,7 @@ export default function ServiceHistoryPage() {
 
               {/* Review Text */}
               <div>
-                <label className="block text-[11px] font-black uppercase text-slate-500 mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 font-sans">
                   Resolution Feedback
                 </label>
                 <textarea

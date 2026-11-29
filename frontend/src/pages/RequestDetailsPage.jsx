@@ -179,10 +179,10 @@ export default function RequestDetailsPage() {
 
   if (loading) {
     return (
-      <div className="py-24 flex flex-col items-center justify-center space-y-3">
-        <Activity size={32} className="text-blue-600" />
-        <p className="text-slate-600 text-xs font-black tracking-wide uppercase">
-          Establishing Live Telemetry Lock...
+      <div className="py-24 flex flex-col items-center justify-center space-y-3 font-sans">
+        <Activity size={32} className="text-blue-600 animate-pulse" />
+        <p className="text-slate-600 text-xs font-semibold font-sans">
+          Connecting Live Radar Tracking...
         </p>
       </div>
     );
@@ -229,34 +229,34 @@ export default function RequestDetailsPage() {
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
         
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2 mb-2 font-sans">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-sans">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
               Live Telemetry Stream Active
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs">
-              DISPATCH #{request._id.slice(-6).toUpperCase()}
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 shadow-2xs font-sans">
+              Request #{request._id.slice(-6)}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display capitalize flex items-center gap-3 leading-[1.08]">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-950 tracking-tight font-sans capitalize flex items-center gap-3 leading-[1.08]">
             <ServiceIcon size={26} className="text-blue-600 stroke-[2.5]" />
             <span>{request.serviceType?.replaceAll("_", " ")} Service Request</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
-            Address: <span className="font-bold text-slate-800">{request.address}</span>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium font-sans">
+            Address: <span className="font-semibold text-slate-800">{request.address}</span>
           </p>
         </div>
 
-        <div className="flex items-center gap-3 w-full md:w-auto">
+        <div className="flex items-center gap-3 w-full md:w-auto font-sans">
           <button
             type="button"
             onClick={() => fetchRequest(true)}
             disabled={refreshing}
-            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all duration-200 shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
+            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-all duration-200 shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
             title="Refresh Status"
           >
             <RefreshCw size={16} className={refreshing ? "animate-spin text-blue-600" : "text-slate-600"} />
@@ -272,15 +272,15 @@ export default function RequestDetailsPage() {
       </div>
 
       {/* 2. 5-Stage Live Stepper Progress Ribbon */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+      <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-2xs relative overflow-hidden space-y-5 font-sans">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-          <span className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2 font-display">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-100 font-sans">
+          <span className="text-xs font-semibold text-slate-700 flex items-center gap-2 font-sans">
             <Radio size={14} className="text-blue-600" />
             Service Progress
           </span>
-          <span className="text-xs font-mono font-black text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 uppercase shadow-2xs">
+          <span className="text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-lg border border-blue-200 capitalize shadow-2xs font-sans">
             Status: {request.status.replaceAll("_", " ")}
           </span>
         </div>
@@ -375,22 +375,22 @@ export default function RequestDetailsPage() {
           </div>
 
           {/* Incident Description & Photo */}
-          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-4">
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-2xs relative overflow-hidden space-y-4 font-sans">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono">
+            <h3 className="text-xs font-semibold text-slate-500 font-sans">
               Problem Description
             </h3>
-            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium bg-slate-50/80 p-4 rounded-xl border border-slate-200/80">
+            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-normal bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 font-sans">
               {request.description || "Emergency service request."}
             </p>
 
             {request.image && (
-              <div className="pt-2">
-                <p className="text-[11px] font-black uppercase text-slate-500 mb-2 font-mono">
+              <div className="pt-2 font-sans">
+                <p className="text-xs font-semibold text-slate-500 mb-2 font-sans">
                   Uploaded Photo
                 </p>
-                <div className="border border-slate-200 rounded-xl p-1.5 inline-block bg-slate-50 shadow-sm">
+                <div className="border border-slate-200 rounded-xl p-1.5 inline-block bg-slate-50 shadow-2xs">
                   <img
                     src={request.image}
                     alt="Emergency Evidence"
@@ -403,20 +403,20 @@ export default function RequestDetailsPage() {
         </div>
 
         {/* Right Column (5 cols): Assigned Specialist & Safety Controls */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-6 font-sans">
           {/* ETA Live Banner */}
           {["assigned", "accepted", "on_the_way", "in_progress"].includes(request.status) && (
-            <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white p-6 shadow-xl shadow-blue-500/25 relative overflow-hidden text-center space-y-1.5">
+            <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-600 text-white p-6 shadow-md shadow-blue-500/20 relative overflow-hidden text-center space-y-1.5 font-sans">
               <div className="absolute top-0 right-0 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-              <p className="text-[11px] uppercase font-black tracking-widest text-blue-200 font-mono">
+              <p className="text-xs font-medium text-blue-100 font-sans">
                 Estimated Arrival
               </p>
-              <p className="text-4xl sm:text-5xl font-black font-display tracking-tight">
+              <p className="text-4xl sm:text-5xl font-bold font-sans tracking-tight">
                 ~{request.estimatedArrivalMinutes || 10}{" "}
-                <span className="text-xl font-bold font-sans">Minutes</span>
+                <span className="text-lg font-semibold font-sans">Minutes</span>
               </p>
               {request.distanceKm && (
-                <p className="text-xs text-blue-100 font-bold font-mono">
+                <p className="text-xs text-blue-100 font-semibold font-sans">
                   {request.distanceKm} km from your address
                 </p>
               )}
@@ -424,15 +424,15 @@ export default function RequestDetailsPage() {
           )}
 
           {/* Assigned Technician Card */}
-          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden space-y-5">
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-2xs relative overflow-hidden space-y-5 font-sans">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
 
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 font-mono">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 font-sans">
+              <h3 className="text-xs font-semibold text-slate-500 font-sans">
                 Assigned Technician
               </h3>
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-black uppercase bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs">
-                <ShieldCheck size={13} className="text-emerald-700" /> Verified Pro
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-lg shadow-2xs font-sans">
+                <ShieldCheck size={13} className="text-emerald-600" /> Verified Specialist
               </span>
             </div>
 

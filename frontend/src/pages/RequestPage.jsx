@@ -227,12 +227,12 @@ export default function RequestPage() {
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500" />
         
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2 mb-2 font-sans">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/60 shadow-xs font-sans">
               <Sparkles size={12} className="text-blue-600" />
               Rapid Auto-Dispatch Engine
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono bg-slate-100 text-slate-700 border border-slate-200/70 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200/70 shadow-2xs font-sans">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -240,17 +240,17 @@ export default function RequestPage() {
               Fast Response Guarantee
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight font-display leading-[1.08]">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-950 tracking-tight font-sans leading-[1.08]">
             Request Emergency Service
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl font-medium">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl font-normal font-sans">
             Quickly request a certified technician to your home address.
           </p>
         </div>
 
         <Link
           to="/customer/dashboard"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-extrabold text-xs tracking-wider uppercase shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200 shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 border border-slate-200 font-semibold text-xs shadow-2xs hover:shadow-xs transition-all active:scale-95 shrink-0 font-sans cursor-pointer"
         >
           <ArrowLeft size={14} className="stroke-[2.5]" />
           <span>Back to Dashboard</span>
